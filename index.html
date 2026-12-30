@@ -830,6 +830,102 @@ dialog.annual85{width:min(760px,94vw);color:#1d2939}
 
 
 
+
+/* people93 */
+.employee91 .picker93{position:relative}
+.employee91 .picker93>span small{font-size:12px;display:inline;color:#657184}
+.employee91 .pick93{width:100%;height:36px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;background:white;border:1px solid #dce1eb;border-radius:6px;color:var(--text)}
+.employee91 .pick93:hover,.employee91 .pick93[aria-expanded=true]{border-color:var(--blue)}
+#picked93{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}
+.employee91 .pick93 svg{flex-shrink:0;color:#667085}
+#brandMenu93{display:flex;flex-direction:column;position:absolute;top:calc(100% + 5px);left:0;z-index:6;width:min(335px,calc(100vw - 48px));border:1px solid #dfe4ed;background:#fff;border-radius:8px;box-shadow:0 6px 19px #20345620;padding:6px}
+#brandMenu93.above93{top:auto;bottom:calc(100% + 5px)}
+#brandMenu93.alignRight93{left:auto;right:0}
+#brandMenu93 .list93{overflow:auto;max-height:min(223px,31vh)}
+#brandMenu93 .option93,#brandMenu93 .foot93,#brandMenu93 label{display:flex;align-items:center;gap:8px}
+#brandMenu93 .option93{border-radius:4px;padding:0 8px;min-height:36px}
+#brandMenu93 .option93:hover{background:#f5f7fb}
+#brandMenu93 label{cursor:pointer;flex:1;min-width:0;min-height:36px}
+#brandMenu93 .main93{background:#edf5ff;color:#165dff}
+#brandMenu93 input[type=checkbox]{width:15px;height:15px;flex-shrink:0;accent-color:var(--blue);margin:0}
+#brandMenu93 .main93 button[disabled]{opacity:1;color:#165dff;font-size:12px;cursor:default}
+#brandMenu93 p{font-size:12px;line-height:1.6;color:#667085;margin:6px 8px;padding-top:8px;border-top:1px solid #e9edf2}
+#brandMenu93 .foot93{justify-content:space-between;padding:5px 8px}
+#brandStatus93{font-size:12px;color:#344667}
+#brandMenu93 .primary{height:28px;padding-inline:11px;font-size:13px}
+
+
+/* admin93 */
+
+.fileBox93{border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin:16px 0}
+.fileBar93,.fileMeta93,.fileStatus93{display:flex;align-items:center;gap:10px}
+.fileBar93 strong{flex:1;min-width:0;font-size:14px;font-weight:550}
+.fileBar93 .btn{flex-shrink:0}
+.fileBox93 small,.fileMeta93 small{font-size:12px;line-height:1.65;color:var(--muted);font-weight:400}
+.fileBox93>small{display:block;margin-top:6px}
+.filePick93{position:relative;overflow:hidden;cursor:pointer}
+.filePick93:focus-within{outline:2px solid var(--blue);outline-offset:2px}
+.filePick93 input[type=file]{position:absolute;inset:0;width:100%;height:100%;padding:0;margin:0;opacity:0;cursor:pointer}
+.filePick93:has(input:disabled){opacity:.55}
+.fileStatus93:empty{display:none}
+.fileStatus93{margin:10px 0;padding:8px 12px;font-size:13px;background:#f5f8fc;border-radius:6px}
+.fileName93,.fileBad93{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:break-all}
+.fileBad93{color:#bf292d}
+.fileStatus93 span{flex:1}
+.fileMeta93{flex-wrap:wrap;line-height:1.5;row-gap:4px}
+.fileMeta93 .fileName93{flex-basis:100%}
+.fileViewer93[open]{box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;position:fixed;inset:0;width:min(1050px,94vw);height:min(930px,92vh);max-width:94vw;max-height:92vh;padding:0;border:0;border-radius:10px;background:#edf1f7;margin:auto}
+.fileViewer93::backdrop{background:#14253b88}
+.fileViewer93 .fileBar93{padding:12px 20px;border-bottom:1px solid var(--line);background:white}
+.fileViewer93 img,.fileViewer93 iframe{display:block;width:100%;min-height:0;flex:1;object-fit:contain;border:0}
+.fileViewer93 img{padding:14px;box-sizing:border-box}
+
+
+/* self93 */
+
+.page .self93balances{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;margin:0 0 14px;color:#4e5969;font-size:13px}
+.self93balances span{display:inline-flex;align-items:baseline;gap:5px}
+.self93balances span+span{padding-left:20px;border-left:1px solid #e5e6eb}
+.self93balances b{font-weight:600;color:#1d2129;font-size:15px;font-variant-numeric:tabular-nums}
+.self93items .btn{justify-content:flex-start;padding:0 16px}
+.self93items .btn svg{color:#165dff}
+.page[data-screen=self] .scroll td:last-child .row{gap:10px}
+.page[data-screen=self] .scroll td:last-child .btn.link{white-space:nowrap}
+@media(max-width:1420px){
+ .page[data-screen=self] .scroll th,.page[data-screen=self] .scroll td{padding-inline:9px}
+}
+
+
+
+/* export93 */
+#export93{width:min(486px,94vw);max-width:94vw;height:fit-content;min-height:0;max-height:95vh;padding:0;margin:auto;border:1px solid #e5e8ef;background:white;color:#1d2129;border-radius:12px;box-shadow:0 16px 52px #192d501f;inset:0;overflow:auto}
+#export93::backdrop{background:#15243652}
+#export93 form{margin:0;display:block}
+.rangeHead93,.rangeFoot93{display:flex;align-items:center;padding:18px 24px;gap:10px}
+.rangeHead93{border-bottom:1px solid #eff1f5;justify-content:space-between}
+.rangeHead93 h2{font-size:17px;line-height:26px;margin:0 0 3px}
+.rangeHead93>div>div,.rangeCaption93,.pack93 small{color:#667085;font-size:13px;line-height:21px}
+.rangeHead93 button.icon{font-size:22px;color:#4e5969;align-self:flex-start}
+.rangeBody93{padding:20px 24px}
+.dateKey93{display:flex;gap:18px;align-items:center}
+.dateKey93 select{flex:1}
+.dateKey93 select:disabled{background:#f7f8fa;opacity:1;color:#344054;cursor:default}
+.ranges93{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 14px}
+.ranges93 .btn{height:28px;font-size:13px;padding:0 12px}
+.ranges93 [aria-pressed=true]{color:#165dff;background:#eff5ff;border-color:#90b6ff}
+.rangeDates93{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:end}
+.rangeDates93 span{line-height:32px;color:#667085}
+.rangeDates93 input{margin-top:6px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.rangeCaption93{margin-top:12px}
+.rangeCount93{margin-top:14px;padding:10px 12px;background:#f4f8ff;color:#344762;border-radius:6px}
+.rangeCount93 b{color:#165dff}
+.rangeCount93.warn93{background:#fff6ee;color:#a3480d}
+.rangeFoot93{justify-content:flex-end;border-top:1px solid #eff1f5;padding-block:14px}
+.dateHistory93{color:#4e5969;font-size:13px}
+.dateHistory93 input[type=date]{width:145px}
+.pack93 h3{margin-bottom:4px}
+.pack93 .fields{margin-top:8px;grid-template-columns:repeat(2,minmax(0,1fr))}
+
 </style></head><body><div id="app"></div><dialog id="dialog"></dialog><dialog id="reader8" aria-labelledby="n8Title" aria-modal="true" closedby="none"></dialog><div id="toast" role="status" hidden></div><script>'use strict';
 const previous=[{"id":1,"name":"工作台","g":[{"name":"人事总览","f":[{"n":"在岗人数与试用期人数","d":"人数按统一员工编号去重，可下钻至员工名册。"},{"n":"兼职人员占比与部门分布","d":""},{"n":"人员趋势及同比、环比","d":""},{"n":"合同到期、考勤异常与资料完整度","d":""},{"n":"香港 468 四周预计工时","d":"根据本周及随后三周的 ERP 有效更表汇总，提示距 68 小时的差额。"}]},{"name":"我的待办","f":[{"n":"按到期、异常、缺失、工时、审批分类","d":""},{"n":"按紧急程度排列待处理事项","d":""},{"n":"从待办进入原单复核","d":""},{"n":"处理后刷新待办与数量","d":""}]},{"name":"到期预警","f":[{"n":"按提前天数查看逾期与临期记录","d":""},{"n":"合同、证件及保险跟进","d":""},{"n":"通知、待提交、更新有效期","d":""},{"n":"导出到期核对清单","d":""}]},{"name":"数据质量","f":[{"n":"检查缺失的合同到期日","d":""},{"n":"检查证件资料及有效期","d":""},{"n":"定位员工补齐档案","d":""}]},{"name":"集团监管","f":[{"n":"按签约公司汇总人数及成本","d":"所属品牌与签约公司分别维护。签约公司独立结算，集团按权限汇总。"},{"n":"香港 HKD、深圳 CNY 分币种展示","d":"按签约公司、品牌、核算地区和月份分批。不同币种不直接相加。"},{"n":"查看各签约公司核算批次的异常与锁定状态","d":""},{"n":"下钻公司员工、考勤及工资发放进度","d":""}]}]},{"id":2,"name":"人事管理","g":[{"name":"组织管理","f":[{"n":"组织架构及层级人员查询","d":""},{"n":"法人、品牌与地区核算关系","d":"签约公司可关联多个品牌，由员工档案明确实际签约关系。"},{"n":"部门管理与归属关系","d":""},{"n":"工作地点、办公室及分行","d":""},{"n":"岗位与职级、岗位说明书及版本","d":"按部门维护岗位，关联职级序列、职级及岗位说明书。新岗位自动生成说明书草稿。"},{"n":"职级序列及等级查阅","d":"序列定义可用职级。调整岗位职级后，相关权限需要复核。"},{"n":"核定编制、在岗、空缺与超编","d":"按公司、部门及岗位核对编制。新增编制关联增员审批，通过后生成招聘需求。"},{"n":"组织历史版本与变更追溯","d":""}]},{"name":"员工主数据","f":[{"n":"员工名册及组合筛选","d":"默认显示获授权的全部名册字段，敏感号码掩码显示。可按字段分组定位、组合筛选、排序、设置列和按权限导出。"},{"n":"入职登记与工号自动生成","d":"在员工名册点击「入职登记」，将鼠标移至表单标题旁的感叹号查看填写提示。工号由 HR 统一生成。深圳入职会自动生成行政物资申请。"},{"n":"员工详情、联系方式及紧急联系人","d":""},{"n":"任职关系、主档与核算归属","d":""},{"n":"正式员工、导游、领队及自雇分类","d":"区分劳动或劳务合同雇员、固定导游、兼职导游、兼职关口专员、兼职领队、实习生、外包及自雇人士。"},{"n":"在职、试用、停职与离职状态","d":""},{"n":"员工变更及企业微信待同步","d":""},{"n":"员工历史、字段前后值与来源","d":"新增、编辑、删除或封存、导入及系统变更均需留痕。原型采用封存，生产环境需防篡改审计存储。"},{"n":"按年度或指定人员发起资料核对","d":"HR 选定核对字段，员工确认或提议修改。人事审批通过才生效，原值已变动时重新核对。"},{"n":"证件查重与原工号复建","d":"同一证件在原公司复职沿用原工号。兼职导游在其他公司任职时，核对身份证、姓名与手机号，确认同一人后新增独立工号。"},{"n":"员工来源","d":"首次建档系统为 HR系统、ERP系统或企业微信。后续数据同步不会改变来源。"}]},{"name":"合同与证件","f":[{"n":"雇佣合约、劳动及劳务合同台账","d":""},{"n":"合同详情、有效期及签署状态","d":""},{"n":"合同变更、续期及历史记录","d":""},{"n":"身份证、回乡证、护照及通行证","d":""},{"n":"导游证、领队证与资格核验","d":""},{"n":"到期提醒、补件通知及清单导出","d":"按文件设置提前天数，保留已通知、待提交、已更新的进度和操作记录。"},{"n":"电子档案及证件附件批量打包","d":"按人员和文件条件筛选，按工号及姓名分组打包原附件。下载及批量导出留痕。"},{"n":"合同及人事文件模板","d":""},{"n":"领队保险、工作签证及到期跟进","d":""},{"n":"合同、保密协议的签收与版本归档","d":"签收时间、文件版本及历史记录需可追溯。原型演示签收，不具备真实电子签名效力。"}]},{"name":"员工生命周期","f":[{"n":"入职材料及深圳专项资料核验","d":"深圳核对劳动或劳务合同、保密与竞业、学历、银行、社保号及档次、公积金号、户籍等资料。"},{"n":"试用到期与转正决策提醒","d":"按入职日期、合同试用时长计算试用期满日及决策截止日。跟进转正、延长试用或不予转正。"},{"n":"调岗、调部、升降职及调薪审批","d":"审批生效后更新任职信息，保留生效日期、原因、变更前后值及历史核算归属。"},{"n":"两地离职结算与离职证明","d":"深圳区分辞职、协商解除、公司解除，试算 N、N+1 或 2N。香港核对代通知金。两地核对未休年假、积假及工伤跟进。"},{"n":"离职交接、资产回收及档案封存","d":"离职结算自动关联资产，交接未完成拦截封存。保留原工号、工伤记录与账号停用任务。"},{"n":"文件资料及模板归档","d":"包括增员表、入职资料、在职及离职证明，保留版本。"}]}]},{"id":3,"name":"行政管理","g":[{"name":"集团公告","f":[{"n":"集团、品牌及指定员工发布","d":"警告信仅发给指定员工。规章制度和公示公告可按全集团、品牌或指定员工发布。ERP 营运公告在日常业务查看。"},{"n":"警告信、规章制度及公示公告强制阅读","d":"打开系统、刷新页面或切换身份时，逐条显示本人未读的必读内容。阅读至末尾并明确确认才记为已读。"},{"n":"已读日期与员工回执明细","d":"按公告版本和工号保存首次确认时间。已读、未读可分别筛选，导出需有相应权限。"},{"n":"迁移以往已发布制度","d":"保留原制度编号、版本、发布日期、发布人及可核实的已读时间。可选择仅归档或继续执行，已归档制度不再弹出。"}]},{"name":"租约管理","f":[{"n":"按品牌、地区、合同状态查询","d":""},{"n":"签约主体、业主及收款银行资料","d":"业主银行、户名、账号等敏感字段按权限展示。"},{"n":"中英文地址、物业类型及租期","d":""},{"n":"租金、押金、附件与历史条款","d":""},{"n":"正常、即将到期、已过期及提前提醒","d":"默认到期前 30 日红色预警，支持维护提醒天数。"}]},{"name":"固定资产","f":[{"n":"资产编号、名称、型号与购入金额","d":""},{"n":"入库、在库、出库及保管责任人","d":""},{"n":"员工领用、转移、归还及报废","d":"记录公司、部门、原保管人、新保管人及经办轨迹。报废前需归还。"},{"n":"盘点结果、差异登记及汇总","d":""},{"n":"离职资产待回收清单","d":"与人事离职交接单联动。确认回收后更新库存及员工保管记录。"}]},{"name":"电话卡","f":[{"n":"大航、美食、领华分品牌统计","d":"分别统计电话卡持有数量、使用数量和闲置数量。"},{"n":"按运营商和使用状态筛选","d":""},{"n":"号码、月费、持卡人及部门","d":""},{"n":"合约起止日期与临期状态","d":""}]},{"name":"文件档案","f":[{"n":"按品牌、地区、文件类别及有效期筛选","d":""},{"n":"香港商业登记证 BR","d":"分行、登记号码、中英文法团及业务名称、登记地址、业务性质、生效及届满日、附件。"},{"n":"香港旅行代理商牌照 TIA","d":"持牌旅行代理商、业务名称、分行、牌照号码、业务许可证号码及地址。"},{"n":"深圳营业执照","d":"公司名称、统一社会信用代码、类型、法定代表人、成立日期及住所。"},{"n":"深圳旅行社经营许可证","d":"许可文号、编号、旅行社中英文名、出资人、法定代表人、经营场所及许可业务。"},{"n":"合同、证书、版权及共享文件归档","d":""},{"n":"提前续签提醒、历史附件与下载审计","d":""}]},{"name":"车辆管理","f":[{"n":"深圳车辆、证件与司机台账","d":""},{"n":"登记公里数及里程校验","d":""},{"n":"保养及保险到期提前提醒","d":"保养日期及保险到期日分别跟进，提前天数可调整。"}]},{"name":"会议室","f":[{"n":"查看公司会议室及预约时段","d":""},{"n":"按公司规则校验预约权限","d":"正式员工可查看和预约，行政人员按公司调整适用人员范围。"},{"n":"自动审批与重叠时段拦截","d":"同公司同会议室同一日期的交叠时段不可重复预约。前单结束时刻可以作为下单起点。"},{"n":"取消预约及释放时段","d":""}]},{"name":"采购管理","f":[{"n":"员工提交采购明细及附件","d":""},{"n":"部门主管、财务负责人依次审批","d":""},{"n":"审批后通知行政人事采购","d":""},{"n":"采购完成、模拟报销与财务对账","d":"关联财务中台的报销单号、回执及对账规则待确认。"}]},{"name":"用章管理","f":[{"n":"员工提交印章、事由、日期及份数","d":""},{"n":"部门审批与行政核验","d":"审批层级及印章保管责任待确认，暂按部门审批、行政核验演示。"},{"n":"用章登记及归档","d":""}]},{"name":"开票资料","f":[{"n":"深圳公司抬头、税号、地址及电话","d":""},{"n":"开户银行及账号维护","d":""},{"n":"敏感资料遮蔽与授权查询","d":""}]},{"name":"用车申请","f":[{"n":"深圳用车日期、时段及目的地","d":""},{"n":"选择车辆并注明是否需要司机","d":""},{"n":"核对车辆与司机是否空闲","d":"申请和审批时分别检查相同时段，避免同一司机或车辆重复占用。"},{"n":"行政审批、还车登记及释放占用","d":""}]},{"name":"物资申请","f":[{"n":"深圳办公室入职自动生成物资单","d":""},{"n":"关联员工编号及申请来源","d":""},{"n":"行政备货、待领取及领取确认","d":""}]}]},{"id":4,"name":"日常业务","g":[{"name":"ERP 更表","f":[{"n":"月排班只读查询、月休核对及导出","d":"排班、调班、换班、撤销和发布在 ERP 处理。HR 按员工及日期查看生效更表，提示月休不足 6 天，数据不全时须复核。"},{"n":"周排班、地点、工时与生效版本","d":"点击班次查看 ERP 来源、周版本、接收历史及员工签收情况。"},{"n":"班次编码、类别及工作时段对照","d":"睇关、排班、专列、外勤、培训、休假六类。班次与时间由 ERP 维护。"},{"n":"香港 468 连续性合约提醒","d":"按本周及随后三周预计工时显示距 68 小时的差额，接近阈值提醒主管。68 小时并非工时上限，正式资格根据连续受雇及实际工时复核。"},{"n":"推送接收、变更、撤销与签收记录","d":"事件编号去重，校验员工及排班周版本，旧版本不覆盖。新版本重算预计工时，原签收不沿用。"},{"n":"同步异常隔离、编码匹配与重试","d":"公司、地区、员工、时段或班次不符时保留原有效版本。锁定期更正单独复核，不改写已结工资。"}]},{"name":"ERP 公告管理","f":[{"n":"营运公告同步与查阅","d":"ERP 营运公告仅查看已接收的版本和撤销记录。警告信、规章制度和公示公告由行政管理的集团公告发布。"}]},{"name":"ERP 导游管理","f":[{"n":"导游资料同步与查阅","d":"从 ERP 同步导游业务资料，按来源编号关联 HR 工号，保留原有数据权限。"}]},{"name":"ERP 车型安排","f":[{"n":"车型安排同步与查阅","d":"从 ERP 同步车型、团号、行程和派车信息。公务用车申请仍在行政管理办理。"}]},{"name":"考勤与假期","f":[{"n":"企业微信原始打卡与 ERP 更表比对","d":"按任职地区、有效更表、打卡、假勤和天气规则核对出勤。保留原始打卡。"},{"n":"迟到、早退、漏卡、旷工及异常复核","d":""},{"n":"请假审批、半天与整天规则","d":"两地年假按整天。香港法定假日按整天，深圳法定假日允许半天或全天。一般请假按半天或全天。"},{"n":"事病假、婚丧假、产育假、外出及出差","d":"按需求示例，产假深圳 98 加 80 天、香港 98 天，陪产假深圳 15 天、香港 5 天，深圳丧假 3 天。另含产检、育儿、哺乳、流产假，按属地配置。"},{"n":"加班审批、香港补钟及深圳积假","d":"加班由主管及人事核准实际时数，逾时打卡不自动计入。香港另申请补钟，可提前下班或延迟上班。深圳月结每 4 小时转半天，8 小时转一天，余数保留。"},{"n":"分公司考勤月结与锁定","d":"未解决异常拦截该公司所属地区的月结。锁定后保存考勤及计算参数快照，防止重复结转。"},{"n":"年假周年复核、补偿假及积假余额","d":"香港及深圳从入职当天按日累计，满三个月可用。按入职年度的实际天数折算，首年 7 天，每年增加 1 天，最多 14 天。上期结余单列待 HR 复核，不清零、不自动结转。年假不能透支，香港仅领队可欠积假，深圳积假欠 5 天提醒。"},{"n":"香港法定假日安排及带薪资格","d":"自动生成跟进记录，安排日期限法定假日前后 60 日。带薪资格同时核对连续性合约和紧接假日前连续受雇满 3 个月，结果关联考勤及工资。"},{"n":"香港恶劣天气事件批量处理","d":"八号或以上台风、黑色暴雨按日期、地点、班次批量应用。无需上班者不扣薪，指定当值人员缺勤另行复核，保留依据。"},{"n":"考勤设备、站点、来源及同步状态","d":""}]},{"name":"薪酬管理","f":[{"n":"薪酬工作台及分地区核算批次","d":""},{"n":"工资明细、币种及扣款项目","d":""},{"n":"福利、津贴与额外补贴","d":"福利与津贴在薪资结构中统一维护，按个人配置或地区与岗位默认值计入应发工资。"},{"n":"工资单发放、本人查询及防重复发放","d":"按公司及币种发放，需已月结、已复核。已推送的工资核对单仍有未确认或异议时阻止发放。"},{"n":"按员工、地区及岗位配置薪资结构","d":"香港配置薪酬项目。深圳配置个人及单位社保、公积金、专项附加扣除、累计预扣个税、其他代扣、津贴、提成与奖金。"},{"n":"香港平均工资及法定权益试算","d":"指定日前 12 个月与实际受雇期取较短者，同时剔除不计期间及对应工资。用于假日、年假、4/5 病假津贴、产陪假、代通知金、遣散及长期服务金核对。"},{"n":"香港 MPF 供款与最低工资补差","d":"示例月收入低于 HKD 7,100 雇员免供、雇主供 5%。7,100 至 30,000 双方各供 5%，超过上限各封顶 1,500。按期间工资和工时核对最低工资差额。"},{"n":"工资核对、口令验证、异议及重推","d":"按工资期推送，员工核验后确认或提出异议。未确认持续提醒，薪酬专员处理异议后重新推送，保留历史记录。"},{"n":"财务复核、请款、银行批次与总账对账","d":"财务按权限复核批次总额和成本，不默认开放个人工资。银行、请款、回执和对账均为演示。"}]},{"name":"香港税务申报","f":[{"n":"分公司、课税年度及申报批次工作台","d":"香港各签约公司分别申报。经授权的财务人员复核、签署和归档，税局提交及回执为模拟。"},{"n":"IR56B、IR56E、IR56F、IR56G 明细","d":"分别处理年度申报、新入职、离职及离港。核对 BIR56A 雇主年度总表和 BIR60 个人申报辅助资料。"},{"n":"IR56M 非雇员付款核对","d":"依据实际雇佣关系和财务付款记录判断，不能仅凭兼职身份归入非雇员。"},{"n":"离港税款暂扣、放行与凭据","d":""},{"n":"员工税表领取及身份核验","d":""},{"n":"回执归档与近五年申报查询","d":""}]}]},{"id":5,"name":"协作与服务","g":[{"name":"员工自助","f":[{"n":"查看及签收本人 ERP 更表","d":"调班与换班在 ERP 办理。HR 接收新版后需要重新签收。"},{"n":"请假、加班、补钟申请及撤销","d":""},{"n":"本人工资单验证、确认与异议","d":""},{"n":"本人香港税表领取","d":""},{"n":"档案核对与资料修改申请","d":"仅开放本人可修改字段，经人事核准后写入主档。"},{"n":"上下班打卡及假期余额查询","d":""},{"n":"待签文件、模拟签署及版本查询","d":""},{"n":"公告、通知与强制阅读回执","d":""}]},{"name":"主管自助","f":[{"n":"授权团队概览与人员分布","d":""},{"n":"团队假勤、人事及采购审批","d":"主管核实加班实际时数后，由属地人事继续复核。仅展示授权团队资料。"},{"n":"考勤异常跟进及 468 工时复核","d":""}]},{"name":"企业微信","f":[{"n":"通讯录同步、启用及停用","d":"员工主档由 HR 统一维护，增量同步至企业微信。演示环境不发送真实消息。"},{"n":"ERP 生效更表通知与签收跟进","d":"每次有效版本变更形成通知，保留旧版记录。"},{"n":"原始打卡接收与考勤核对","d":""}]}]},{"id":6,"name":"人才发展","g":[{"name":"招聘管理","f":[{"n":"核定编制、增员申请及审批","d":"核对在岗、空缺、在招及超编。增员获批后关联招聘需求。"},{"n":"招聘需求单、岗位人数及到岗期限","d":""},{"n":"职位发布、部门及渠道","d":""},{"n":"候选人才库、简历标签及筛选","d":"按地区、意向岗位、来源、状态、简历匹配和是否已约面分类。"},{"n":"面试轮次、评分、反馈及逾期预警","d":"保留面试官、面试时间、未通过原因、待到岗及超期跟进。"},{"n":"录用审批、Offer、接受与到岗建档","d":"录用成功后触发入职流程。到岗时查重并建档，深圳办公室员工同时触发物资申请。"},{"n":"内部推荐及奖励发放","d":"记录推荐人、候选人、录用结果和奖励状态，未录用不得发放。"},{"n":"招聘平台报价、合同及续签提醒","d":""},{"n":"猎头、广告及平台费用登记","d":""}]},{"name":"绩效管理","f":[{"n":"试用期、月度考核及 KPI／OKR 模板","d":""},{"n":"自评、主管评核、360 评估及校准","d":"深圳重点需求。按品牌、部门、员工及周期组织评核，校准后由人事审批。"},{"n":"评分表批量导入及重复检查","d":"按工号、周期和日期核验，已确认的结果不可覆盖。"},{"n":"结果审批及调薪、晋升、培训联动","d":"薪酬或岗位变更转入人事异动审批，培训转入课程安排。"}]},{"name":"培训管理","f":[{"n":"课程发布、讲师、名额及课时","d":""},{"n":"报名、签到、考试及及格判定","d":"报名时检查课程状态、名额与重复报名。成绩达标后发证。"},{"n":"累计学时、证书及到期提醒","d":""}]}]},{"id":7,"name":"监管与报表","g":[{"name":"合规预警中心","f":[{"n":"合同、证件、签证及保险到期风险","d":""},{"n":"假期余额复核、资产及租约到期风险","d":""},{"n":"劳资争议、责任人及时效预警","d":""},{"n":"工伤申报、医疗期、赔偿及跟进","d":"离职仍需保留未完结工伤记录，独立跟进。"},{"n":"查阅、批量导出及附件下载审计","d":""}]},{"name":"报表中心","f":[{"n":"人事报表 · 15 项","d":""},{"n":"考勤报表 · 8 项","d":""},{"n":"招聘报表 · 9 项","d":""},{"n":"薪酬报表 · 15 项","d":""},{"n":"行政报表 · 13 项","d":""},{"n":"审批汇总及审计 · 4 项","d":""}]}]},{"id":8,"name":"基础数据","g":[{"name":"主数据中台","f":[{"n":"统一公司、品牌、部门、岗位及员工主档","d":"HR 提供统一标准编码与授权查询。ERP 更新基础数据后推送至 HR。各对象的维护权和字段归属待双方确认。"},{"n":"接收记录、历史版本与最新数据快照","d":"按来源编码、公司、地区、事件编号和版本核对。点击接收记录查阅内容及历史，快照明细须有相关业务权限。保留 ERP 基础资料增量接收及分行变更分发。"},{"n":"同一消息去重、旧版拦截及冲突复核","d":"员工身份、合同、任职及薪资暂由 HR 维护。越权变更或停用保留原值，交人事复核。"},{"n":"ERP 与 HR 编码对照、补充关联","d":"不凭姓名自动合并。核对员工编号、公司与地区后补充映射并重试。"},{"n":"标准数据分发、变更记录及影响范围","d":""},{"n":"接口约定、初始化、增量、回执及对账","d":"首次全量、增量事件、鉴权、版本粒度、失败重试及对账频率待联调。原型不连接生产系统。"}]},{"name":"地区与规则配置","f":[{"n":"香港与深圳地区基础资料","d":"任职地区决定适用规则。界面繁简切换不会修改地区、核算公司或币种。"},{"n":"法人规则、品牌及核算公司对照","d":""},{"n":"考勤宽限、468 工时预警阈值","d":""},{"n":"假期资格、计量单位与欠数规则","d":""},{"n":"薪酬项目、津贴、扣款及币种","d":""},{"n":"香港 MPF 与深圳社保公积金参数","d":"供款基数、比例、豁免、法定最低工资及生效日由业务负责人核准。"},{"n":"导游及领队等岗位资格规则","d":""},{"n":"版本、生效范围、更改人及原因","d":"按地区影响未锁定的批次，已锁定历史数据不随新规则重算。"}]},{"name":"业务字典","f":[{"n":"员工类型及状态","d":""},{"n":"合同类别","d":""},{"n":"考勤类别及异常类型","d":""},{"n":"地区假期种类","d":""},{"n":"薪酬项目","d":""},{"n":"招聘渠道及状态","d":""},{"n":"组织、岗位及职级字典","d":""},{"n":"自定义字段及启停管理","d":""}]},{"name":"数据导入与导出","f":[{"n":"员工批量导入、模板下载及校验","d":"将鼠标移至「模板下载」或用键盘聚焦可查看填写要求。点击下载 CSV，替换示例行后进行预检，核对必填项、证件、地区和组织归属。"},{"n":"导入结果、错误行及处理记录","d":""},{"n":"员工资料按范围筛选与批量导出","d":""},{"n":"原始附件按工号与姓名分组打包","d":"支持身份证、回乡证、护照、银行卡、合同扫描件等附件，按权限查看及导出。"},{"n":"导出历史、操作人及下载审计","d":""}]}]},{"id":9,"name":"系统管理","g":[{"name":"变更与审计","f":[{"n":"按时间、工号、操作人及来源查日志","d":""},{"n":"档案字段前后值、操作类型及来源","d":"覆盖新增、修改、批量导入、自动变更及删除或封存，敏感字段遮蔽。"},{"n":"敏感资料访问记录","d":""},{"n":"文件下载与批量导出日志","d":""},{"n":"审批意见及流程记录","d":""},{"n":"ERP 与企业微信接口日志","d":""}]},{"name":"权限与安全","f":[{"n":"11 类业务角色及职责","d":"员工、直属主管、香港 HR、深圳 HR、薪酬专员、考勤管理员、HR 负责人、财务、行政人员、IT 和安全管理员、审计和管理层。演示全览不计入正式角色。"},{"n":"本人、团队、品牌及属地数据范围","d":"主管限授权团队，香港及深圳 HR 按地区管理。集团按权限汇总监管。"},{"n":"薪酬、证件及银行字段授权","d":"财务主要查看获授权的批次、总账和成本。行政、IT 默认隔离个人工资，审计和管理层只读。"},{"n":"账号管理、启用及停用","d":""},{"n":"单点登录、接口及登录安全策略","d":"正式单点登录、权限校验和不可篡改审计需要服务端实施。"},{"n":"敏感信息遮蔽及最小权限","d":""}]},{"name":"系统设置","f":[{"n":"显示与偏好、繁简切换及表格密度","d":"香港繁体粤语与简体中文切换独立于品牌、地区及业务数据。"},{"n":"演示管理、角色切换及多尺寸预览","d":"包括模拟异常、下载网页副本及重置演示数据，不属于正式业务角色权限。"},{"n":"业务规则索引、检索及导出核对表","d":"原型页面感叹号支持悬停显示、点击固定、Esc 关闭。"}]},{"name":"权限申请","f":[{"n":"按组织、岗位和职级配置权限包","d":"员工职务符合权限包条件才可申请，审批时重新校验。"},{"n":"部门审批及人事复核","d":"两级通过且到达生效日才授权，审批期间不改变现有角色。"},{"n":"定期权限复核与缺失账号","d":"复核按权限包设定周期执行，可保留或撤销授权。缺失账号联动到对账处理。"}]},{"name":"账号同步与对账","f":[{"n":"SCIM / REST / Webhook 推送","d":"按目标系统记录接收结果。失败时保留原状态，重试后复查。"},{"n":"每日全量对账","d":"比对 HR 应有授权与各系统有效账号，生成缺失账号、孤儿账号清单。"},{"n":"差异处理与回执","d":"补齐或停用前再次校验差异，处理后复查并保留原批次。"}]},{"name":"离职断权","f":[{"n":"离职生效与断权 SLA","d":"按离职生效日触发全部已接入系统停用。须在次日 00:00 前完成，按香港、深圳所在时区计算。"},{"n":"超时、重试及验收","d":"单个系统缺少停用回执时保留未完成状态，超时后即使补齐仍记录逾期。"}]}]}],roledefs=[["员工","本人资料、打卡、假勤、工资及签收","只可查看本人授权资料。工资核验后可确认或提出异议，修改主档须经人事审批。"],["直属主管","团队假勤、人事审批与异常处理","仅处理授权团队。接收 468 工时预警，排班调整回 ERP 办理。"],["香港 HR","香港档案、合同、假勤及地区规则","处理香港法人下属地人事事件，核对法定假日及连续性合约资格。"],["深圳 HR","深圳档案、合同、社保公积金及属地规则","核对入职材料、试用转正及人事事项，联动行政物资申请。"],["薪酬专员","薪资项目、试算、复核、发放及报税","按授权批次核算和对账。未月结、未复核或有待处理异议的批次不得发放。"],["考勤管理员","ERP 更表接收、考勤设备、异常及月结","核对班次映射、接收异常及月结情况，HR 不维护排班。"],["HR 负责人","组织变更、敏感人事及月度结果审批","审批人事与组织变动，核准月度人力及薪酬结果。"],["财务","批次总额、付款、总账、成本及授权申报","按范围核对总额和成本分摊，不默认授权个人工资明细。"],["行政人员","资产、文件、租约、用车、采购及用章","与 HR 敏感数据隔离。离职时可处理资产交接。"],["IT 和安全管理员","单点登录、接口、账号、技术角色及安全","管理系统和技术权限，默认不含工资明细。"],["审计和管理层","只读报表、审批记录与访问审计","按批准范围只读查阅，明细按敏感等级遮蔽。"]],reports=[["员工清单","组织人员","岗位编制","员工分类","证件资格","合约到期","入职明细","试用跟进","人事异动","离职明细","离职率","劳资争议","工伤台账","考核汇总","培训学时"],["缺勤月报","假期余额","清零预警","加班与补钟","法定假日","分行当值汇总","分行当值明细","排班及实到"],["编制增员","招聘需求","内部推荐","候选人才库","面试安排","渠道转化","招聘费用","平台合约","面试未通过原因"],["年终奖","工资汇总","薪金明细","分行当值汇总","分行当值明细","深圳社保公积金","个税预扣","专项附加扣除","经济补偿","人力成本结构","调薪记录","发薪批次","银行转账","人力综合看板","审批汇总"],["固定资产台账","员工领用","资产变动","盘点差异","盘点汇总","离职待回收","租约到期","电话卡统计","证照到期","公告已读","用车明细","采购报销","用章记录"],["审批汇总","敏感查阅","下载审计","接口同步"]];
 
@@ -837,7 +933,7 @@ const previous=[{"id":1,"name":"工作台","g":[{"name":"人事总览","f":[{"n"
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),safe=s=>[...String(s??'')].map(c=>'&#'+c.codePointAt(0)+';').join('')
 const today=(days=0)=>new Date(Date.now()+28800000+86400000*days).toISOString().slice(0,10),stamp=()=>new Date(Date.now()+28800000).toISOString().slice(0,19).replace('T',' '),dayplus=(d,n)=>new Date(Date.parse(d)+n*86400000).toISOString().slice(0,10)
 const codes=['HK','SZ'],areas=['香港','深圳'],types=['正式员工','固定导游','兼职导游','兼职领队','兼职顾问','兼职关口专员','实习生','外包人员','自雇人士']
-const spec=[["home",0,0,"人事总览","查看总览|集团监管"],["todo",0,1,"我的待办","查看待办|跟进"],["expiry",0,2,"到期预警","查看预警|跟进提醒|导出清单"],["quality",0,3,"数据质量","查看数据质量|补全资料"],["group",0,4,"集团监管","查看公司进度|查看批次金额"],["org",1,0,"组织管理","查看组织|新增品牌|维护部门|维护岗位|关联角色|查看组织历史|编制与说明|办公地点|职级序列（暂只读）"],["staff",1,1,"员工主数据","查看名册|查看详情|入职登记|编辑员工|借用与归还|分配角色|导出名册|资料核对|证件及联系方式|原工号复职|收款银行卡"],["docs",1,2,"合同与证件","查看台账|新增及续期|到期跟进|下载与打包|查看完整证号|模板维护"],["life",1,3,"员工生命周期","查看人事事项|登记与变更|审批异动|离职结算|交接封存"],["adm0",2,0,"集团公告","查看集团公告|发布、迁移与归档|导出公告阅读时间"],["adm1",2,1,"租约管理","查看租约管理|新增与续签|导出记录|查看银行字段"],["adm2",2,2,"固定资产","查看固定资产|出入库与盘点|导出记录"],["adm3",2,3,"电话卡","查看电话卡|领用与归还|导出记录"],["adm4",2,4,"文件档案","查看文件档案|归档与续签|导出记录"],["adm5",2,5,"车辆管理","查看车辆管理|登记及保养|导出记录"],["adm6",2,6,"会议室","查看会议室|预约及取消本人会议|导出记录|配置会议室规则|强制取消他人会议"],["adm7",2,7,"采购管理","查看采购管理|提交采购|导出记录|部门审批|财务审批|采购及报销|财务对账"],["adm8",2,8,"用章管理","查看用章管理|提交用章|导出记录|部门审批|行政核验与登记"],["adm9",2,9,"开票资料","查看开票资料|维护开票资料|导出记录|查看银行字段"],["adm10",2,10,"用车申请","查看用车申请|提交用车|导出记录|行政审批与还车"],["adm11",2,11,"物资申请","查看物资申请|提交物资申请|导出记录|备货与发放"],["shift",3,0,"ERP 更表","查看排班|查看班次来源|查看 468 提醒|导出更表"],["announcement",3,1,"ERP 公告管理","查看公告|查看公告内容|导出公告"],["guide",3,2,"ERP 系统排班","查看月表及导游|查看排班和导游详情|导出导游资料"],["vehicle",3,3,"ERP 车型安排","查看车型安排|查看派车详情|导出车型安排"],["time",3,4,"考勤与假期","查看考勤|复核差异|查看假期|假勤申请|审批及核准|月结锁定|天气假日及设备"],["pay",3,5,"薪酬管理","查看批次|个人工资明细|试算与核对、工资调整及导入|财务复核|工资发放|请款与对账|导出薪酬"],["tax",3,6,"香港税务申报","查看税务|申报及暂扣|复核签署|导出税表"],["self",4,0,"员工自助","查看本人|申请假勤|工资核对|自助申报与领取税表|资料核对|文件签收|查看本人月更表"],["manager",4,1,"主管自助","查看团队|团队审批|异常跟进"],["wx",4,2,"企业微信","查看快捷入口|查阅本人流程|查看处理记录|导出记录|通讯录同步|通知管理"],["hire",5,0,"招聘管理","查看记录|新增及办理|审批与确认|导出记录"],["kpi",5,1,"绩效管理","查看记录|新增及办理|审批与确认|导出记录"],["learn",5,2,"培训管理","查看记录|新增及办理|审批与确认|导出记录"],["risk",6,0,"合规预警中心","查看预警|跟进案件|导出"],["reports",6,1,"报表中心","查看报表|导出报表|人事报表|考勤报表|招聘报表|薪酬报表|行政报表|审计报表"],["hub",7,0,"主数据中台","查看同步总览|查看接收记录|查看快照内容|模拟接收|查看接口范围|处理异常|管理编码对照|导出接收记录|数据分发"],["rules",7,1,"地区与规则配置","查看配置|修改地区规则|参考法人配置"],["dict",7,2,"业务字典","查看字典|新增与启停"],["importer",7,3,"数据导入与导出","查看导入记录|批量导入|导出名册|附件打包"],["audit",8,0,"变更与审计","查询操作记录|导出日志"],["role",8,1,"权限与安全","查看角色|新增角色|配置功能权限|配置数据范围|分配成员|停用角色|账号管理|单点登录及安全"],["access",8,3,"权限申请","查看申请|提交申请|配置权限包|部门审批|人事复核|定期权限复核|查看缺失账号"],["accounts",8,4,"账号同步与对账","查看账号与推送|执行全量对账|补齐或停用账号|处理失败重试|配置推送方式|导出对账结果"],["offboard",8,5,"离职断权","查看离职任务|执行与重试|配置断权时限|导出执行记录"],["settings",8,2,"系统设置","显示与偏好|功能与规则索引|下载离线副本|规则导出"]]
+const spec=[["home",0,0,"人事总览","查看总览|集团监管"],["todo",0,1,"我的待办","查看待办|跟进"],["expiry",0,2,"到期预警","查看预警|跟进提醒|导出清单"],["quality",0,3,"数据质量","查看数据质量|补全资料"],["group",0,4,"集团监管","查看公司进度|查看批次金额"],["org",1,0,"组织管理","查看组织|新增品牌|维护部门|维护岗位|关联角色|查看组织历史|编制与说明|办公地点|职级序列（暂只读）"],["staff",1,1,"员工主数据","查看名册|查看详情|入职登记|编辑员工|借用与归还|分配角色|导出名册|资料核对|证件及联系方式|原工号复职|收款银行卡"],["docs",1,2,"合同与证件","查看台账|新增及续期|到期跟进|下载与打包|查看完整证号|模板维护"],["life",1,3,"员工生命周期","查看人事事项|登记与变更|审批异动|离职结算|交接封存"],["adm0",2,0,"集团公告","查看集团公告|发布、迁移与归档|导出公告阅读时间"],["adm1",2,1,"租约管理","查看租约管理|新增与续签|导出记录|查看银行字段"],["adm2",2,2,"固定资产","查看固定资产|出入库与盘点|导出记录"],["adm3",2,3,"电话卡","查看电话卡|领用与归还|导出记录"],["adm4",2,4,"文件档案","查看文件档案|归档与续签|导出记录"],["adm5",2,5,"车辆管理","查看车辆管理|登记及保养|导出记录"],["adm6",2,6,"会议室","查看会议室|预约及取消本人会议|导出记录|配置会议室规则|强制取消他人会议"],["adm7",2,7,"采购管理","查看采购管理|提交采购|导出记录|部门审批|财务审批|采购及报销|财务对账"],["adm8",2,8,"用章管理","查看用章管理|提交用章|导出记录|部门审批|行政核验与登记"],["adm9",2,9,"开票资料","查看开票资料|维护开票资料|导出记录|查看银行字段"],["adm10",2,10,"用车申请","查看用车申请|提交用车|导出记录|行政审批与还车"],["adm11",2,11,"物资申请","查看物资申请|提交物资申请|导出记录|备货与发放"],["shift",3,0,"ERP 更表","查看排班|查看班次来源|查看 468 提醒|导出更表"],["announcement",3,1,"ERP 公告管理","查看公告|查看公告内容|导出公告"],["guide",3,2,"ERP 系统排班","查看月表及导游|查看排班和导游详情|导出导游资料"],["vehicle",3,3,"ERP 车型安排","查看车型安排|查看派车详情|导出车型安排"],["time",3,4,"考勤与假期","查看考勤|复核差异|查看假期|假勤申请|审批及核准|月结锁定|天气假日及设备"],["pay",3,5,"薪酬管理","查看批次|个人工资明细|试算与核对、工资调整及导入|财务复核|工资发放|请款与对账|导出薪酬"],["tax",3,6,"香港税务申报","查看税务|申报及暂扣|复核签署|导出税表"],["self",4,0,"员工自助","查看本人|申请假勤|工资核对|自助申报与领取税表|资料核对|文件签收|查看本人排班"],["manager",4,1,"主管自助","查看团队|团队审批|异常跟进"],["wx",4,2,"企业微信","查看快捷入口|查阅本人流程|查看处理记录|导出记录|通讯录同步|通知管理"],["hire",5,0,"招聘管理","查看记录|新增及办理|审批与确认|导出记录"],["kpi",5,1,"绩效管理","查看记录|新增及办理|审批与确认|导出记录"],["learn",5,2,"培训管理","查看记录|新增及办理|审批与确认|导出记录"],["risk",6,0,"合规预警中心","查看预警|跟进案件|导出"],["reports",6,1,"报表中心","查看报表|导出报表|人事报表|考勤报表|招聘报表|薪酬报表|行政报表|审计报表"],["hub",7,0,"主数据中台","查看同步总览|查看接收记录|查看快照内容|模拟接收|查看接口范围|处理异常|管理编码对照|导出接收记录|数据分发"],["rules",7,1,"地区与规则配置","查看配置|修改地区规则|参考法人配置"],["dict",7,2,"业务字典","查看字典|新增与启停"],["importer",7,3,"数据导入与导出","查看导入记录|批量导入|导出名册|附件打包"],["audit",8,0,"变更与审计","查询操作记录|导出日志"],["role",8,1,"权限与安全","查看角色|新增角色|配置功能权限|配置数据范围|分配成员|停用角色|账号管理|单点登录及安全"],["access",8,3,"权限申请","查看申请|提交申请|配置权限包|部门审批|人事复核|定期权限复核|查看缺失账号"],["accounts",8,4,"账号同步与对账","查看账号与推送|执行全量对账|补齐或停用账号|处理失败重试|配置推送方式|导出对账结果"],["offboard",8,5,"离职断权","查看离职任务|执行与重试|配置断权时限|导出执行记录"],["settings",8,2,"系统设置","显示与偏好|功能与规则索引|下载离线副本|规则导出"]]
 
 const verbsR82=["查看排班","编辑排班","发布排班","班次及来源设置","查看 468 提醒","导出月更表"]
 const indexR82=previous[3].g.length
@@ -1094,6 +1190,9 @@ Object.assign(phrases,{'佣金表':'佣金表','出发':'出發','额外奖金':
 Object.assign(phrases,{'打卡范围':'打卡範圍','范围内':'範圍內','预警':'預警','校验':'核驗','人员提醒':'人員提醒','入职地':'入職地','配置总览':'設定總覽','同一人':'同一人','在岗人数':'在職人數','工号':'職員編號','主办公地点':'主要辦公地點','其他办公地点':'其他辦公地點','集团直属':'集團直屬','品牌事业部':'品牌事業部','任职':'任職','多公司':'多公司','开账号':'開戶','开户':'開戶','职级序列':'職級序列','权限与安全':'權限與安全','考勤明细':'考勤明細','校验通过':'核驗通過','定位异常':'定位異常','当日':'當日','临期':'臨期','模拟':'模擬'})
 Object.assign(dict,{"岗":"崗","属":"屬","职":"職","范":"範","围":"圍","奖":"獎","导":"導","经":"經","纬":"緯","径":"徑","设":"設","证":"證","临":"臨","启":"啟","过":"過","预":"預","签":"簽","较":"較","团":"團","离":"離","录":"錄","内":"內","页":"頁","数":"數","侧":"側","认":"認","册":"冊","视":"視","核":"核","归":"歸","备":"備","称":"稱","费":"費","给":"給","额":"額","详":"詳","账":"賬","务":"務","档":"檔","应":"應","绑":"綁","线":"線","从":"從","旧":"舊","现":"現","显":"顯","阵":"陣","据":"據","继":"繼","续":"續","发":"發","滞":"滯"})
 Object.assign(phrases,{'待我审批':'待我審批','审批中心':'審批中心','审批记录':'審批紀錄','发起申请':'發起申請','我提交的':'我提交的','权限审批':'權限審批','权限申请':'權限申請','定期权限复核':'定期權限覆核','缺失账号':'缺失帳戶','申请事项':'申請事項','假勤申请':'假勤申請','审批进度':'審批進度','已办结':'已辦結','权限包':'權限包','退回':'退回'})
+Object.assign(phrases,{'设为主品牌':'設為主要品牌','主品牌':'主要品牌','业务归属':'業務歸屬','多选':'多選','核算地区':'核算地區'})
+Object.assign(phrases,{'我的排班':'我的排班','我的申请':'我的申請','打卡与假余':'打卡與假餘','假余':'假餘','已撤回':'已撤回','我的更表':'我的更表','打卡与余额':'打卡與餘額','权限包':'權限包','申请记录':'申請紀錄','提交假勤':'提交假勤','当前品牌':'目前品牌','可用余额':'可用餘額','补钟':'補鐘','选择申请事项':'選擇申請事項','请切换':'請切換','可申请':'可申請','已处理':'已處理'})
+Object.assign(phrases,{'导出日期范围':'匯出日期範圍','日期依据':'日期依據','确认导出':'確認匯出','结束日期':'結束日期','开始日期':'開始日期','快照日期':'快照日期','导出结果':'匯出結果','本月':'本月','近30天':'近30日','可导出':'可匯出','条记录':'筆記錄','兼职员工':'兼職員工','状态分布':'狀態分佈'})
 const re=new RegExp(Object.keys(phrases).sort((a,b)=>b.length-a.length).join('|')+'|[\\u4e00-\\u9fff]','g')
 const tr=s=>u.lang==='hk'?String(s??'').replace(re,x=>phrases[x]||dict[x]||x):String(s??'')
 const markup=s=>s.replace(/<[^>]+>|[^<]+/g,x=>x.startsWith('<')?x.replace(/ (placeholder|aria-label|title)="([^"]*)"/g,(_,k,v)=>` ${k}="${tr(v)}"`):tr(x))
@@ -1147,7 +1246,7 @@ function confirmAction(t,n,fn){modal(t,`<p>${n}</p>`,'','','compact',primary('�
 function check(k,obj){if(allow(k,obj))return true;error('当前角色没有此功能或数据权限');return false}
 const cleanDirty=()=>!u.dirty||confirm(tr('确认放弃未保存的修改吗？'))
 function resetUI(){u.dirFilter85=null;u.dirGroup85="";clearColumns84();u.batch7='';u.kind7='';u.from6=u.to6='';u.ids=[];u.sub='';u.filters6={};u.q=u.filter=u.filter2=u.tab='';u.pg=1;u.dirty=false;u.draft=null;u.tree='all';u.more=false}
-function go(id,t=''){
+function go(id,t='',sub93=''){
  ;[id,t]=move92(id,t)
  if(id==='shift')id='rota82';
  if(gateLocked8())return enforce8()
@@ -1155,11 +1254,12 @@ function go(id,t=''){
  if(!mod[id]||!can(id))return toast('当前角色没有此功能权限')
  if(!cleanDirty())return
  stop();resetUI();u.page=id;u.tab=t
+ if(id==='staff'&&t==='status6')u.sub=sub93
  const group=menu.find(m=>m.slice(1).includes(id));if(group)u.collapsed[group[0]]=false
  try{const url=new URL(location.href);url.searchParams.delete('tab');url.hash=id;if(url.href!==location.href)history.replaceState(null,'',url.href)}catch{}
  render();window.scrollTo(0,0)
 }
-function switchTab(id){if(u.page==='accounts'&&!['orphan','missing','batch'].includes(id))u.batch7='';u.tab=id;u.sub='';resetFilter()}
+function switchTab(id){if(u.page==='self')id=move92('self',id)[1];if(u.page==='accounts'&&!['orphan','missing','batch'].includes(id))u.batch7='';u.tab=id;u.sub='';resetFilter()}
 function setBrand(v){if(!cleanDirty())return render();if(v&&!allowedBrands().some(b=>b.id===v))return;u.brand=v;resetUI();render()}
 function navigation(){
  return menu.map(([name,...list],i)=>{
@@ -1182,7 +1282,7 @@ function render(){
  const last=$('sidenav')?.scrollTop||0,oldScroll=document.querySelector('.rlist')?.scrollTop||0,oldP=document.querySelector('.permPanel')?.scrollTop||0
  document.title=tr('大航集团HR系统 · '+title);document.documentElement.lang=u.lang==='hk'?'zh-Hant-HK':'zh-CN'
  document.body.classList.toggle('fold',u.fold)
- put($('app'),`<aside><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#165dff" d="M3 3h13a13 13 0 0 1 0 26h-3v-7h3a6 6 0 0 0 0-12H3z"/><path fill="#165dff" d="M3 13h7v16H3z"/><path fill="#34b9c3" d="M13 13h7l-7 7z"/></svg><span>大航集团HR系统</span></div><nav id="sidenav">${navigation()}</nav><div class="sidefoot">${btn(svg('sync')+'<span>切换演示身份</span>','identity()','navitem','','title="切换演示身份"')}</div></aside><main><header>${R(btn(svg('pane',18),'u.fold=!u.fold;render()','icon','','title="收起或展开"'),`<span class="crumb">${group}</span>`,svg('arrow',14),`<b>${title}</b>`)}<div class="row tools">${btn(svg('search')+'<span>搜索功能</span><kbd>Ctrl K</kbd>','searchPages()','tsearch')}<div class="language">${btn('繁',`u.lang='hk';remember8();render()`,u.lang==='hk'?'on':'')}${btn('&#31616;',`u.lang='cn';remember8();render()`,u.lang==='cn'?'on':'')}</div>${select('brand',[['','全部品牌'],...allowedBrands().map(b=>[b.id,b.name])],u.brand,'setBrand(this.value)')}${tag('模拟数据','quiet')}${can('todo')?btn(svg('msg')+count(taskList6().length),`go('todo')`,'icon noticeBell','','title="我的待办"'):''}${btn(`<span class="avatar">${admin()?'管':safe(actor()?.name?.[0]||'员')}</span>`+pair(admin()?'林嘉欣':safe(actor()?.name),E(active))+svg('down',14),'identity()','user')}</div></header><div class="page" data-screen="${page}">${admin()?'':`<div class="bar preview">正在预览 · ${E(active)}　${safe(actor()?.name||'')} ${link('退出预览','applyPersona()')}</div>`}<div class="bar title"><h1>${title} ${tip(pageTip6(page))}</h1><div class="row">${pageActions()}</div></div>${content}<footer>大航集团HR系统　·　V9.2 内部原型演示　·　资料保存在当前浏览器，请勿输入真实个人资料 ${admin()?link('预览尺寸','preview6()'):''} ${allow('settings.2')?link('保存网页副本','saveSite()'):''}</footer></div></main>`)
+ put($('app'),`<aside><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#165dff" d="M3 3h13a13 13 0 0 1 0 26h-3v-7h3a6 6 0 0 0 0-12H3z"/><path fill="#165dff" d="M3 13h7v16H3z"/><path fill="#34b9c3" d="M13 13h7l-7 7z"/></svg><span>大航集团HR系统</span></div><nav id="sidenav">${navigation()}</nav><div class="sidefoot">${btn(svg('sync')+'<span>切换演示身份</span>','identity()','navitem','','title="切换演示身份"')}</div></aside><main><header>${R(btn(svg('pane',18),'u.fold=!u.fold;render()','icon','','title="收起或展开"'),`<span class="crumb">${group}</span>`,svg('arrow',14),`<b>${title}</b>`)}<div class="row tools">${btn(svg('search')+'<span>搜索功能</span><kbd>Ctrl K</kbd>','searchPages()','tsearch')}<div class="language">${btn('繁',`u.lang='hk';remember8();render()`,u.lang==='hk'?'on':'')}${btn('&#31616;',`u.lang='cn';remember8();render()`,u.lang==='cn'?'on':'')}</div>${select('brand',[['','全部品牌'],...allowedBrands().map(b=>[b.id,b.name])],u.brand,'setBrand(this.value)')}${tag('模拟数据','quiet')}${can('todo')?btn(svg('msg')+count(taskList6().length),`go('todo')`,'icon noticeBell','','title="我的待办"'):''}${btn(`<span class="avatar">${admin()?'管':safe(actor()?.name?.[0]||'员')}</span>`+pair(admin()?'林嘉欣':safe(actor()?.name),E(active))+svg('down',14),'identity()','user')}</div></header><div class="page" data-screen="${page}">${admin()?'':`<div class="bar preview">正在预览 · ${E(active)}　${safe(actor()?.name||'')} ${link('退出预览','applyPersona()')}</div>`}<div class="bar title"><h1>${title} ${tip(pageTip6(page))}</h1><div class="row">${pageActions()}</div></div>${content}<footer>大航集团HR系统　·　V9.3 内部原型演示　·　资料保存在当前浏览器，请勿输入真实个人资料 ${admin()?link('预览尺寸','preview6()'):''} ${allow('settings.2')?link('保存网页副本','saveSite()'):''}</footer></div></main>`)
  document.querySelectorAll('[data-tri="1"]').forEach(c=>c.indeterminate=true)
  if($('sidenav'))$('sidenav').scrollTop=last;const activeButton=document.querySelector('.tabs>.btn.active');if(activeButton)activeButton.parentElement.scrollLeft=Math.max(0,activeButton.offsetLeft-48);document.body.classList.toggle('compactRows',!!db.compact)
  const oldList=document.querySelector('.rlist'),oldArea=document.querySelector('.permPanel');if(oldList)oldList.scrollTop=oldScroll;if(oldArea){const refs=document.querySelector('.historyPerm');if(refs&&pane)refs.open=true;oldArea.scrollTop=oldP}
@@ -1205,16 +1305,16 @@ function searchPages(){
  findPages('');$('needle').focus()
 }
 function findPages(s){
- put($('results'),Object.values(mod).filter(m=>can(m.id)&&has(m.label+' '+({guide:'导游管理 导游档案 领队 月排班',rota82:'ERP 回传记录 班次冲突 同日多班 排班 编更 调班 换班 班次 班次类别',adm0:'集团公告 警告信 规章制度 公示公告 已读日期 历史制度迁移 阅读次数 阅读来源',time:'假勤与加班审批 假期审批 加班与补休 考勤设备 添加设备',pay:(allow('pay.1')?'员工工资表 工资明细 银行转账 '+(allow('pay.2')?'薪资试算 个人试算 ':''):'')+(allow('pay.2')?'福利与津贴 福利及津贴 薪资结构':''),tax:'税表原表 IR56B IR56E IR56F IR56G IR56M 官网申报 回执归档 五年历史查询 课税年度 税表领取 税表预览 导出 PDF 下载明细 打印',self:'我的税表 本人税表核验 我的申请 我提交的 发起申请 假勤申请 权限申请 角色申请',flow83:'审批流 转正评估 上下游 权限审批 申请审批 假勤待审批 待我审批',sites:'门店 分行 生命周期 常务',relations83:'公司品牌 部门上下游 上级',role:'角色权限 角色授权 自定义角色 '+accessTabs92().map(x=>x[1]).join(' '),org:'组织架构 新增品牌',wx:'企业微信 快捷审批 推送 异常通知',shift:'月排班',docs:'合同台账 合同详情 合同变更 文件类型 续期',dict:'新增字典项 修改 个人信息 字段配置',staff:'员工名册 员工信息 基础信息 个人信息 多公司 ERP 开户 手机号 银行卡 合同 证件 全生命周期',hub:'数据中台 同步 接收日志 数据快照 接收记录',access:'角色申请 权限包 权限审批 定期复核 缺失账号',accounts:'每日全量对账 孤儿账号 缺失账号 SCIM REST Webhook',offboard:'离职断权 SLA 全部系统停用'}[m.id]||'')+' '+m.actions.filter((v,i)=>allow(m.id+'.'+i)).join(' '),s)).map(m=>btn(svg(pageIcon[m.id])+m.label+svg('arrow',14),searchTarget92(m.id,s)|| (m.id==='tax'&&/原表|IR56|官网申报|官網申報/i.test(s)?"go('tax','templates')":m.id==='tax'&&/税表领取|稅表領取|税表预览|稅表預覽|打印|列印|PDF/i.test(s)?"go('tax','pick')":m.id==='self'&&/税表|稅表/.test(s)?"go('self','myTax')":m.id==='pay'&&allow('pay.2')&&/福利|津贴|津貼|薪资结构|薪資結構/.test(s)?"go('pay','structure')":`go('${m.id}')`),'pick')).join('')||blank())
+ put($('results'),Object.values(mod).filter(m=>can(m.id)&&has(m.label+' '+({guide:'导游管理 导游档案 领队 月排班',rota82:'ERP 回传记录 班次冲突 同日多班 排班 编更 调班 换班 班次 班次类别',adm0:'集团公告 警告信 规章制度 公示公告 已读日期 历史制度迁移 阅读次数 阅读来源',time:'假勤与加班审批 假期审批 加班与补休 考勤设备 添加设备',pay:(allow('pay.1')?'员工工资表 工资明细 银行转账 '+(allow('pay.2')?'薪资试算 个人试算 ':''):'')+(allow('pay.2')?'福利与津贴 福利及津贴 薪资结构':''),tax:'税表原表 IR56B IR56E IR56F IR56G IR56M 官网申报 回执归档 五年历史查询 课税年度 税表领取 税表预览 导出 PDF 下载明细 打印',self:'我的税表 本人税表核验 '+self93.targets().map(x=>x[1]).join(' '),flow83:'审批流 转正评估 上下游 权限审批 申请审批 假勤待审批 待我审批',sites:'门店 分行 生命周期 常务',relations83:'公司品牌 部门上下游 上级',role:'角色权限 角色授权 自定义角色 '+accessTabs92().map(x=>x[1]).join(' '),org:'组织架构 新增品牌',wx:'企业微信 快捷审批 推送 异常通知',shift:'月排班',docs:'合同台账 合同详情 合同变更 文件类型 续期',dict:'新增字典项 修改 个人信息 字段配置',staff:'员工名册 员工信息 基础信息 个人信息 多公司 ERP 开户 手机号 银行卡 合同 证件 全生命周期',hub:'数据中台 同步 接收日志 数据快照 接收记录',access:'角色申请 权限包 权限审批 定期复核 缺失账号',accounts:'每日全量对账 孤儿账号 缺失账号 SCIM REST Webhook',offboard:'离职断权 SLA 全部系统停用'}[m.id]||'')+' '+m.actions.filter((v,i)=>allow(m.id+'.'+i)).join(' '),s)).map(m=>btn(svg(pageIcon[m.id])+m.label+svg('arrow',14),searchTarget92(m.id,s)|| (m.id==='tax'&&/原表|IR56|官网申报|官網申報/i.test(s)?"go('tax','templates')":m.id==='tax'&&/税表领取|稅表領取|税表预览|稅表預覽|打印|列印|PDF/i.test(s)?"go('tax','pick')":m.id==='self'&&/税表|稅表/.test(s)?"go('self','myTax')":m.id==='pay'&&allow('pay.2')&&/福利|津贴|津貼|薪资结构|薪資結構/.test(s)?"go('pay','structure')":`go('${m.id}')`),'pick')).join('')||blank())
 }
 function persist(){return write8()}
 function download(name,data,mime='text/csv;charset=utf-8'){
  const e=document.createElement('a');e.download=name;e.href=URL.createObjectURL(new Blob([data],{type:mime}));document.body.appendChild(e);e.click();e.remove();setTimeout(()=>URL.revokeObjectURL(e.href),2000)
 }
-function csv(name,h,rows){
+function saveCsv93(name,h,rows,range=''){
  const body=[h,...rows].map((r,i)=>r.map(c=>{let v=String(c??'');if(!i)v=tr(v);if(/^\s*[=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n')
  download('DH-'+tr(name)+'-'+today()+'.csv','\ufeff'+body)
- audit('导出',name,rows.length+' 条');persist();toast('已生成 CSV')
+ audit('导出',name,rows.length+' 条'+(range?' · '+range:''));persist();toast('已生成 CSV')
 }
 
 
@@ -1268,7 +1368,7 @@ function timeline(a){return `<div class="timeline">${a.map(x=>`<div><b>${E(x.act
 
 const regionOptions=[['','请选择'],...areas]
 function roster(filter=true,keyword=u.q){
- const f=u.filters6||{};return scoped(db.staff,'staff.0').filter(p=>['type','dept','job','rule','status','source7','company83','secondary83','free83','brand'].every(k=>!f[k]||(k==='status'?staffState7(p):k==='free83'?(p.free83?'无需打卡':'需打卡'):p[k]||'_')===f[k])&&(!f.from||p.join>=f.from)&&(!f.to||p.join<=f.to)&&(!filter||!u.tab||u.tab==='roster'||u.tab==='all'||!['multi91','diff','在职','离职'].includes(u.tab)||(u.tab==='multi91'?multiCompany91(p):u.tab==='diff'?p.base!==p.entry:u.tab==='在职'?inJob(p):p.status==='离职'||p.separated7))&&(!u.filter||p.base===u.filter)&&(!u.filter2||p.entry===u.filter2)&&has([p.name,p.id,brand(p.brand),personKey91(p),dept(p.dept),post(p.job),p.source7,p.type,companyName83(p),dept(p.secondary83),p.free83?'无需打卡':''].join(' '),keyword)).sort((a,b)=>f.sort?String(a[f.sort]||'').localeCompare(String(b[f.sort]||''),'zh')*(f.rev==='降序'?-1:1):0)
+ const f=u.filters6||{};return staffRows93().filter(p=>(!f.brand||staffVisibleBrands93(p).includes(f.brand))&&['type','dept','job','rule','status','source7','company83','secondary83','free83'].every(k=>!f[k]||(k==='status'?staffState7(p):k==='free83'?(p.free83?'无需打卡':'需打卡'):p[k]||'_')===f[k])&&(!f.from||p.join>=f.from)&&(!f.to||p.join<=f.to)&&(!filter||!u.tab||u.tab==='roster'||u.tab==='all'||!['multi91','diff','在职','离职'].includes(u.tab)||(u.tab==='multi91'?multiCompany91(p):u.tab==='diff'?p.base!==p.entry:u.tab==='在职'?inJob(p):p.status==='离职'||p.separated7))&&(!u.filter||p.base===u.filter)&&(!u.filter2||p.entry===u.filter2)&&has([p.name,p.id,staffBrandNames93(p),personKey91(p),dept(p.dept),post(p.job),p.source7,p.type,companyName83(p),dept(p.secondary83),p.free83?'无需打卡':''].join(' '),keyword)).sort((a,b)=>f.sort?String(a[f.sort]||'').localeCompare(String(b[f.sort]||''),'zh')*(f.rev==='降序'?-1:1):0)
 }
 function staffInfo(id){
  return staffCard83(id)
@@ -1706,7 +1806,7 @@ function exportData(k){
  }
  const rows=matchingData(k).filter(x=>allow(key,myEvent(x))&&(k!=='shift'||u.tab&&u.tab!=='month'||x.data.日期.startsWith(u.month)))
  const fields=k==='wx'?['kind','result','date']:cols[k].slice(1)
- csv(mod[k].label,['品牌','来源单号','版本','业务摘要',...k==='wx'?['类型','结果','日期']:fields,'状态'],rows.map(x=>[brand(x.brand),x.no,x.ver,x.summary,...fields.map(f=>x.data[f]),liveState(x)]))
+ csv(mod[k].label,['品牌','来源单号','版本','业务摘要',...k==='wx'?['类型','结果','日期']:fields,'状态'],rows.map(x=>[brand(x.brand),x.no,x.ver,x.summary,...fields.map(f=>x.data[f]),liveState(x)]),{extra:[['接收时间',rows.map(x=>x.at)]]})
 }
 
 
@@ -1726,7 +1826,7 @@ function makeSite6(){
  return '<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大航集团HR系统</title><style>'+document.querySelector('style').textContent+'</style></head><body><div id="app"></div><dialog id="dialog"></dialog><dialog id="reader8" aria-labelledby="n8Title" aria-modal="true" closedby="none"></dialog><div id="toast" role="status" hidden></div><scr'+'ipt>'+document.querySelector('script').textContent+'<\/script></body></html>'
 }
 function saveSite(){if(!check('settings.2'))return
- download('大航集团HR系统-V9.2.html',makeSite6(),'text/html;charset=utf-8');toast('已生成独立网页')
+ download('大航集团HR系统-V9.3.html',makeSite6(),'text/html;charset=utf-8');toast('已生成独立网页')
 }
 
 
@@ -1770,7 +1870,7 @@ function actions6(k){
  case 'life':return action('life.1','登记人事异动','change6()','primary','plus')
  case 'home':return btn('配置总览','configHome91()','','settings')
  case 'staff':return action('staff.7','发起核对','invite6()')+action('staff.6','导出名册','exportPeople()','','download')+joinButton86()
- case 'self':return allow('self.0',actor())&&allow('flow83.1')?primary('发起申请','flowStart83()','plus'):''
+ case 'self':return ''
  case 'role':if(!allow('role.0')||['accounts','security','packs','reviews','missing'].includes(u.tab))return '';break
  case 'dict':return action('dict.1','新增字典项','addDict6()','primary','plus')
  case 'rules':return action('rules.1','新增规则版本','editRules6()','primary','plus')
@@ -1855,7 +1955,7 @@ function company6(id='',save=false){
 }
 function filters6(save=false){
  const f=u.filters6||{},pick=(name,k,xs)=>field(name,k,f[k],[['','全部'],...xs],false)
- if(!save)return modal('名册组合筛选',fields(pick('所属品牌','brand',pairs(peopleUnits91()))+pick('次部门','secondary83',[['_','无次部门'],...db.depts.filter(d=>peopleUnits91().some(b=>d.brand===b.id)).map(d=>[d.id,unit83(d)])])+pick('打卡要求','free83',['需打卡','无需打卡'])+pick('规则地区','rule',areas)+pick('类型','type',typeOptions85(null,true))+pick('签约公司','company83',pairs(db.companies83))+pick('员工来源','source7',origins7)+pick('部门','dept',db.depts.filter(d=>peopleUnits91().some(b=>d.brand===b.id)).map(d=>[d.id,brand(d.brand)+' · '+d.name]))+pick('岗位','job',db.jobs.map(j=>[j.id,brand(find(db.depts,j.dept).brand)+' · '+j.name]))+pick('状态','status',['在职','试用','停职','离职','离职待封存'])+field('入职起日','from',f.from,'date',false)+field('入职止日','to',f.to,'date',false)+pick('排序字段','sort',[['id','工号'],['name','姓名'],['join','入职日期']])+field('排序方式','rev',f.rev,['升序','降序'])),'filters6(true)','应用','compact')
+ if(!save)return modal('名册组合筛选',fields(pick('品牌','brand',pairs(peopleUnits91()))+pick('次部门','secondary83',[['_','无次部门'],...db.depts.filter(d=>peopleUnits91().some(b=>d.brand===b.id)).map(d=>[d.id,unit83(d)])])+pick('打卡要求','free83',['需打卡','无需打卡'])+pick('规则地区','rule',areas)+pick('类型','type',typeOptions85(null,true))+pick('签约公司','company83',pairs(db.companies83))+pick('员工来源','source7',origins7)+pick('部门','dept',db.depts.filter(d=>peopleUnits91().some(b=>d.brand===b.id)).map(d=>[d.id,brand(d.brand)+' · '+d.name]))+pick('岗位','job',db.jobs.map(j=>[j.id,brand(find(db.depts,j.dept).brand)+' · '+j.name]))+pick('状态','status',['在职','试用','停职','离职','离职待封存'])+field('入职起日','from',f.from,'date',false)+field('入职止日','to',f.to,'date',false)+pick('排序字段','sort',[['id','工号'],['name','姓名'],['join','入职日期']])+field('排序方式','rev',f.rev,['升序','降序'])),'filters6(true)','应用','compact')
  const v=read();if(v.from&&v.to&&v.from>v.to)return error('开始日期不能晚于结束日期')
  u.filters6=v;u.pg=1;done('筛选条件已应用')
 }
@@ -1867,7 +1967,7 @@ function staff6(){
  if(t==='roster')return menu+staffPage()
  if(t.endsWith('6')&&a.some(x=>x[0]===t))return menu+staffFacets6(t)
  if(t==='verify'&&allow('staff.7'))return menu+checksPage6()
- const staff=scoped(db.staff,'staff.0')
+ const staff=staffRows93()
  if(t==='duplicate'&&allow('staff.8'))return menu+duplicatePage91(staff)
  if(t==='history'){const rows=db.logs.filter(x=>x.staffId&&!/借用|归还/.test(x.action)&&staff.some(p=>p.id===x.staffId&&allow('staff.1',p))&&has([x.who,x.staffId,x.action].join(),u.q));return menu+box('档案历史',search('工号或事项')+'<div class="pad">'+timeline(slice(rows).map(x=>allow('staff.8',emp(x.staffId))?x:{...x,note:'按权限隐藏变动值'}))+'</div>'+pager(rows.length))}
  const list=staff.filter(p=>has([p.name,p.id,p.type,allow('staff.8',p)?p.cert:'',p.status].join(),u.q))
@@ -2189,7 +2289,7 @@ function risk6(){
 function riskExport6(){
  if(!allow('risk.2'))return
  let k=l6RiskKey(),{h,z}=l6RiskRows(k),n=l6Rt.find(x=>x[0]===k)[1]
- csv(n,h,(k==='guides91'?guideRows91('risk.2').z:z.filter(x=>!x.scope91||reminder91('risk.2',x.scope91))).map(x=>x.r));audit('导出'+n,'合规预警',z.length+' 条','HR',actor())
+ csv(n,h,(k==='guides91'?guideRows91('risk.2').z:z.filter(x=>!x.scope91||reminder91('risk.2',x.scope91))).map(x=>x.r))
 }
 function case6(){
  const a=scoped(db.staff,'risk.0').filter(p=>allow('risk.1',p))
@@ -2486,18 +2586,19 @@ const d6packable=p=>d6range('docs.3',p)&&allow('docs.0',p)||d6range('importer.3'
 function pack6(){
  const ps=db.staff.filter(d6packable)
  if(!ps.length)return error('无可打包人员')
- modal('附件打包',note('按工号和姓名建立独立目录。只导出当前版本。'+(hasColumns84()&&query84.ids?'本次打包仅包含与列筛选结果相符的文件。':'')+'无上传原件的演示文件使用文本样本。')+field('员工','who','*',[['*','全部授权员工'],...ps.map(p=>[p.id,p.id+' · '+p.name])])+field('文件类别','kind','*',[['*','全部类别'],...docKinds85('',true)]),'d6pack()','生成 ZIP','compact')
+ modal('附件打包',note('按工号和姓名建立独立目录。只导出当前版本。'+(hasColumns84()&&query84.ids?'本次打包仅包含与列筛选结果相符的文件。':'')+'无上传原件的演示文件使用文本样本。')+field('员工','who','*',[['*','全部授权员工'],...ps.map(p=>[p.id,p.id+' · '+p.name])])+field('文件类别','kind','*',[['*','全部类别'],...docKinds85('',true)])+packRange93(),'d6pack()','生成 ZIP','compact')
 }
 function d6pack(){
  const v=read(),items=[]
+ if(v.from93&&v.to93&&v.from93>v.to93)return error('开始日期不能晚于结束日期')
  for(const x of db.docs){
  const p=emp(x.staffId)
- if(!includeRow84(x)||!d6packable(p)||v.who!=='*'&&p.id!==v.who||v.kind!=='*'&&x.kind!==v.kind)continue
+ if(!inRange93(span93(x.start,'生效日期'),v.from93,v.to93)||!includeRow84(x)||!d6packable(p)||v.who!=='*'&&p.id!==v.who||v.kind!=='*'&&x.kind!==v.kind)continue
  items.push([d6safe(p.id+'_'+p.name)+'/'+x.id+'_V'+x.version+'_'+d6safe(d6attached(x)),d6bytes(x)])
  }
  if(!items.length)return error('未找到符合条件的文件')
  download('DH-'+today()+'.zip',d6zip(items),'application/zip')
- audit('批量下载附件',v.who,v.kind+' · '+items.length+' 份');done('已打包 '+items.length+' 份文件')
+ audit('批量下载附件',v.who,v.kind+' · '+items.length+' 份 · '+dateNote93('生效日期',v.from93,v.to93));done('已打包 '+items.length+' 份文件')
 }
 
 
@@ -2552,14 +2653,13 @@ function attendance6(){
 }
 function self6(){
  const p=actor();if(!p||!inJob(p)||!can('self',p)&&!allow('access.0',p))return blank('当前员工没有自助权限')
- const items=[['myShift','我的更表','self.6'],['mine','我提交的'],['myApply','假勤申请','self.1'],['myPay','我的工资单','self.2'],['myDeclare','自助申报','self.3'],['myTax','我的税表','self.3'],['myCheck','资料核对','self.4'],['myClock','打卡与余额'],['mySign','待签文件','self.5']].filter(x=>!x[2]||allow(x[2],p))
+ const items=[['myShift','我的排班','self.6'],['mine','我的申请'],['myPay','我的工资单','self.2'],['myDeclare','自助申报','self.3'],['myTax','我的税表','self.3'],['myCheck','资料核对','self.4'],['myClock','打卡与假余'],['mySign','待签文件','self.5']].filter(x=>!x[2]||allow(x[2],p))
  if(!allow('self.0',p))items.length=0
- if(allow('access.0',p))items.splice(Math.min(2,items.length),0,['apply','权限申请'])
+ if(!items.length&&allow('access.0',p))items.push(['mine','我的申请'])
  if(!items.length)return blank('没有可用的自助事项')
  const t=items.find(x=>x[0]===u.tab)?.[0]||items[0][0]
  const head=`<div class="bar">${actorSelect6()}${tag(brand(p.brand))}</div>`+tabs(items.map(a=>a.slice(0,2)),t)
- if(t==='mine')return head+approvalList92(true)
- if(t==='apply')return head+myAccess92(p)
+ if(t==='mine'){u.tab='mine';return head+self93.mine(p)}
  const b=p6bal(p),a=attendanceRow(p)
  return head+(t==='myShift'?r82mine(p)+receipts6('self.6',p):t==='myCheck'?checksPage6(p):t==='myClock'?meter([['年假余额',b.annual,'天'],['积假',b.extra,'天'],['补偿假',b.comp,'天']])+box('上下班打卡',table('日期 班次 上班 下班 结果',[[today(),E(a.shift),a.actual,db.objects.find(x=>x.k==='punch'&&x.staffId===p.id&&x.op!=='撤销'&&x.data.日期===today())?.data.下班||'—',tag(a.mark)]])):t==='mySign'?signDocs6(p):personal6(p,t))
 }
@@ -2657,7 +2757,7 @@ function settingsPage(){
  const a=spec.flatMap(([k,i,j,l])=>can(k)?v4leaf(k).map(f=>({k,i,j,l,...f})):[]).filter(x=>(!u.filter||x.i+1===+u.filter)&&has([x.n,x.d,x.l].join(),u.q))
  return tabs(items,t)+box(listTitle6('功能及规则',a),search('模块或规则关键词',choose('folder','全部菜单',previous.filter((b,i)=>i!==5).map(b=>[b.id,b.name]),'filter'))+table(['一级菜单','二级菜单','具体功能','业务规则','操作'],slice(a).map(x=>[menu[x.i][0],x.l,x.n,x.d?tip(x.d):'—',open6(x.k,'','进入页面')]))+pager(a.length),action('settings.3','导出核对表','rulesExport6()','','download'))
  }
- return tabs(items,t)+box('系统设置',`<div class="pad">${t==='prefs'?line('显示语言','语言独立于品牌、入职地和核算规则。',select('lang',[['hk','香港繁体'],['cn','简体中文']],u.lang,'u.lang=this.value;remember8();render()'))+line('表格密度','切换后即时生效。',select('density',[['full','标准'],['mini','紧凑']],db.compact?'mini':'full',"db.compact=this.value==='mini';render()")):line('演示身份','按角色或按员工预览菜单、操作及数据范围。',btn(admin()?'切换身份':'退出预览','identity()'))+(allow('settings.2')?line('独立网页','网页副本只含初始模拟资料。',btn('下载 V9.2 网页','saveSite()','','download')):'')+(admin()?line('不同尺寸预览','按桌面窗口宽度查看当前业务页面。',btn('预览页面','preview6()'))+line('原版对照','查看原始 V4 页面与交互，旧样本独立运行。',btn('V4 原貌','preview6(true)'))+line('恢复初始样本','只清除本浏览器的 V8 模拟变更。',btn('重置演示',`confirmAction('恢复演示数据','确认清除本机 V8 演示变更？','restoreDemo()')`)):'')}</div>`)
+ return tabs(items,t)+box('系统设置',`<div class="pad">${t==='prefs'?line('显示语言','语言独立于品牌、入职地和核算规则。',select('lang',[['hk','香港繁体'],['cn','简体中文']],u.lang,'u.lang=this.value;remember8();render()'))+line('表格密度','切换后即时生效。',select('density',[['full','标准'],['mini','紧凑']],db.compact?'mini':'full',"db.compact=this.value==='mini';render()")):line('演示身份','按角色或按员工预览菜单、操作及数据范围。',btn(admin()?'切换身份':'退出预览','identity()'))+(allow('settings.2')?line('独立网页','网页副本只含初始模拟资料。',btn('下载 V9.3 网页','saveSite()','','download')):'')+(admin()?line('不同尺寸预览','按桌面窗口宽度查看当前业务页面。',btn('预览页面','preview6()'))+line('原版对照','查看原始 V4 页面与交互，旧样本独立运行。',btn('V4 原貌','preview6(true)'))+line('恢复初始样本','只清除本浏览器的 V8 模拟变更。',btn('重置演示',`confirmAction('恢复演示数据','确认清除本机 V8 演示变更？','restoreDemo()')`)):'')}</div>`)
 }
 function rulesExport6(){
  if(!check('settings.3')||!check('settings.1'))return
@@ -2684,9 +2784,10 @@ function extraPayroll6(t){
  return box('分地区岗位薪资结构 '+tip('福利与津贴、奖金及提成与基本工资共同计入应发金额。兜底金额只作记录，不参与工资计算。修改仅用于后续试算，保留已生成的工资快照。'),pay84.jobControls()+table(['品牌 / 部门','岗位','地区','基本工资','固定加班工资','福利与津贴','奖金提成','其他代扣','兜底金额','操作'],slice(rows).map(x=>{const p=p6conf(x,x.job);return [pair(E(brand(x.brand)),E(dept(x.dept))),E(post(x.job)),x.rule,p.salary||'员工主档',x.rule==='深圳'?p6m(p.fixedOT):'—',p.benefit,p.bonus,p.other,p6m(p.floor91),link('配置',`u.p6rule='${x.rule}';p6structure('${x.job}')`)]}))+pager(rows.length),primary('导入岗位薪资结构',"pay91.openImport('job')"))
 }
 function staffFacets6(t){
- const a=scoped(db.staff,'staff.0').filter(p=>has([p.id,p.name,p.type,p.status].join(),u.q))
+ if(t==='status6')return statusPage93()
+ const a=staffRows93().filter(p=>has([p.id,p.name,p.type,p.status,staffBrandNames93(p)].join(),u.q))
 
- if(t==='detail6')return box('员工详情',search('工号或姓名')+table('工号 员工 员工来源 部门 岗位 入职日期 操作',slice(a).map(p=>[p.id,E(p.name),E(p.source7),E(dept(p.dept)),E(post(p.job)),p.join,action('staff.1','打开档案',`staffInfo('${p.id}')`,'link','',p)]))+pager(a.length))
+ if(t==='detail6')return box('员工详情',search('工号或姓名')+table('工号 员工 员工来源 品牌 部门 岗位 入职日期 操作',slice(a).map(p=>[p.id,E(p.name),E(p.source7),E(staffBrandNames93(p)),E(dept(p.dept)),E(post(p.job)),p.join,action('staff.1','打开档案',`staffInfo('${p.id}')`,'link','',p)]))+pager(a.length))
  const xs=t==='type6'?typeOptions85(null,true):['在职','试用','停职','离职','离职待封存'],key=t==='type6'?'type':'status'
  return box(t==='type6'?'员工类型':'任职状态',table('分类 香港 深圳 人数 操作',xs.map((n,i)=>{const ps=a.filter(p=>(key==='status'?staffState7(p):p[key])===n);return [n,...areas.map(place=>ps.filter(p=>p.rule===place).length),ps.length,link('查看名册',`pickFacet6('${key}',${i})`)]})))
 }
@@ -2738,6 +2839,8 @@ function r6data(exporting=false){
  const asStaff=a=>byPerson((a||[]).map(x=>({...x,staffId:x.staffId||x.staff})))
  const pct=(n,m)=>m?(100*n/m).toFixed(1)+'%':'—'
  const dat=(s,a,msg='')=>({headers:s.split(' '),all:a,msg})
+ const groupedRows93=new Map()
+ const detail93=(items,dates,reduce)=>{const row=reduce(items);if(exporting)groupedRows93.set(row,{items,dates,reduce});return row}
  const grouped=(a,ks,make)=>r6group(a,x=>JSON.stringify(ks.map(k=>x[k])),make)
  const pick=(obj,...keys)=>{for(const k of keys)if(obj?.[k]!=null&&obj[k]!=='')return obj[k];return '—'}
  function build(){
@@ -2823,10 +2926,10 @@ function r6data(exporting=false){
  case 1:return dat('资产编号 名称 品牌 工号 保管人 部门 状态',assets.filter(x=>x.holder&&person(x.holder)).map(x=>[x.id,x.name,brand(x.brand),x.holder,who(x.holder),dept(person(x.holder)?.dept),x.state]))
  case 2:return dat('资产编号 名称 品牌 变更时间 变动类型 经办人',assets.flatMap(x=>(x.history||[]).map(r=>[x.id,x.name,brand(x.brand),r.at||r[0],r.action||r.state||r[1],r.by||'—'])))
  case 3:return dat('编号 名称 公司 保管人 盘点结果 当前状态',assets.filter(x=>/异常|差异|损|亏|盈|不符|遗失/.test(inventory(x))).map(x=>[x.id,x.name,brand(x.brand),who(x.holder),inventory(x),x.state]))
- case 4:return dat('品牌 盘点结果 资产数 购入金额合计',r6group(assets,x=>x.brand+'-'+inventory(x),(g,x)=>[brand(x.brand),inventory(x),g.length,r6sum(g,'购入金额')]))
+ case 4:return dat('品牌 盘点结果 资产数 购入金额合计',r6group(assets,x=>x.brand+'-'+inventory(x),(g,x)=>detail93(g,{'购入日期':y=>y.购入日期,'盘点日期':y=>lastAction93(y,/盘点/)},a=>[brand(x.brand),inventory(x),a.length,r6sum(a,'购入金额')])))
  case 5:return dat('公司 保管人 资产编号 资产名称 离职交接 资产状态',assets.filter(x=>x.holder&&person(x.holder)&&(person(x.holder).status==='离职'||db.outs.some(y=>y.staffId===x.holder&&!/驳回|撤回/.test(y.state)))).map(x=>[brand(x.brand),who(x.holder),x.id,x.name,db.outs.find(y=>y.staffId===x.holder)?.state||'待回收',x.state]))
  case 6:return dat('品牌 地区 租约 开始日期 截止日期 租金 押金 状态',items(1).map(x=>[brand(x.brand),x.地区,x.name,x.开始日期,due(x),x.租金,x.押金,x.state]))
- case 7:return dat('品牌 运营商 总数 使用数 闲置数 月费合计',grouped(items(3),['brand','运营商'],(g,x)=>[brand(x.brand),x.运营商,g.length,g.filter(y=>y.holder).length,g.filter(y=>!y.holder).length,r6sum(g,'月费')]))
+ case 7:return dat('品牌 运营商 总数 使用数 闲置数 月费合计',grouped(items(3),['brand','运营商'],(g,x)=>detail93(g,{'开始日期':y=>y.开始日期,'截止日期':y=>y.截止日期},a=>[brand(x.brand),x.运营商,a.length,a.filter(y=>y.holder).length,a.filter(y=>!y.holder).length,r6sum(a,'月费')])))
  case 8:return dat('品牌 文件名称 地区 文件类别 截止日期 状态',items(4).map(x=>[brand(x.brand),x.name,x.地区,pick(x,'类别','文件类别','类型'),due(x),x.state]))
  case 9:return dat('品牌 公告标题 发布日期 已读 未读 阅读率 累计阅读次数',items(0).filter(x=>!x.to8&&x.类别!=='警告信'||manageNews8(x)).map(x=>{const a=a6readers(x).filter(p=>person(p.id)),n=a.filter(p=>x.seen?.[p.id]).length;return [a6scope(x),x.name,x.发布日期,n,a.length-n,pct(n,a.length),a.reduce((s,p)=>s+reading84(x,p.id).n,0)]}))
  case 10:return dat('品牌 申请人 车辆 日期 开始时间 结束时间 需要司机 进度',items(10).map(x=>[brand(x.brand),who(x.staffId),x.车辆,x.日期,x.开始时间,x.结束时间,x.是否需要司机,x.state]))
@@ -2836,14 +2939,14 @@ function r6data(exporting=false){
  if(i===5){
  if(j===0){
  const a=[...view(db.requests),...view(db.changes),...view(d).filter(x=>[7,8,10].includes(+x.i)).map(x=>({...x,kind:({7:'采购',8:'用章',10:'用车'})[x.i]})),...view(db.flows83).filter(x=>x.module!=='life'&&x.data?.i!==10).map(x=>({...x,kind:x.type}))]
- return dat('品牌 类型 状态 单据数',grouped(a,['brand','kind','state'],(g,x)=>[brand(x.brand),x.kind,x.state,g.length]))
+ return dat('品牌 类型 状态 单据数',grouped(a,['brand','kind','state'],(g,x)=>detail93(g,{'单据日期':y=>y.created||y.at||y.发布日期||y.day||y.date||y.日期},a=>[brand(x.brand),x.kind,x.state,a.length])))
  }
  if(j===3)return dat('接收时间 来源 对象 来源单号 版本 接收结果',view(db.events).map(x=>[x.at,x.channel,typeof objName==='function'?objName(x.k):x.k,x.no,x.ver,x.status]))
  const re=j===1?/查阅|查詢|查看|敏感|核验|解密|口令/:/导出|下载|打包|领取/
  return dat('时间 来源 操作人 操作 品牌',view(db.logs).filter(x=>re.test(x.action)).map(x=>[x.at,x.source,x.by,x.action,brand(x.brand)]),'仅展示操作摘要。银行账号、证件号码及原始附件均不纳入报表。')
  }}
  const r=build(),str=v=>v==null||v===''?'—':typeof v==='boolean'?v?'是':'否':Array.isArray(v)?v.join('、'):typeof v==='object'?'—':String(v)
- const rows=r.all.map(row=>row.map(str)).filter(row=>has(row.join(' '),u.q))
+ const rows=r.all.map(row=>{const line=row.map(str);if(groupedRows93.has(row))line.group93=groupedRows93.get(row);return line}).filter(row=>has(row.join(' '),u.q))
  return {...r,rows,name,nav,tab,list,key:key[0],category:r6titles[i]}
 }
 function reports6(){
@@ -2858,7 +2961,8 @@ function r6export(){
  const r=r6data(true)
  if(r&&hasColumns84())r.rows=r.rows.filter(row=>matchColumns84(row.map(x=>simpleText84(tr(x))),query84.defs,query84.values))
  if(!r?.rows.length)return error('当前没有可导出的记录')
- csv(r.category+'-'+r.name,r.headers,r.rows)
+ if(r.rows[0].group93)return groupedExport93(r)
+ csv(r.category+'-'+r.name,r.headers,r.rows,{extra:reportDays93(r)})
 }
 
 
@@ -3104,8 +3208,8 @@ function import6(){
  return nav+box('范围内员工 · '+rows.length,search('工号、姓名、部门、岗位或状态',choose('b6r','全部地区',b6pool,'filter')+choose('b6t','全部员工类型',typeOptions85(null,true),'filter2'))+table(['工号','姓名','所属品牌','部门','地区','员工类型','状态'],slice(rows).map(p=>[p.id,E(p.name),E(brand(p.brand)),E(dept(p.dept)),p.rule,p.type,tag(p.status)]))+pager(rows.length),btn('导出当前结果','b6dump()','primary'))
  }
  if(t==='附件导出')return nav+box('按人员和文件类型打包',`<div class="pad">${note('身份证、回乡证、护照、银行卡、雇佣合约等附件按工号和姓名分目录导出。仅打包当前版本，下载会记录操作日志。')}<br>${btn('选择附件并打包','pack6()','primary')}</div>`)
- const logs=db.logs.filter(x=>/导出|下载/.test(x.action)&&(admin()||allow('audit.0',x)||actor()?.name===x.by)&&(!u.brand||!x.brand||x.brand===u.brand)&&has([x.by,x.who,x.action,x.note].join(' '),u.q))
- return nav+box('导出及下载记录 · '+logs.length,search('操作人、文件、批次')+table(['时间','操作人','操作','对象','备注'],slice(logs).map(x=>[x.at,E(x.by),E(x.action),E(x.who),rt85show(x,'note',E(x.note))]))+pager(logs.length))
+ const logs=db.logs.filter(x=>inRange93(span93(x.at,'时间'),u.from6,u.to6)&&/导出|下载/.test(x.action)&&(admin()||allow('audit.0',x)||actor()?.name===x.by)&&(!u.brand||!x.brand||x.brand===u.brand)&&has([x.by,x.who,x.action,x.note].join(' '),u.q))
+ return nav+box('导出及下载记录 · '+logs.length,search('操作人、文件、批次',historyDates93())+table(['时间','操作人','操作','对象','备注'],slice(logs).map(x=>[x.at,E(x.by),E(x.action),E(x.who),rt85show(x,'note',E(x.note))]))+pager(logs.length))
 }
 
 const a6titles=['集团公告','租约管理','固定资产','电话卡','文件档案','车辆管理','会议室','采购管理','用章管理','开票资料','用车申请','物资申请']
@@ -3212,8 +3316,8 @@ function admin6(i){
 function a6csv(i){
  if(i===0)return exportNews8()
  if(!allow(a6key(i,2)))return
- const cols=a6cols[i].split(' ')
- csv(a6titles[i],['编号',a6main[i],'品牌',...cols,'状态'],a6list(i).filter(x=>allow(a6key(i,2),x)&&includeRow84(x)).map(x=>[x.id,x.name,a6scope(x),...cols.map(k=>a6val(x,k)),a6status(x)]))
+ const cols=a6cols[i].split(' '),data93=a6list(i).filter(x=>allow(a6key(i,2),x)&&includeRow84(x))
+ csv(a6titles[i],['编号',a6main[i],'品牌',...cols,'状态'],data93.map(x=>[x.id,x.name,a6scope(x),...cols.map(k=>a6val(x,k)),a6status(x)]),{extra:adminDays93(i,data93)})
 }
 
 const a6types={类别:['制度','警告信','公示公告','通知'],阅读要求:['强制阅读','普通阅读'],正文:'textarea',地区:['香港','深圳'],文件类别:a6docs,物业类型:['门市','写字楼','仓库'],会议室:['一号会议室','二号会议室','培训室'],印章:['公章','合同章','财务章'],是否需要司机:['是','否'],来源:['员工申请','行政补发'],盘点:['账实相符','盘盈','盘亏','损坏']}
@@ -3248,7 +3352,7 @@ function a6form(i){
  }
  if(i===4)body+=note('证照编号按文件类别记录登记号码、牌照号码、统一社会信用代码或许可证编号。')+'<div id="extra6" style="grid-column:1/-1" class="fields">'+a6parts(a6docs[0])+'</div>'
  if([1,9].includes(i)&&!allow(a6key(i,3)))return error('新增银行资料须有敏感字段权限')
- modal(i===5?'新增车辆':'新增'+a6titles[i],([5,9,10,11].includes(i)?note('适用于深圳地区'):'')+fields(body)+field('附件名称（模拟）','附件','','text',false),`a6save(${i})`,i===0?'发布':'确认提交')
+ modal(i===5?'新增车辆':'新增'+a6titles[i],([5,9,10,11].includes(i)?note('适用于深圳地区'):'')+fields(body)+(i===1?adminFiles93.input(i):field('附件名称（模拟）','附件','','text',false)),`a6save(${i})`,i===0?'发布':'确认提交')
 }
 function a6room(){
  if(!check('adm6.3'))return
@@ -3284,6 +3388,7 @@ function a6save(i){
  else if(!db.adm.some(y=>y.i===5&&y.brand===v.brand&&y.司机===v.指定司机))return error('请指定本公司司机')
  }
  if([6,10].includes(i)&&(v.日期<today()||!v.开始时间||v.开始时间>=v.结束时间||a6conflict({...v,i})))return error('日期、起止时间不正确或预约资源已被占用')
+ if(i===1)return adminFiles93.commit(i,v)
  const x=a6add(i,v.brand,v.name,v)
  audit('新增'+a6titles[i],x.id,x.name,'HR',x)
  done(i===6?'预约已自动通过':i===0?'已发布，员工可在自助查看':'已保存')
@@ -3295,7 +3400,7 @@ function a6detail(id){
  const i=x.i,keys=Object.keys(x).filter(k=>/[\u4e00-\u9fff]/.test(k)&&k!=='附件')
  const ops=(a6flow[i][x.state]||[]).filter(a=>a6act(x,a))
  if(i===1||i===9)audit('查阅银行资料',id,allow(a6key(i,3),x)?'授权查看':'遮蔽显示','HR',x)
- let detail=infos([['登记号',id],[a6main[i],E(x.name)],['所属品牌',E(a6scope(x))],['当前状态',tag(x.state)],...(x.staffId?[['关联员工',E(a6val(x,'申请人'))+' · '+E(x.staffId)]]:[]),...keys.map(k=>[k,['用途','备注','事由','说明'].includes(k)?rt85show(x,k,E(a6val(x,k))):E(a6val(x,k))]),['附件',x.附件?(allow(a6key(i,2),x)?link(E(x.附件),`a6download('${id}')`):E(x.附件)):'—']])
+ let detail=infos([['登记号',id],[a6main[i],E(x.name)],['所属品牌',E(a6scope(x))],['当前状态',tag(x.state)],...(x.staffId?[['关联员工',E(a6val(x,'申请人'))+' · '+E(x.staffId)]]:[]),...keys.map(k=>[k,['用途','备注','事由','说明'].includes(k)?rt85show(x,k,E(a6val(x,k))):E(a6val(x,k))]),[i===2?'资产照片':'附件',[1,2].includes(i)?adminFiles93.panel(x):x.附件?(allow(a6key(i,2),x)?link(E(x.附件),`a6download('${id}')`):E(x.附件)):'—']])
  if(i===0)detail+='<h3>阅读回执</h3>'+table(['员工','已读时间'],a6readers(x).map(p=>[E(p.name),x.seen[p.id]||tag('未读','warn')]))
  if(x.history.length)detail+='<h3>操作历史</h3>'+table(['时间','经办人','处理','说明'],x.history.map(h=>[h.at,E(h.by),h.act,rt85show(h,'memo',E(h.memo))]))
  modal(a6titles[i],detail,'','','drawer',ops.map((a,k)=>btn(a,`a6step('${id}','${a}')`,k?'':'primary')).join(''))
@@ -3304,6 +3409,7 @@ function a6detail(id){
 function a6download(id){
  const x=find(db.adm,id)
  if(!a6view(x)||!allow(a6key(x.i,2),x))return
+ if(x.file93)return adminFiles93.open(id,true)
  audit('下载行政附件',id,x.附件,'HR',x)
  csv('附件登记表（模拟）',['单据','文件名','所属品牌','内容'],[[x.id,x.附件,a6scope(x),x.正文||x.name]])
 }
@@ -3446,12 +3552,12 @@ function p6valid(p,q,amt){
 }
 function p6submit(self){
  const q=read(),p=emp(q.staffId)
- if(!p||!allow(self?'self.1':'time.3',p)||self&&p.id!==actor().id)return error('无权为该员工申请')
+ if(!p||!allow(self?'self.1':'time.3',p)||self&&(p.id!==actor().id||!self93.canLeave(p)))return error('无权为该员工申请')
  Object.assign(q,{brand:p.brand,rule:p.rule,amount:+q.amount})
  const msg=p6valid(p,q,q.amount);if(msg)return error(msg)
  if(db.requests.some(r=>r.staffId===p.id&&r.kind===q.kind&&r.date===q.date&&r.slot===q.slot&&(p6pending(r)||r.state==='已通过')))return error('同类申请已存在')
  Object.assign(q,{id:nextNo('RQ'),created:stamp(),state:'待主管',log:[]});db.requests.unshift(q)
- audit('提交假勤申请',p.id,q.kind+' · '+q.date,'HR',p);done('已提交主管审批')
+ audit('提交假勤申请',p.id,q.kind+' · '+q.date,'HR',p);if(self)self93.returnToMine();done('已提交主管审批')
 }
 function p6reqDetail(id,channel='HR'){
  const q=find(db.requests,id),p=emp(q?.staffId)
@@ -3461,10 +3567,10 @@ function p6reqDetail(id,channel='HR'){
 }
 function p6cancel(id){
  const q=find(db.requests,id)
- if(q.staffId!==actor().id||!p6pending(q)||!allow('self.1',actor()))return error('不可撤销')
- modal('撤销申请',note('撤销后将不再参与考勤结算。'),"p6undo('"+id+"')",'撤销','compact')
+ if(!self93.canWithdrawLeave(q))return error('此申请已处理或没有撤回权限')
+ modal('撤回假勤申请',note(E(q.kind+' · '+q.date+' · '+q.id)+'。撤回后将不再参与考勤结算。'),"p6undo('"+id+"')",'确认撤回','compact')
 }
-function p6undo(id){const q=find(db.requests,id);if(q.staffId===actor().id&&p6pending(q)&&allow('self.1',actor())){q.state='已撤回';audit('撤销假勤',q.id,q.kind,'HR',q);done('已撤回')}}
+function p6undo(id){const q=find(db.requests,id);if(!self93.canWithdrawLeave(q))return error('此申请已处理或没有撤回权限');q.state='已撤回';q.log.push({at:stamp(),name:actor().name,from:'本人',result:q.state,channel:'HR',reason:'本人撤回'});audit('撤销假勤',q.id,q.kind,'HR',q);self93.returnToMine();done('已撤回')}
 function approveReq6(id,channel='HR'){
  if(channel==='企业微信'&&!aptWxRecord85(find(db.requests,id),true))return error('无此企微入口的审批权限')
  const q=find(db.requests,id),p=emp(q.staffId)
@@ -3609,9 +3715,7 @@ function p6drill(id,k){
 function personal6(p,tab=''){
  if(tab==='myDeclare')return paySelf83(p) 
  if(!p||p.id!==actor()?.id||!can('self',p))return ''
- const bal=p6bal(p)
- let h=box('我的假勤申请',(annualApplies85(p)&&annualAccess85(p)?link('年假折算明细',`annualDetail85('${p.id}')`):'')+note('年假 '+bal.annual+' 天 · 积假 '+bal.extra+' 天 · 补钟 '+bal.hk+' 小时')+p6requestList(db.requests.filter(q=>q.staffId===p.id),true),allow('self.1',p)?btn('提交申请','p6request(true)','primary'):'')
- if(tab&&tab!=='myApply')h=''
+ let h=''
  if((!tab||tab==='myPay')&&allow('self.2',p)){
  const mine=db.batches.flatMap(b=>b.rows.filter(r=>r.id===p.id&&r.state!=='未推送').map(r=>[b.month,E(payCo83(b)),E(brand(b.brand)),b.currency,tag(r.state),p6link('核验并查看','p6verify',b.id)]))
  h+=box('本人工资核对与工资单',table('期间 签约公司 品牌 币种 进度 操作',mine))
@@ -4646,11 +4750,11 @@ function ua7changeInfo(id){
 }
 function ua7submit(){
  const v=read(),x=find(db.packs,v.packId),p=emp(v.staffId)
- if(u.page!=='self'||p!==actor()||!x||!ua7scope(1,p)||!matchPacks7(p).includes(x)||x.version!==+v.version)return error('当前岗位或版本不匹配，请重新选择权限包')
+ if(u.page!=='self'||p!==actor()||!ua7valid(p)||!x||!ua7scope(1,p)||!matchPacks7(p).includes(x)||x.version!==+v.version)return error('当前岗位或版本不匹配，请重新选择权限包')
  if(ua7duplicate(p,x.id))return error('该权限包已持有或已提交申请')
  if(!v.reason||!/^\d{4}-\d\d-\d\d$/.test(v.start)||v.start<today()||!Number.isFinite(Date.parse(v.start))||ua7date(v.start,0)!==v.start)return error('请填写理由及不早于今天的有效日期')
  const a=ua7new(p,x,v.reason,v.start);a.appliedBy=p.id;a.history[0].by=p.name
- audit('权限申请',a.id,a.reason,'HR',p);u.pg=1;u.q=u.filter=u.filter2='';clearColumns84();done('已提交主管审批')
+ audit('权限申请',a.id,a.reason,'HR',p);self93.returnToMine();done('已提交主管审批')
 }
 const ua7approve=(a,p)=>ua7scope(ua7pending.indexOf(a.state)===0?3:4,p)&&['待主管审批','待人事复核'].includes(a.state)&&(admin()||actor()?.id!==p.id&&actor()?.id!==a.appliedBy&&actor()?.id!==a.managerId)
 const ua7cancel=(a,p)=>ua7scope(1,p)&&ua7pending.includes(a.state)&&(admin()||a.appliedBy===actor()?.id)
@@ -4674,6 +4778,7 @@ function ua7decision(id,action,state=''){
  else if(state==='待主管审批'){a.managerId=ua7owner();ua7log(a,'待人事复核',memo)}
  else{ua7log(a,'待生效',memo);ua7activate(a)}
  }else return
+ if(action==='撤回')self93.returnToMine()
  done('申请状态 · '+a.state)
 }
 
@@ -5114,7 +5219,7 @@ function a6notice(id,pid,confirmRead=false){
 
 
 
-const storeKey8='dh.v9.2',session8='dh.v9.2.actor'
+const storeKey8='dh.v9.3',session8='dh.v9.3.actor'
 const categories8=['警告信','规章制度','公示公告','通知']
 const principal8=()=>admin()?emp('DH1017')||actor():actor()
 const validPerson8=p=>!!(p&&inJob(p)&&!p.disabled)
@@ -5235,7 +5340,6 @@ function ackGate8(id,pid){
 
 
 
-const policyHeaders8=['制度编号','版本','制度标题','适用品牌','原发布日期','原发布人','制度正文','历史已读记录','处理方式']
 function archive8(x){
  if(!manageNews8(x)||x.state!=='已发布')return error('请核对归档权限和公告状态。')
  const v=read()
@@ -5245,27 +5349,7 @@ function archive8(x){
  }))return
  done('已归档，停止弹窗并保留回执')
 }
-function migrationPage8(){
- if(!allow('adm0.1'))return ''
- const list=a6rows(0).filter(x=>x.import8&&manageNews8(x)&&has([x.name,x.number8,x.import8,x.publisher8].join(),u.q))
- return note('可登记单份历史制度，或从 Excel 粘贴和导入 CSV。默认仅归档。仍在执行的制度可选择「继续执行」，只向没有对应版本回执的员工弹出。')+
- box('已迁移制度 '+count(list.length)+' '+tip('以品牌、制度编号和版本查重。已读日期以原记录为准。新版本独立确认，继续执行前请核实原适用范围。'),search('批次、编号或制度标题')+table('制度 标题及版本 适用品牌 原发布日期 迁移批次 历史回执 状态 操作',slice(list).map(x=>[E(x.number8),pair(E(x.name),'V'+x.version8),E(a6scope(x)),x.发布日期,pair(x.import8,x.importedAt8),x.legacySeen8.length,tag(x.state),R(link('详情',`newsDetail8('${x.id}')`),link('回执',`openReceipts8('${x.id}')`),x.state==='已归档'&&x.类别==='规章制度'?link('继续执行',`activatePolicy8('${x.id}')`):'')]),'还没有迁移记录，可登记单份制度或下载模板批量导入。')+pager(list.length),btn('下载模板','templatePolicy8()','','download')+btn('批量导入','importPolicy8()')+primary('登记历史制度','onePolicy8()','plus'))
-}
-function templatePolicy8(){
- if(!check('adm0.1'))return
- const choice=editableBrands8()[0]?.[0],person=db.staff.find(p=>validPerson8(p)&&(!choice||choice==='*'||p.brand===choice)&&allow('adm0.1',p))
- csv('历史制度迁移模板',policyHeaders8,[['POL-2024-01','1','出差费用报销制度（示例）',choice==='*'?'全部品牌':brand(choice),today(-60),'行政部','请在出差结束后五个工作日内提交费用凭证。',person?person.id+'='+today(-55)+' 10:00:00':'','仅归档']])
-}
 const how8=()=>note('历史已读记录可留空。每条填写工号=日期时间，例如 DH1001=2025-04-10 09:30:00。多条用竖线 | 分隔，只有日期也可保留。未提供记录的员工保持未读。')
-function onePolicy8(){
- if(!check('adm0.1'))return
- const bs=editableBrands8();if(!bs.length)return error('没有可管理品牌')
- modal('登记历史制度',fields(field('原制度编号','code')+field('版本','version','1','number',true,'min="1" step="1"')+field('适用品牌','scope',bs[0][0],bs)+field('原发布日期','day','','date',true,`max="${today()}"`)+field('原发布人','author')+field('迁移处理','mode','仅归档',['仅归档','继续执行']))+field('制度标题','title')+`<label class="field"><span>制度正文 <i>*</i></span><textarea class="n8edit" name="body" maxlength="40000" required></textarea></label>`+how8()+`<label class="field"><span>历史已读记录</span><textarea name="seen" maxlength="90000"></textarea></label><div id="n8preview"></div>`,'previewPolicy8(true)','校验并预览')
-}
-function importPolicy8(){
- if(!check('adm0.1'))return
- modal('批量迁移历史制度',note('使用 UTF-8 CSV 文件，或复制 Excel 表格并保留模板表头。版本填正整数，日期使用 YYYY-MM-DD。品牌填品牌名称、编码或「全部品牌」，处理方式填「仅归档」或「继续执行」。请先删除模板示例行。')+R(btn('下载模板','templatePolicy8()','','download'))+how8()+`<label class="field"><span>选择文件</span><input type="file" accept=".csv,.tsv,.txt" onchange="readFile8(this)"></label><label class="field"><span>待迁移数据 <i>*</i></span><textarea class="n8edit" id="n8raw" name="raw" placeholder="粘贴包含表头的表格" required maxlength="180000"></textarea></label><div id="n8preview"></div>`,'previewPolicy8(false)','校验并预览')
-}
 async function readFile8(el){
  const f=el.files[0];if(!f)return
  if(f.size>750000)return error('文件过大，请按每批最多 300 份、180,000 字符拆分。')
@@ -5276,10 +5360,6 @@ async function readFile8(el){
  }catch{return error('读取失败，请重新选择文件或粘贴表格。')}
 }
 const validDay8=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&Number.isFinite(Date.parse(d))&&dayplus(d,0)===d&&d<=today()
-function policyInput8(single){
- const v=read()
- return single?[[v.code,v.version,v.title,v.scope,v.day,v.author,v.body,v.seen,v.mode]]:b6parse(v.raw,policyHeaders8,true)
-}
 function existingCode8(b,number8){return news8().some(x=>x.brand===b&&x.类别!=='规章制度'&&b6eq(x.number8,number8))}
 function checkPolicies8(rows){
  const keys=new Set(),live=new Set()
@@ -5311,38 +5391,10 @@ function checkPolicies8(rows){
  return {line:i+1,z,b,title,data:{number8,version8,state,类别:'规章制度',阅读要求:'强制阅读',发布日期:day,publisher8:pub,正文:body,seen,legacySeen8:Object.keys(seen)}}
  })
 }
-function previewPolicy8(single){
- if(!check('adm0.1'))return
- const panel=$('n8preview');panel.innerHTML='';$('error').textContent=''
- let input
- try{input=policyInput8(single)}catch(e){return error(e.message)}
- const a=checkPolicies8(input),bad=a.filter(x=>x.z.length),on=a.filter(x=>x.data.state==='已发布').length
- transient.policy8={single,raw:JSON.stringify(input)}
- put(panel,'<h3>校验结果</h3>'+note('共 '+a.length+' 份 · 错误 '+bad.length+' 份 · 继续执行 '+on+' 份。'+(bad.length?'请修正后重新校验，当前未写入。':on?'确认后会向尚未确认的适用员工弹出必读制度，替换同编号的旧执行版本。':'仅归档，不会触发弹窗。'))+table('序号 制度 回执 校验结果',a.map(x=>[x.line,pair(E(x.title),E(x.data.number8)+' · V'+E(x.data.version8)),x.data.legacySeen8.length,x.z.length?`<p>${E(x.z.join('、'))}</p>`:tag(x.data.state==='已发布'?'继续执行':'仅归档','ok')]))+(!bad.length?R(primary('确认迁移 '+a.length+' 份','commitPolicies8()')):''))
- panel.scrollIntoView?.({block:'end'})
-}
 function retirePolicy8(x){
  for(const old of news8())if(old!==x&&old.类别==='规章制度'&&old.brand===x.brand&&b6eq(old.number8,x.number8)&&active8(old)&&old.version8<x.version8){
  freezeNews8(old);old.state='已归档';old.history.unshift({at:stamp(),by:principal8().name,act:'归档',memo:'版本更新至 V'+x.version8})
  }
-}
-function commitPolicies8(){
- const prev=transient.policy8;if(!prev||!check('adm0.1'))return
- let rows
- try{rows=policyInput8(prev.single)}catch(e){return error(e.message)}
- if(JSON.stringify(rows)!==prev.raw)return error('校验后内容已修改，请重新校验。')
- const a=checkPolicies8(rows)
- if(!a.length||a.some(x=>x.z.length))return error('存在错误或重复制度，请重新校验。')
- if(!commitNews8(()=>{
- const import8=nextNo('IMP'),importedAt8=stamp()
- for(const y of a){
- const x=a6add(0,y.b,y.title,{...y.data,import8,importedAt8})
- if(x.state==='已归档')freezeNews8(x);else retirePolicy8(x)
- x.history.push({at:importedAt8,by:principal8().name,act:'历史制度迁移',memo:import8+' · '+x.state+' · 历史回执 '+x.legacySeen8.length+' 条'})
- audit('历史制度迁移',x.id,import8+' · '+x.state,'HR',{brand:x.brand})
- }
- }))return
- u.q=u.filter=u.filter2='';u.pg=1;done('已迁移 '+a.length+' 份历史制度')
 }
 function activatePolicy8(id,ok=false){
  const x=find(db.adm,id)
@@ -5360,7 +5412,7 @@ function activatePolicy8(id,ok=false){
 
 function boot(){
  let saved
- try{saved=JSON.parse((localStorage.getItem(storeKey8)||localStorage.getItem('dh.v9.1')||localStorage.getItem('dh.v9.0')||localStorage.getItem('dh.v8.9')||localStorage.getItem('dh.v8.8')||localStorage.getItem('dh.v8.7')||localStorage.getItem('dh.v8.6')||localStorage.getItem('dh.v8.5')||localStorage.getItem('dh.v8.4')||localStorage.getItem('dh.v8.3')||localStorage.getItem('dh.v8.2')||localStorage.getItem('dh.v8.1'))||localStorage.getItem('dh.v7.1'))}catch{}
+ try{saved=JSON.parse((localStorage.getItem(storeKey8)||localStorage.getItem('dh.v9.2')||localStorage.getItem('dh.v9.1')||localStorage.getItem('dh.v9.0')||localStorage.getItem('dh.v8.9')||localStorage.getItem('dh.v8.8')||localStorage.getItem('dh.v8.7')||localStorage.getItem('dh.v8.6')||localStorage.getItem('dh.v8.5')||localStorage.getItem('dh.v8.4')||localStorage.getItem('dh.v8.3')||localStorage.getItem('dh.v8.2')||localStorage.getItem('dh.v8.1'))||localStorage.getItem('dh.v7.1'))}catch{}
  if(saved?.brands&&saved?.events&&saved?.depts&&saved?.iam7){db=saved;db.platforms??=[];if(Array.isArray(db.resolutions))db.resolutions={}}else {seedAll6();seed7();initProfile84(true);seedPeople91()}
  initNews8();restoreIdentity8()
  const mandatory=$('reader8')
@@ -5371,7 +5423,7 @@ function boot(){
 
  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.why'))untip(true)})
  document.addEventListener('scroll',()=>untip(true),true)
- document.addEventListener('keydown',e=>{if(gateLocked8()){if(e.key==='Escape'||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopPropagation()}return}if(e.key==='Escape'&&$('tooltip')){untip(true);e.preventDefault();return}if(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey)&&!$('dialog').open){e.preventDefault();searchPages()}})
+ document.addEventListener('keydown',e=>{if(gateLocked8()){if(e.key==='Escape'||(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopPropagation()}return}if(e.key==='Escape'&&$('tooltip')){untip(true);e.preventDefault();return}if(e.key.toLowerCase()==='k'&&(e.metaKey||e.ctrlKey)&&!$('dialog').open&&!$('export93')?.open){e.preventDefault();searchPages()}})
  $('dialog').addEventListener('cancel',e=>{e.preventDefault();closeModal()})
  window.addEventListener('beforeunload',e=>{if(u.dirty||editorDirty){e.preventDefault();e.returnValue=''}})
  window.addEventListener('hashchange',()=>{if(gateLocked8()){try{history.replaceState(null,'','#'+u.page)}catch{}return}const page=route83(location.hash.slice(1));if(page==='access'||Object.hasOwn(mod,page)&&can(page))go(page);else{toast('未获授权或页面不存在');try{history.replaceState(null,'','#'+(u.page||''))}catch{}}})
@@ -6299,6 +6351,7 @@ function init83(){
 
  const fresh83=!db.orgVer83
  db.companies83??=areas.map((rule,i)=>({id:'CO83'+i,name:i?'深圳大航旅行服务有限公司':'大航（香港）有限公司',rule,brands:db.brands.slice(0,3).map(x=>x.id),sample:true}))
+ initStaffCompanies93()
  db.relations83??=[]
  db.flows83??=[];db.out83??=[]
  if(fresh83){
@@ -6405,7 +6458,7 @@ const secondOptions83=deptId=>[['','无次部门'],...db.depts.filter(d=>d.id!==
 const payBankMask83=v=>'•••• '+String(v||'').slice(-4)
 function staffCard83(id,t='profile'){
  const p=emp(id)
- if(!p||!check('staff.1',p)||u.brand&&p.brand!==u.brand)return
+ if(!p||!check('staff.1',p)||!staffMatch93(p))return
  const personal=allow('staff.8',p),bank=allow('staff.10',p),doc=allow('docs.0',p)
  const allDocs=db.docs.filter(x=>x.staffId===id)
  const guide=db.objects.find(x=>x.k==='guide'&&x.staffId===id&&x.op!=='撤销')
@@ -6414,7 +6467,7 @@ function staffCard83(id,t='profile'){
  const header=`<div class="bio83"><span class="avatar">${safe(p.name.charAt(0))}</span>${pair(E(p.name),p.id+' · '+E(p.type))}${tag(staffState7(p),'blue')}<span class="muted">${E(brand(p.brand))}　/　${E(dept(p.dept))}　/　${E(post(p.job))}</span></div><div class="tabs">${options.map(([k,n])=>btn(n,`staffCard83('${id}','${k}')`,k===t?'active':'')).join('')}</div>`
  let body=''
  if(t==='profile'){
- const summary=[['签约公司',E(companyName83(p))],['所属品牌',E(brand(p.brand))],['主部门',E(dept(p.dept))],['次部门',E(unit83(find(db.depts,p.secondary83)))],['入职日期',p.join],['入职地 / Base 地',p.entry+' / '+p.base],['核算地区',p.rule],['主办公地点',E(siteLabel83(p))],['其他办公地点',E(otherSiteNames91(p))],['考勤标签',p.free83?tag('无需打卡'):'需打卡'],['人员标识',E(personKey91(p))+(multiCompany91(p)?' '+tag('多公司','blue'):'')],['员工来源',E(p.source7)],['角色',p.roles.map(k=>tag(role(k)?.name||'已停用','quiet')).join(' ')],['企业微信编号',E(p.wx)],['ERP 工号',E(p.erp)],['ERP 开户核验',E(p.erpCheck91?.at||(p.erp?'历史工号':'未开户'))],['企微同步',tag(p.out||'待同步','quiet')]]
+ const summary=[['签约公司',E(companyName83(p))],['品牌',E(staffBrandNames93(p,true))],['主部门',E(dept(p.dept))],['次部门',E(unit83(find(db.depts,p.secondary83)))],['入职日期',p.join],['入职地 / Base 地',p.entry+' / '+p.base],['核算地区',p.rule],['主办公地点',E(siteLabel83(p))],['其他办公地点',E(otherSiteNames91(p))],['考勤标签',p.free83?tag('无需打卡'):'需打卡'],['人员标识',E(personKey91(p))+(multiCompany91(p)?' '+tag('多公司','blue'):'')],['员工来源',E(p.source7)],['角色',p.roles.map(k=>tag(role(k)?.name||'已停用','quiet')).join(' ')],['企业微信编号',E(p.wx)],['ERP 工号',E(p.erp)],['ERP 开户核验',E(p.erpCheck91?.at||(p.erp?'历史工号':'未开户'))],['企微同步',tag(p.out||'待同步','quiet')]]
  if(!p.secondary83)summary[3][1]='—';summary.splice(4,0,...jobSummary84(p))
  body='<div class="pairGrid83">'+infos(summary)+'</div>'+otherJobs91(p)+personalCard84(p)+contactCard91(p,personal)
  if(guide&&allow('guide.1',p))body+='<h3>导游及领队资料</h3>'+infos(Object.entries(guide.data).map(([k,v])=>[E(k),E(v)]))+link('ERP 来源资料',`businessDetail('${guide.id}')`)
@@ -6533,11 +6586,7 @@ function leaveInbox83(channel='HR'){
 }
 function flowsPage83(){return approvalList92(false)}
 function flowCsv83(){return exportInbox92()}
-function flowStart83(){
- if(u.page!=='self'||!allow('self.0',actor())||!allow('flow83.1'))return error('请在员工自助中发起申请')
- const a=[['self','myDeclare','自助申报','self.3'],['self','myApply','假勤申请','self.1'],['life','trial','转正评估','life.1'],['life','move','人事异动','life.1'],['life','exit','离职申请','life.3'],['adm2','','资产登记','adm2.1'],['adm7','','采购申请','adm7.1'],['adm10','','用车申请','adm10.1'],['adm11','','物资申请','adm11.1'],['self','apply','权限申请','access.1']].filter(([k,t,n,r])=>can(k)&&allow(r))
- modal('选择申请事项',a.length?`<div class="flowStart83">${a.map(([k,t,n])=>btn(n,`go('${k}','${t}')`,'','doc')).join('')}</div>`:blank('尚无可提交事项'),'','','compact')
-}
+function flowStart83(){return self93.start()}
 function flowDetail83(id,channel='HR'){
  if(channel==='企业微信'&&!aptWxRecord85(find(db.flows83,id)))return error('无此企微入口的查看权限')
  if(!canFlow83(id))return error('您没有此单据的查看权限')
@@ -6839,7 +6888,7 @@ r82mine=function(p){
  const v=(r.leave.length?'<b>'+E(r.leave.map(a=>a.fromERP84?'ERP · '+a.kind84:a.q?.kind||'已批假期').join(' / '))+'</b>':'')+r.work.filter(x=>!r.leave.length||!erpRest83(x)).map(x=>'<b>'+E(kind84(x)+' · '+x.data.班次)+'</b><small>'+E(erpRest83(x)?'休息':x.data.开始+'–'+x.data.结束)+'</small><small>'+E(x.data.地点)+'</small>').join('')
  return '<div class="'+(d===today()?'now':'')+'"><span>'+d.slice(-2)+'</span>'+(v||'<small>未安排</small>')+'</div>'
  })
- return box('我的月排班 · '+E(p.name),balanceStrip84(p,m)+'<div class="mine83">'+[...'一二三四五六日'].map(z=>'<strong>周'+z+'</strong>').join('')+'<div class="empty83"></div>'.repeat(start)+cells.join('')+'</div>',monthControl83())
+ return box('我的排班 · '+E(p.name),balanceStrip84(p,m)+'<div class="mine83">'+[...'一二三四五六日'].map(z=>'<strong>周'+z+'</strong>').join('')+'<div class="empty83"></div>'.repeat(start)+cells.join('')+'</div>',monthControl83())
 }
 r82staff=function(){
  const dd=r82range()
@@ -7645,12 +7694,12 @@ publish8=function(){
 }
 
 
-// 历史导入保留旧制度模板；新模板增加类别和指定收件人，历史版本按原日期归档。
+// 历史导入使用统一公告模板，历史版本按原日期归档。
 const historicHead83=['公告编号','版本','公告类别','标题','适用品牌','收件人工号','原发布日期','原发布人','正文','历史已读记录']
-migrationPage8=function(){
+function migrationPage8(){
  const a=a6rows(0).filter(x=>x.import8&&manageNews8(x)&&has([x.name,x.number8,x.import8,x.publisher8].join(),u.q))
- return note('历史公告仅归档，不会推送。继续执行规章制度时，仅向未读人员弹出提醒。旧版制度模板仍可单独导入。')+
- box('历史公告 '+count(a.length),search('批次、编号或标题')+table(['标题 / 编号','类别','适用范围','原发布日期','导入批次','状态','操作'],slice(a).map(x=>[pair(E(x.name),E(x.number8)+' · V'+x.version8),E(x.类别),E(n83scope(x)),x.发布日期,pair(x.import8,x.importedAt8),tag(x.state),R(link('详情',`newsDetail8('${x.id}')`),link('阅读时间',`openReceipts8('${x.id}')`),x.state==='已归档'&&x.类别==='规章制度'&&!x.to8?link('继续执行',`activatePolicy8('${x.id}')`):'')]))+pager(a.length),btn('登记单份制度','onePolicy8()')+btn('旧版制度导入','importPolicy8()')+btn('下载公告模板','historicTemplate83()')+primary('批量导入公告','historic83()'))
+ return note('历史公告仅归档，不会推送。继续执行规章制度时，仅向未读人员弹出提醒。请使用公告模板批量导入制度及公告。')+
+ box('历史公告 '+count(a.length),search('批次、编号或标题')+table(['标题 / 编号','类别','适用范围','原发布日期','导入批次','状态','操作'],slice(a).map(x=>[pair(E(x.name),E(x.number8)+' · V'+x.version8),E(x.类别),E(n83scope(x)),x.发布日期,pair(x.import8,x.importedAt8),tag(x.state),R(link('详情',`newsDetail8('${x.id}')`),link('阅读时间',`openReceipts8('${x.id}')`),x.state==='已归档'&&x.类别==='规章制度'&&!x.to8?link('继续执行',`activatePolicy8('${x.id}')`):'')]))+pager(a.length),btn('下载公告模板','historicTemplate83()')+primary('批量导入公告','historic83()'))
 }
 function historicTemplate83(){
  if(!check('adm0.1'))return
@@ -7845,7 +7894,7 @@ function formAdm83(i){
  if(i===2)body+=fields(field('资产编码','资产编码','', 'text',false,'placeholder="留空自动生成"')+a6field('型号')+a6field('购入金额')+field('币种','币种','HKD',['HKD','CNY'])+field('购入日期','购入日期',today(),'date',true,`max="${today()}"`)+a6field('存放地点'))
  if(i===10)body+='<div id="admCar83"></div>'+fields(field('日期','日期',today(1),'date',true,`min="${today()}"`)+a6field('开始时间','09:00')+a6field('结束时间','10:00')+field('用车事由','用途'))
  if(i===11)body+=fields(a6field('数量',1)+a6field('来源')+field('归还要求','归还要求','需归还',['需归还','耗材免还'])+field('用途','用途'))
- body+=field('附件名称（模拟）','附件','','text',false)+note(tipText['adm'+i])
+ body+=(i===2?adminFiles93.input(i):field('附件名称（模拟）','附件','','text',false))+note(tipText['adm'+i])
  modal(i===2?'登记固定资产':a6titles[i],body,`a6save(${i})`,'提交审批')
  formBrand83(i,b)
 }
@@ -7876,6 +7925,7 @@ function saveAdm83(i){
   if(!Number.isSafeInteger(+v.数量)||+v.数量<1||!['需归还','耗材免还'].includes(v.归还要求))return error('请核对物资数量与归还要求')
   v.地区='深圳'
  }
+ if(i===2)return adminFiles93.commit(i,v,p)
  const x=a6add(i,v.brand,v.name,{...v,state:admPending83[i],申请人编号:p.id})
  if(!admSubmit83(x)){
   db.adm=db.adm.filter(y=>y!==x)
@@ -8080,7 +8130,7 @@ admin6=function(i){
  add('pay','按月核算与主次部门明细',help83('pay'))
  add('pay','员工工资表与银行分笔','深圳使用 53 列员工工资表。固定加班工资（M）计入固定工资合计，当月加班费（AK）只计入本期应发。默认一笔全额转账，可分两笔或三笔，合计必须等于实发。香港保留港币及强积金明细。')
  add('pay','按员工或批次导出财务分笔','按签约公司、品牌和币种分开核对。工资、社保、公积金和强积金等分别列示，个人工资明细须另有权限。')
- set('self',0,'本人月更表','员工仅查看本人班次。按时段合并 ERP 班次和已发布的 HR 班次，冲突调整以 HR 发布结果为准。')
+ set('self',0,'我的排班','员工仅查看本人班次。按时段合并 ERP 班次和已发布的 HR 班次，冲突调整以 HR 发布结果为准。')
  v4leaf('self').splice(7,1)
  add('self','员工自助申报','提交后由属地人事核对，审批结果返回本人申报记录。')
  set('wx',1,'HR 快捷审批与通知策略',help83('wx'))
@@ -8411,13 +8461,16 @@ function regTotal83(){
 async function regExport83(button){
  if(button?.disabled)return
  if(!allow('pay.6')||!allow('pay.1'))return error('没有个人工资导出权限')
- const a=regList83(true)
- if(!a.length)return error('本期暂无可导出记录')
+ const all93=regList83(true)
+ if(!all93.length)return error('本期暂无可导出记录')
+ const result93=await exportRange93('深圳员工工资表 · '+payMonth83(),all93,[['工资月份',all93.map(x=>x.b.month)]],'Excel')
+ if(!result93)return
+ const a=result93.rows
  if(a.some(x=>!regBank83(regSaved83(x.b,x.p.id),x.r.net)))return error('存在与实发不一致的分笔，请先点击员工姓名核对分笔')
  if(button)button.disabled=true
  try{
   await exportSalaryWorkbook83('员工工资表-深圳-CNY-'+payMonth83()+'-模拟',Object.values(regHeaders83),a.map(regRow83))
-  audit('导出员工工资表',payMonth83(),a.length+' 条 · 53 列');persist();toast('已导出工资表，共 '+a.length+' 人')
+  audit('导出员工工资表',payMonth83(),a.length+' 条 · 53 列 · '+result93.range);persist();toast('已导出工资表，共 '+a.length+' 人')
  }catch(e){error('Excel 生成失败，请刷新页面重试。'+String(e.message||''))}
  finally{if(button)button.disabled=false}
 }
@@ -9554,7 +9607,7 @@ let allPages84=false
 let slices84=[]
 const hasColumns84=()=>query84.key===searchKey84()&&query84.table>=0&&Object.keys(query84.values).length>0
 const includeRow84=x=>!hasColumns84()||!query84.ids||query84.ids.has(x.id)
-const tiedExport84=fn=>/^(r6export|flowCsv83|aptExport85|d6export|exportLogs|b6dump|a6csv|exportDocs83|relExport83)\(/.test(fn||'')&&(fn==='r6export()'||!!query84.ids)&&fn!=='relExport83(true)'
+const tiedExport84=fn=>/^(r6export|flowCsv83|aptExport85|d6export|exportLogs|b6dump|a6csv|exportPeople|exportDocs83|relExport83)\(/.test(fn||'')&&(fn==='r6export()'||!!query84.ids)&&fn!=='relExport83(true)'
 document.addEventListener('click',event=>{
  const b=event.target.closest?.('main .page button')
  if(!b||!hasColumns84()||!/(导出|匯出)/.test(b.textContent)||tiedExport84(b.getAttribute('onclick')))return
@@ -9741,7 +9794,7 @@ function dirPersonal85(field,p){
  return value
 }
 function directoryData85(){
- const people=scoped(db.staff,'staff.0'),cols=[],facts=new Map()
+ const people=staffRows93(),cols=[],facts=new Map()
  const detail=p=>allow('staff.1',p),per=(...ks)=>p=>detail(p)&&ks.every(k=>allow(k,p))
  const contact=per('staff.8'),money=per('staff.10'),pay=per('pay.0','pay.1'),documents=per('docs.0'),life=per('life.0'),schedule=per('rota82.0'),leave=per('time.2'),upstream=per('hub.0','hub.2'),guides=per('guide.0','guide.1')
  const cache=(p,k,load)=>{
@@ -9763,7 +9816,7 @@ function directoryData85(){
  function add(key,label,read,permit=null,kind='text',exportKey=''){
   if(visible(permit))cols.push({key,label,read,permit,kind,group,exportKey})
  }
- add('brand','所属品牌',p=>brand(p.brand),null,'enum')
+ add('brand','品牌',p=>staffBrandNames93(p),null,'enum')
  add('company','签约公司',p=>companyName83(p),null,'enum')
  add('personId91','人员标识',personKey91,detail)
  add('multi91','关联工号',p=>samePeople91(p).filter(x=>x!==p&&seePerson91(x)).map(x=>x.id).join('、'),detail)
@@ -9879,7 +9932,7 @@ function directoryRows85(filter,d){
  const q=String(u.q||'').trim(),cond=u.dirFilter85
  const c=cond&&d.visibleCols.find(x=>x.key===cond.key)
  return baseRoster85(filter,'').filter(p=>{
-  if(c&&!directoryMatches85(c,d.val(p,c),cond))return false
+  if(c&&(c.key==='brand'&&cond.mode!=='blank'?!staffVisibleBrands93(p).map(brand).includes(cond.text):!directoryMatches85(c,d.val(p,c),cond)))return false
   return !q||has([p.id,p.name,p.type,multiCompany91(p)?'多公司':''].join(' '),q)||d.visibleCols.some(col=>has(d.val(p,col),q))
  })
 }
@@ -9914,7 +9967,7 @@ function dirFilterInputs85(){
  let html=''
  if(c&&$('fmode').value!=='blank'){
   if(c.kind==='enum'){
-   const options=unique(d.people.map(p=>d.val(p,c)).filter(Boolean))
+   const options=c.key==='brand'?unique(d.people.flatMap(p=>staffVisibleBrands93(p).map(brand))):unique(d.people.map(p=>d.val(p,c)).filter(Boolean))
    html=field('筛选值','text',f.text,[['','请选择'],...options])
   }else if(c.kind==='number'||c.kind==='date'||c.kind==='dates'){
    const n=c.kind==='number',t=n?'number':'date'
@@ -9971,6 +10024,7 @@ function dirShowAll85(){
 }
 const normalExport85=exportPeople
 exportPeople=function(){
+ if(u.page==='staff'&&u.tab==='status6')return statusCsv93()
  if(!dirEnabled85())return normalExport85()
  if(!check('staff.6'))return
  const d=directoryData85(),rows=directoryRows85(true,d).filter(p=>allow('staff.6',p))
@@ -9978,7 +10032,7 @@ exportPeople=function(){
  const may=(p,c)=>(!c.permit||c.permit(p))&&(!c.exportKey||allow(c.exportKey,p))
  const cols=d.visibleCols.filter(c=>rows.some(p=>may(p,c)))
  const list=rows.map(p=>[p.id,p.name,p.type,...cols.map(c=>may(p,c)?d.val(p,c):'')])
- csv('员工名册',['工号','姓名','员工类型',...cols.map(c=>c.label)],list)
+ csv('员工名册',['工号','姓名','员工类型',...cols.map(c=>c.label)],list,{extra:[['入职日期',rows.map(p=>p.join)]]})
 }
 function dirIdentity85(p){
  return R(allow('staff.7',p)?`<input type="checkbox" aria-label="选择员工 ${E(p.id)}" ${u.ids?.includes(p.id)?'checked':''} onchange="pick6('${p.id}',this.checked)">`:'',`<span class="avatar">${E(p.name[0])}</span>`,pair(E(p.name)+(multiCompany91(p)?' '+tag('多公司','blue'):''),p.id+' · '+E(p.type)))
@@ -10006,7 +10060,7 @@ function staffPage(){
  const groups=Object.entries(dirGroups85).filter(([k])=>cols.some(c=>c.group===k))
  const links=groups.map(([g,label])=>btn(label,`directoryJump85('${g}')`,'dirGroup85','',`data-dir85="${g}"`)).join('')
  const total=cols.length<d.cols.length?btn('全部显示','dirShowAll85()','link'):''
- const hint=tip('全部已授权字段默认展示，点击分组直接定位。导出沿用当前查询条件和可见列，按员工及导出权限复核。证件、电话、银行卡仅显示尾号，完整信息按权限在详情中核对。')
+ const hint=tip('品牌列首位为主品牌，可按任一品牌查询。其他品牌不增加系统权限或重复计薪。导出沿用当前查询条件和可见列，按员工及导出权限复核。证件、电话、银行卡仅显示尾号，完整信息按权限在详情中核对。')
  const bar=`<div class="dirBar85"><div class="dirNav85">${links}</div><div class="dirTotal85">${total}<small>${cols.length+3} / ${d.cols.length+3} 字段</small>${hint}</div></div>`
  const heads=['员工 / 类型',...cols.map(c=>`<span data-key85="${E(c.key)}" data-group85="${c.group}" data-kind85="${c.kind}">${E(c.label)}</span>`),'操作']
  const data=slice(rows).map(p=>[dirIdentity85(p),...cols.map(c=>dirValue85(c,d.val(p,c),p)),dirOps85(p)])
@@ -10346,8 +10400,8 @@ function rt85flush(){
 // 指南链接只选择已有页签，页面和操作仍受各模块权限控制。
 function guideTab85(){
  const tabs={wx:['flow','notify','clock'],flow83:['all','pending','leave'],time:['balance','leave','device','monthly83','today','weather'],org:['job'],hub:['errors'],dict:['员工','合同','考勤','假期','薪酬','组织',...b6dictTabs.filter(x=>x!=='招聘')],rota82:['month','sent86','history','shifts','groups'],guide:['erpMonth84'],pay:['detail','ledger','register'],tax:['archive','pick','forms','hold','non','filing','templates'],staff:['roster'],rules:['假期规则'],docs:['合同台账','文件模板'],self:['myApply','myTax']}
- tabs.importer=['员工批量导入','导入结果','员工筛选导出','附件导出','导出历史']
- Object.assign(tabs,{org:['tree','companies','team','department','dept','job','series','grade','quota','capacity','history','places'],staff:['roster','duplicate','multi91'],role:['permissions','scope'],pay:['detail','ledger','register','structure','commission91','jobs'],life:['exit','return'],risk:['guides91']})
+ tabs.adm0=['old'];tabs.importer=['员工批量导入','导入结果','员工筛选导出','附件导出','导出历史']
+ Object.assign(tabs,{org:['tree','companies','team','department','dept','job','series','grade','quota','capacity','history','places'],staff:['roster','duplicate','multi91','status6'],role:['permissions','scope'],pay:['detail','ledger','register','structure','commission91','jobs'],life:['exit','return'],risk:['guides91']})
  const q=new URLSearchParams(location.search).get('tab')
  Object.assign(tabs,{self:['myShift','myApply','mine','apply','myPay','myDeclare','myTax','myCheck','myClock','mySign'],role:['permissions','scope','accounts','security','mask','packs','reviews','missing'],flow83:['pending','all','closed','leave','mine'],access:['apply','packs','approve','reviews','missing']})
  const [page,tab]=move92(u.page,tabs[u.page]?.includes(q)?q:'')
@@ -10625,7 +10679,7 @@ function aptRecord85(q,leave=false){
  return {q,p,id:q.id,leave,trail,pending,mine:q.staffId===actor()?.id,
   type:leave?q.kind:q.type,module:leave?'leave':q.module,
   signer:leave?aptCanSign85(q):isSigner83(q),
-  state:leave?(pending?'审批中':q.state==='已撤回'?'已撤销':q.state):q.state,
+  state:leave?(pending?'审批中':q.state==='已撤回'&&u.page!=='self'?'已撤销':q.state):q.state,
   node:pending?(leave?q.state:q.nodes[q.step]?.title||'待核对'):'已结束',
   when:q.created||(leave?q.date:'')||'—',
   closed:q.closed||(pending?'':trail.at(-1)?.at)||'',
@@ -10678,12 +10732,12 @@ function aptTable85(records,wx){
  const rows=records.map(r=>{
   if(r.module==='access')return accessCells92(r)
   const q=r.q,sign=u.page!=='self'&&r.signer&&r.pending
-  const act=r.leave?R(link('详情',`p6reqDetail('${r.id}','${channel}')`),sign?link('审批',`approveReq6('${r.id}','${channel}')`):''):link(sign?'去审批':'查看流程',`flowDetail83('${r.id}','${channel}')`)
+  const act=r.leave?R(link('详情',`p6reqDetail('${r.id}','${channel}')`),self93.withdrawLink(r),sign?link('审批',`approveReq6('${r.id}','${channel}')`):''):link(sign?'去审批':'查看流程',`flowDetail83('${r.id}','${channel}')`)
   const stage=admin()&&!r.leave&&!aptHandler85(q)?pair(E(r.node),'待配置经办人'):E(r.node)
   const last=r.trail.at(-1)
   return [pair(E(r.id),E(r.when)),pair(E(r.p?.name||'—'),E(q.staffId)),E(brand(q.brand||r.p?.brand)),r.leave?pair(E(r.type),E(q.amount+p6unit(q.kind))):E(r.type),stage,r.passed+' / '+r.total,last?pair(E(last.channel||'HR'),E(last.at||'')):'—',tag(r.state),act]
  })
- return table(['单号 / 日期','申请人','所属品牌','类型','当前节点','进度','最近处理入口','状态','操作'],rows,'当前没有符合条件的 HR 申请')
+ return table(['单号 / 日期','申请人','所属品牌','类型','当前节点','进度','最近处理入口','状态','操作'],rows,u.page==='self'?'暂无符合条件的申请记录':'当前没有符合条件的 HR 申请')
 }
 function aptView85(wx,all=aptRows85()){
  const view=u.tab||(wx?'flow':'all')
@@ -10714,7 +10768,7 @@ function aptList85(wx=false){
 function aptWxPage85(t){
  const pre=note('审批链由 HR 管理。企微用于身份核验、消息及快捷操作，审批结果回写同一张 HR 单据。')
  const items=[['self','myApply','提交假勤','self.1'],['self','myDeclare','员工申报','self.3'],['adm6','','预约会议室','adm6.1'],['rota82','month','查看月更表','rota82.0']].filter(([k,t,n,r])=>can(k)&&allow(r))
- const menu=t==='flow'&&items.length?box('常用事项','<div class="shortcuts">'+items.map(([k,t,n])=>btn(n,`go('${k}','${t}')`)).join('')+'</div>'):''
+ const menu=t==='flow'&&items.length?box('常用事项','<div class="shortcuts">'+items.map(([k,t,n])=>btn(n,t==='myApply'?`self93.leaveFromWx()`:`go('${k}','${t}')`)).join('')+'</div>'):''
  return pre+aptList85(true)+menu
 }
 
@@ -11934,10 +11988,12 @@ const tax89=(()=>{
   const head=['课税年度','税表编号','税表','表单名称','签约公司','所属品牌','工号','受款人','雇佣关系','事件日期','申报批次','回执编号','归档时间','首次领取时间','分项来源','报酬项目','项目金额 HKD','报酬总额 HKD（仅首行）','离港暂扣 HKD（仅首行）','放行状态']
   const rows=docs.flatMap(s=>s.items.map(([name,v],i)=>[s.year,s.id,s.form,s.title,s.co,s.brand,s.staff,s.name,s.category,s.date,s.batch,s.receipt,s.archived,s.at,s.kind,name,v.toFixed(2),i?'':s.total.toFixed(2),!i&&s.hold?s.held.toFixed(2):'',s.release].map(tr)))
   const name=batch?'香港税表明细-'+docs.length+'份':fileName(docs[0]).slice(3)+'-税表明细'
-  csv(name,head,rows)
-  for(const x of data)audit('下载税表明细',x.id,x.year+' · '+x.form+' · '+(source==='self'?'员工自助':'香港税务申报'),'HR',x)
-  persist()
-  feedback('已生成 CSV，包含 '+docs.length+' 份税表、'+rows.length+' 条报酬明细。')
+  csv(name,head,rows,{direct:!batch,rename:rs=>batch?'香港税表明细-'+new Set(rs.map(r=>r[1])).size+'份':name,after:rs=>{
+   const ids=new Set(rs.map(r=>r[1]))
+   for(const x of data)if(ids.has(x.id))audit('下载税表明细',x.id,x.year+' · '+x.form+' · '+(source==='self'?'员工自助':'香港税务申报'),'HR',x)
+   persist()
+   feedback('已生成 CSV，包含 '+ids.size+' 份税表、'+rs.length+' 条报酬明细。')
+  }})
  }
  async function pdf(){
   const session=active,x=check(session)
@@ -13089,7 +13145,7 @@ const certKey91=v=>String(v||'').normalize('NFKC').toUpperCase().replace(/[\s()\
 const peopleUnits91=()=>typeof orgUnits91==='function'?orgUnits91():allowedBrands()
 const samePeople91=p=>db.staff.filter(x=>personKey91(x)===personKey91(p))
 const multiCompany91=p=>new Set(samePeople91(p).map(x=>x.company83).filter(Boolean)).size>1
-const seePerson91=p=>(!u.brand||p.brand===u.brand)&&allow('staff.0',p)&&allow('staff.1',p)
+const seePerson91=p=>staffMatch93(p)&&allow('staff.0',p)&&allow('staff.1',p)
 const crossCompanies91=p=>db.companies83.filter(c=>!samePeople91(p).some(x=>x.company83===c.id)&&allow('staff.2',{brand:p.brand,dept:p.dept,rule:c.rule})&&allow('staff.8',{brand:p.brand,dept:p.dept,rule:c.rule}))
 const allowedRules91=(b,d,k)=>areas.filter(rule=>allow(k,{brand:b,dept:d,rule}))
 const isGuide91=p=>/导游|導遊/.test(p.type)||/导游|導遊/.test(post(p.job))
@@ -13126,8 +13182,8 @@ function initPeople91(){
 }
 function joinInfo87(){
  return '<h3>入职登记须知</h3><p>每人一个人员标识，在不同签约公司分别记录工号。</p>'+infos([
-  ['组织归属','选择所属品牌或集团直属部门、岗位，设置主办公地点及其他办公地点。'],
-  ['地区与签约','分别确认入职地、Base 地和核算规则地区。按签约公司结算。'],
+  ['组织归属','品牌可多选。主品牌决定可选部门和岗位，其他品牌仅登记业务归属。'],
+  ['地区与签约','分别确认入职地、Base 地和核算规则地区。按签约公司结算。集团分香港和深圳两个核算地区。'],
   ['人员查重','使用模拟证件号查重。兼职导游跨公司任职须确认同一人，同公司复职沿用原工号。'],
   ['ERP 开户','使用身份证及手机校验，工号由 ERP 模拟返回。'],
   ['入职联动','入职地为深圳时自动生成行政物资申请。新员工没有默认角色。']
@@ -13253,7 +13309,7 @@ function employeeForm(id='',candidate={}){
  const company=find(db.companies83,p?.company83||candidate.company91),rule=p?.rule||company?.rule||(rules.length===1?rules[0]:'')
  const cs=coFor83(b,rule),sensitive=!p||allow('staff.8',p),bank=allow('staff.10',p)
  const useERP=sensitive&&allow('staff.8',p)
- const brandField92=field('所属品牌 / 集团直属','brand',b,pairs(peopleUnits91()),true,'onchange="staffCascade(1)"')
+ const brandField92=staffBrandPicker93(p,b)
  const companyField92=p?field('签约公司','company83',company?.id,cs.length?pairs(cs):[['','请先确认规则地区']]):onboardingCompany92(rules,company?.id||cs[0]?.id)
  const c='<h3>基础信息</h3>'+fields(
   field('姓名','name',source?.name||candidate.name)+(p?'<div class="field"><span>员工来源</span>'+tag(p.source7,'quiet')+'</div>':field('员工来源','source7','HR系统',origins7))+
@@ -13280,6 +13336,7 @@ function employeeForm(id='',candidate={}){
  modal(id?'编辑档案 · '+id:'入职登记',c,"saveEmployee('"+id+"','"+(candidate.candidateId||'')+"')",'保存档案','drawer employee91')
  const f=$('edit')
  f.dataset.id91=id
+ mountStaffBrands93(p,b)
  if(bank)for(const i of [0,1])bankMode91(i)
  renderSites91(p,b,$('fbase').value,true)
  const change=e=>{
@@ -13390,7 +13447,9 @@ function saveEmployee(id,candidate=''){
  if(p?.roles.some(r=>!d.roles.includes(r)))return error('新部门尚未关联原角色，请先调整角色')
  if(p&&p.wx!==v.wx&&!allow('hub.6',p))return error('修改来源编码需要主数据中台的编码对照权限')
  if(v.wx&&(!/^[\w-]{2,32}$/.test(v.wx)||db.staff.some(q=>q!==p&&String(q.wx||'').toUpperCase()===v.wx.toUpperCase())||db.maps.some(m=>m.key==='wx'&&m.external===v.wx&&m.hr!==id)))return error('企业微信编号重复或格式不正确')
- const next={name:v.name,type:v.type,job:v.job,dept:v.dept,brand:v.brand,rule:v.rule,entry:v.entry,base:v.base,join:v.join,wx:v.wx,
+ const brands93=readStaffBrands93(p,v)
+ if(!brands93)return
+ const next={name:v.name,type:v.type,job:v.job,dept:v.dept,brand:v.brand,brands93,rule:v.rule,entry:v.entry,base:v.base,join:v.join,wx:v.wx,
   source7:p?.source7||(origins7.includes(v.source7)?v.source7:'HR系统'),company83:v.company83,secondary83:v.secondary83||'',free83:v.free83==='无需打卡',site83:v.site83||'',siteAssigned83:true}
  if(next.secondary83&&(!find(db.depts,next.secondary83)||next.secondary83===v.dept))return error('次部门应与主部门不同')
  next.otherSites91=[...$('other91').querySelectorAll('input:checked')].map(x=>x.value)
@@ -13430,8 +13489,9 @@ function saveEmployee(id,candidate=''){
  if(!readPersonal84(p,v,next))return
  const x=p||{id:'DH'+(1001+db.staff.length),roles:[],periods:[],status:'在职',version:0,loan:'',since:'',salary:0}
  if(!p&&emp(x.id))return error('HR 工号冲突，请先核实原档案。')
- const labels={name:'姓名',brand:'所属品牌',entry:'入职地',base:'Base 地',rule:'核算地区',type:'员工类型',dept:'部门',job:'岗位',join:'入职日期',company83:'签约公司',secondary83:'次部门',site83:'主办公地点',otherSites91:'其他办公地点',free83:'考勤要求',wx:'企微编号',erp:'ERP 工号'}
+ const labels={name:'姓名',brand:'主品牌',entry:'入职地',base:'Base 地',rule:'核算地区',type:'员工类型',dept:'部门',job:'岗位',join:'入职日期',company83:'签约公司',secondary83:'次部门',site83:'主办公地点',otherSites91:'其他办公地点',free83:'考勤要求',wx:'企微编号',erp:'ERP 工号'}
  const changed=p?Object.keys(labels).filter(k=>String(next[k]??p[k])!==String(p[k])).map(k=>labels[k]+' '+(p[k]||'—')+' → '+(next[k]||'—')):[]
+ if(p&&staffBrands93(p).join()!==brands93.join())changed.push('品牌 '+staffBrandNames93(p)+' → '+staffBrandNames93(next))
  for(const [key,label] of [['personal84','基础信息'],['cert','证件'],['phones83','联系方式'],['contact','紧急联系人'],['contactTel','紧急联系电话'],['banks83','银行信息']])if(p&&Object.hasOwn(next,key)&&JSON.stringify(p[key])!==JSON.stringify(next[key]))changed.push(label+'已更新')
  if(!p)db.staff.unshift(x)
  Object.assign(x,next,{version:x.version+1,out:'待同步'})
@@ -13440,7 +13500,7 @@ function saveEmployee(id,candidate=''){
  else{join7(x);x.hiredBrand=x.brand;x.startRule=x.rule;issue6(x);if(candidate)t6Onboard(candidate,x.id)}
  if(next.erpCheck91)audit('ERP 开户校验',x.id,'本地模拟核验通过 · '+x.erp,'HR',x)
  if(!p&&multiCompany91(x))audit('员工跨公司入职',x.id,'已确认同一人 · '+personKey91(x)+' · '+companyName83(x),'HR',x)
- audit(p?'编辑档案':'入职登记',x.id,changed.join('，')||x.name+' · '+brand(x.brand),'HR',x)
+ audit(p?'编辑档案':'入职登记',x.id,changed.join('，')||x.name+' · '+staffBrandNames93(x),'HR',x)
  if(candidate)return done('已按录用记录入职建档')
  u.brand='';u.q=x.id;u.filter=u.filter2=u.tab='';u.filters6={};u.dirFilter85=null;u.dirGroup85='org';u.pg=1;done('档案已更新 · '+x.id)
 }
@@ -14006,7 +14066,7 @@ const homeSettings91=()=>db.home91?.[panelKey91()]||{dim:'brand',show:['people',
 const groupPerson91=ps=>unique(ps.map(p=>p.personId91||p.id)).length
 const homePeople91=()=>scoped(db.staff,'home.0')
 const head91=(all,d)=>d===today()?all.filter(inJob):all.filter(p=>p.join<=d&&(!p.exit||p.exit>d)&&p.status!=='停职'&&(inJob(p)||p.exit))
-const homePerm91=()=>({people:'在岗员工',pt:'兼职人员',...(can('todo')?{tasks:'待办事项'}:{}),...(can('expiry')?{expiry:'证件及合同临期'}:{}),...(allow('shift.2')?{hours:'468 工时提醒'}:{}),...(can('risk')?{guides:'导游未排团'}:{}),pie:'人员分布',trend:'在岗人数变化',short:'常用功能',...(can('todo')?{todo:'我的待办'}:{})})
+const homePerm91=()=>({people:'在岗员工',pt:'兼职员工',...(can('todo')?{tasks:'待办事项'}:{}),...(can('expiry')?{expiry:'证件及合同临期'}:{}),...(allow('shift.2')?{hours:'468 工时提醒'}:{}),...(can('risk')?{guides:'导游未排团'}:{}),pie:'人员分布',trend:'在岗人数变化',short:'常用功能',...(can('todo')?{todo:'我的待办'}:{})})
 function configHome91(save=false){
  if(!can('home'))return
  const c=homeSettings91(),keys=Object.entries(homePerm91()),dims=[['brand','按品牌'],['company','按公司']]
@@ -14062,8 +14122,8 @@ function dashboard6(){
  const opts=homeSettings91(),names=homePerm91(),visible=k=>opts.show.includes(k)&&names[k]
  const all=homePeople91(),ps=all.filter(inJob),n=groupPerson91(ps),pt=groupPerson91(ps.filter(p=>p.type.startsWith('兼职'))),q=can('todo')?taskList6():[]
  const indicators=[
-  ['people',n,'试用 '+groupPerson91(ps.filter(p=>p.status==='试用'))+' 人',"homeDetails91('people')"],
-  ['pt',pt,'占比 '+Math.round(pt*100/Math.max(1,n))+'%',"homeDetails91('pt')"],
+  ['people',n,'试用 '+groupPerson91(ps.filter(p=>p.status==='试用'))+' 人',"go('staff','status6','active93')"],
+  ['pt',pt,'占比 '+Math.round(pt*100/Math.max(1,n))+'%',"go('staff','status6','part93')"],
   ['tasks',q.length,'待处理',"go('todo')"],
   ['expiry',d6dueList(true).filter(x=>x.k==='docs'&&x.due<=today(x.ahead)).length,'含逾期',"go('expiry')"],
   ['hours',q.filter(x=>x.cat==='工时').length,'香港兼职',"go('rota82','risk')"],
@@ -14123,10 +14183,11 @@ function hasArea92(k){
  return false
 }
 function move92(k,t){
+ if(k==='self'&&(t==='myApply'||t==='apply'))return ['self','mine']
  if(k==='access'){
   if(['reviews','packs','missing'].includes(t))return ['role',t]
   if(t==='approve')return ['flow83','pending']
-  return ['self','apply']
+  return ['self','mine']
  }
  if(k==='flow83'){
   if(t==='mine')return ['self','mine']
@@ -14136,7 +14197,7 @@ function move92(k,t){
 }
 function searchTarget92(k,s){
  if(!s)return ''
- const targets={role:accessTabs92(),self:[['apply','权限申请 角色申请'],['myApply','假勤申请'],['mine','我提交的 我的申请 发起申请']],flow83:[['pending','申请审批 权限审批 假勤待审批 待我审批']]}
+ const targets={role:accessTabs92(),self:self93.targets(),flow83:[['pending','申请审批 权限审批 假勤待审批 待我审批']]}
  const tab=targets[k]?.find(x=>has(x[1],s))
  return tab?"go('"+k+"','"+tab[0]+"')":''
 }
@@ -14178,20 +14239,11 @@ function updateGrant92(a,id,n,on){
 function pageHelp92(k,t){
  if(k==='flow83')return '人事、行政、假勤及权限申请统一在待我审批处理。仅当前节点的经办人可审批。本人提交的事项在员工自助查询。'
  if(k==='self'&&t==='apply')return '权限包按本人任职匹配。先由主管审批，再由人事复核，生效日再次核对权限包。'
- if(k==='self'&&t==='mine')return '查看本人申请的处理节点和审批记录。申请权限、假勤和申报均可从员工自助发起。'
+ if(k==='self'&&t==='mine')return '在「发起申请」选择申请事项，可直接提交假勤及权限申请。这里只显示当前工号的申请，可按类型、状态查询审批进度。'
  if(k==='role'&&t==='packs')return '按品牌、部门、岗位和职级建立权限包。权限包配置不会直接向员工授予权限。'
  if(k==='role'&&t==='reviews')return '定期复核已授出的角色及系统权限，记录保留或撤销依据。'
  if(k==='role'&&t==='missing')return '按对账批次列出应开通而未开通的账号。补齐操作须另有账号管理权限。'
  return ''
-}
-function myAccess92(p){
- if(!allow('access.0',p))return blank('无权限查阅申请')
- const valid=ua7valid(p)&&ua7scope(1,p)
- const a=db.accessRequests.filter(x=>x.staffId===p.id&&ua7see(x,p)&&(!u.filter||x.state===u.filter)&&has([x.id,x.packName,p.name,p.id].join(' '),u.q))
- const states=[...ua7pending,'已生效','已退回','已撤回','需重新申请']
- const list=table(['申请编号','权限包','目标系统','生效日期','当前状态','操作'],slice(a).map(x=>[pair(E(x.id),E(x.at)),E(x.packName),E(ua7sys(x.systems)),x.start,tag(x.state),link('详情',"ua7detail('"+x.id+"')")]),'当前没有符合条件的权限申请')
- return box('权限申请 '+count(a.length)+' '+tip(pageHelp92('self','apply')),search('申请编号或权限包',choose('astate','全部状态',states,'filter'))+list+pager(a.length),valid?primary('申请权限','ua7apply()','plus'):'')+
- note(u.brand&&u.brand!==p.brand?'当前品牌与本人任职不符，请切回本人品牌或全部品牌。':'只展示当前工号的申请。已有授权或尚在审批中的权限包不可重复申请。')
 }
 function accessRecords92(mine){
  return db.accessRequests.flatMap(q=>{
@@ -14204,11 +14256,11 @@ function accessRecords92(mine){
 }
 function accessCells92(r){
  const q=r.q,h=q.history.at(-1)
- return [pair(E(q.id),E(q.at)),pair(E(r.p.name),q.staffId),E(brand(q.brand)),pair('权限申请',E(q.packName)),E(r.node),r.passed+' / 2',pair('HR',E(h?.at||q.at)),tag(q.state),link(r.signer?'去审批':'查看流程',"ua7detail('"+q.id+"')")]
+ return [pair(E(q.id),E(q.at)),pair(E(r.p.name),q.staffId),E(brand(q.brand)),pair('权限申请',E(q.packName)),E(r.node),r.passed+' / 2',pair('HR',E(h?.at||q.at)),tag(q.state),R(link(r.signer?'去审批':'查看流程',"ua7detail('"+q.id+"')"),self93.withdrawLink(r))]
 }
 function approvalRows92(mine){
  const a=aptRows85().filter(r=>{
-  if(mine)return r.mine
+  if(mine)return r.mine&&allow('self.0',r.p)
   if(r.signer||admin())return true
   if(r.leave)return p6canMgr(r.p)&&!r.mine
   return allow('flow83.0')&&(!r.mine||r.trail.some(h=>h.actor===actor()?.id))&&(r.trail.some(h=>h.actor===actor()?.id)||allow('flow83.3',r.p)||allow('flow83.5',r.p)||allow('life.2',r.p))
@@ -14228,8 +14280,8 @@ function approvalList92(mine){
  const nav=mine?'':tabs(sections.map(([id,n])=>[id,n,selectApproval92(all,id).length]),t)
  const types=[['life','转正及异动'],['exit','离职申请'],['pay','员工申报'],['admin','行政申请'],['leave','假勤申请'],['access','权限申请']]
  const filters=search('单号、员工、工号或事项',choose('module83','全部类型',types,'filter')+choose('status83','全部状态',unique(base.map(r=>r.state).concat(u.filter2||[])),'filter2'))
- const actions=!mine&&allow('flow83.4')?btn('导出记录','exportInbox92()','','download',rows.length?'':'disabled'):''
- const title=mine?'我提交的':t==='pending'?'待审批事项':'审批记录'
+ const actions=mine?self93.startButton():allow('flow83.4')?btn('导出记录','exportInbox92()','','download',rows.length?'':'disabled'):''
+ const title=mine?'我的申请':t==='pending'?'待审批事项':'审批记录'
  return nav+box(title+' '+count(rows.length)+' '+tip(pageHelp92(mine?'self':'flow83',t)),filters+aptTable85(slice(rows),false)+pager(rows.length),actions)
 }
 function exportInbox92(){
@@ -14238,11 +14290,606 @@ function exportInbox92(){
  const list=narrowApproval92(selectApproval92(approvalRows92(false),t)).filter(r=>includeRow84(r)&&allow('flow83.4',r.p)&&(!r.leave||allow('time.4',r.p)))
  if(!list.length)return error('没有符合条件并获授权的审批记录')
  csv('审批记录',['单号','业务单','工号','申请人','类型','状态','审批路径','提交日期','完成日期','假勤开始日期','最近处理入口','权限包'],list.map(r=>[r.id,r.q.ref||r.id,r.q.staffId,r.p.name,r.type,r.state,r.leave||r.module==='access'?'主管 → 人事':r.q.nodes.map(signName83).join(' → '),r.when,r.closed,r.q.date||'',r.trail.at(-1)?.channel||'HR',r.q.packName||'']))
- audit('导出审批记录',t,list.length+' 条');persist()
+
 }
 v4leaf('flow83').splice(0,v4leaf('flow83').length,{n:'待我审批',d:pageHelp92('flow83','pending')},{n:'审批记录及导出',d:'按获授权的类型和数据范围查看、导出审批记录。'})
-v4leaf('self').push({n:'发起申请及我提交的',d:pageHelp92('self','mine')},{n:'权限申请',d:pageHelp92('self','apply')})
+v4leaf('self').push({n:'我的申请',d:pageHelp92('self','mine')+pageHelp92('self','apply')})
 for(const [tab,n] of [['packs','权限包'],['reviews','定期权限复核'],['missing','缺失账号']])v4leaf('role').push({n,d:pageHelp92('role',tab)})
+
+;;
+
+/* people93 */
+// Each employment still has one primary organization and one settlement company.
+// Secondary brand memberships are metadata. Never use them to widen role, accounting or payroll scope.
+function initStaffCompanies93(){
+ if(db.groupPaySetup93)return
+ for(const [id,rule] of [['GROUP93HK','香港'],['GROUP93SZ','深圳']]){
+  const name='集团（'+rule+'）'
+  if(!db.companies83.some(c=>c.id===id||c.rule===rule&&c.name===name))
+   db.companies83.push({id,name,rule,brands:[],sample:true,group93:true})
+ }
+ db.groupPaySetup93=true
+}
+function staffBrands93(p){
+ if(!p)return []
+ return unique([p.brand,...(Array.isArray(p.brands93)?p.brands93:[])]).filter(id=>id&&(id!=='GROUP91'||id===p.brand))
+}
+function staffVisibleBrands93(p){
+ const allowed=peopleUnits91().map(b=>b.id)
+ return staffBrands93(p).filter(id=>id===p.brand||allowed.includes(id))
+}
+function staffBrandNames93(p,markPrimary=false){
+ const ids=staffVisibleBrands93(p)
+ return ids.map((id,i)=>brand(id)+(markPrimary&&ids.length>1&&!i?'（主）':'')).join('、')
+}
+function staffMatch93(p){
+ return !u.brand||u.brand===p.brand||(u.page==='staff'&&staffVisibleBrands93(p).includes(u.brand))
+}
+function staffRows93(){
+ return db.staff.filter(p=>allow('staff.0',p)&&staffMatch93(p))
+}
+function staffBrandPicker93(p,b){
+ const options=peopleUnits91()
+ const active=p?staffVisibleBrands93(p):[b]
+ // fbrand remains the primary department/role binding; checkboxes are collected separately.
+ return '<div class="field picker93"><span id="brandLabel93">品牌<i> *</i>　<small>可多选</small></span>'+
+  '<select name="brand" id="fbrand" hidden onchange="staffCascade(1)">'+opts(pairs(options),b)+'</select>'+
+  '<button class="pick93" type="button" id="pick93" aria-expanded="false" aria-controls="brandMenu93" aria-labelledby="brandLabel93 picked93"><span id="picked93"></span>'+svg('down',15)+'</button>'+
+  '<div id="brandMenu93" role="group" aria-labelledby="brandLabel93" hidden><div class="list93">'+
+  options.map(x=>'<div class="option93"><label><input type="checkbox" value="'+E(x.id)+'" '+(active.includes(x.id)?'checked':'')+'><span>'+E(x.name)+'</span></label>'+
+  '<button type="button" class="btn link"></button></div>').join('')+
+  '</div><p>主品牌决定部门及岗位。其他品牌只记录业务归属，不增加权限或重复计薪。</p>'+
+  '<div class="foot93"><span id="brandStatus93" aria-live="polite"></span>'+btn('完成','closeBrandMenu93(true)','primary')+'</div></div></div>'
+}
+function closeBrandMenu93(focus=false){
+ const panel=$('brandMenu93')
+ if(!panel||panel.hidden)return
+ panel.hidden=true
+ $('pick93').setAttribute('aria-expanded','false')
+ if(focus)$('pick93').focus({preventScroll:true})
+}
+function mountStaffBrands93(p,b){
+ const primary=$('fbrand'),button=$('pick93'),panel=$('brandMenu93'),menu=button.parentElement
+ const form=$('edit'),inputs=[...panel.querySelectorAll('.option93 input')]
+ function selected(){return inputs.filter(x=>x.checked).map(x=>x.value)}
+ function renderPicker(){
+  const key=primary.value
+  for(const x of inputs){
+   if(x.value==='GROUP91')x.checked=key===x.value
+   if(x.value===key)x.checked=true
+   const set=x.closest('.option93').querySelector('button')
+   set.textContent=tr(x.value===key?'主品牌':'设为主品牌')
+   set.disabled=x.value===key
+   set.hidden=!x.checked&&x.value!=='GROUP91'
+   set.setAttribute('aria-label',tr(brand(x.value)+' · '+set.textContent))
+   x.closest('.option93').classList.toggle('main93',x.value===key)
+  }
+  const values=[key,...selected().filter(x=>x!==key)].map(brand)
+  const text=values.join('、')
+  $('picked93').textContent=tr(text)
+  button.title=tr(text)
+  $('brandStatus93').textContent=tr('已选 '+values.length+' 项 · 主品牌 '+brand(key))
+ }
+ function setPrimary(id){
+  if(primary.value!==id){
+   inputs.find(x=>x.value===id)?.focus({preventScroll:true})
+   primary.value=id
+   primary.dispatchEvent(new Event('change',{bubbles:true}))
+   editorDirty=true
+  }
+  renderPicker()
+ }
+ primary.addEventListener('change',renderPicker)
+ for(const x of inputs){
+  const set=x.closest('.option93').querySelector('button')
+  set.addEventListener('click',()=>setPrimary(x.value))
+  x.addEventListener('change',()=>{
+   if(x.value==='GROUP91'&&x.checked)return setPrimary(x.value)
+   if(!x.checked&&x.value===primary.value){
+    const next=selected()[0]
+    if(next)return setPrimary(next)
+    x.checked=true
+    $('brandStatus93').textContent=tr('请至少保留一个品牌。')
+    return
+   }
+   renderPicker()
+  })
+ }
+ button.addEventListener('click',()=>{
+  if(!panel.hidden)return closeBrandMenu93()
+  panel.hidden=false;button.setAttribute('aria-expanded','true')
+  const rect=button.getBoundingClientRect(),inside=menu.closest('.inside').getBoundingClientRect()
+  panel.classList.toggle('above93',inside.bottom-rect.bottom<panel.offsetHeight+8&&rect.top-inside.top>inside.bottom-rect.bottom)
+  panel.classList.toggle('alignRight93',rect.left+panel.offsetWidth>inside.right-8)
+  panel.scrollIntoView({block:'nearest'})
+ })
+ menu.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&!panel.hidden){
+   e.preventDefault();e.stopPropagation();closeBrandMenu93(true)
+  }
+ })
+ form.addEventListener('focusin',e=>{if(!menu.contains(e.target))closeBrandMenu93()})
+ form.addEventListener('pointerdown',e=>{if(!menu.contains(e.target))closeBrandMenu93()})
+ renderPicker()
+}
+function readStaffBrands93(p,v){
+ const permitted=peopleUnits91().map(x=>x.id)
+ const checked=[...$('brandMenu93').querySelectorAll('.option93 input:checked')].map(x=>x.value)
+ if(!checked.length||!checked.includes(v.brand)||checked.some(id=>!permitted.includes(id)||(id==='GROUP91'&&id!==v.brand)))return error('请核对主品牌与已选品牌，集团直属只能作为主组织。')
+ // Retain existing memberships outside the editor's scope without exposing the protected values.
+ return unique([v.brand,...checked,...staffBrands93(p).filter(id=>!permitted.includes(id))])
+}
+
+
+/* admin93 */
+// 本地演示附件。单据仅保存索引，原件存入当前浏览器的 IndexedDB。
+const adminFiles93=(()=>{
+ const files=new WeakMap()
+ const images=['png','jpeg','jpg','webp']
+ const kinds={jpg:'image/jpeg',jpeg:'image/jpeg',webp:'image/webp',png:'image/png',pdf:'application/pdf',
+  doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}
+ const valid=(i,ext)=>i===2?images.includes(ext):i===1&&Object.hasOwn(kinds,ext)
+ const label=i=>i===2?'资产照片':'租约附件'
+ const size=n=>n>=1048576?(n/1048576).toFixed(1)+' MB':Math.max(1,Math.ceil(n/1024))+' KB'
+ const storage=(op,id,blob)=>new Promise((resolve,reject)=>{
+  const req=indexedDB.open('dh.hr.adminFiles',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('files')
+  req.onblocked=()=>reject(Error('附件库被占用，请先关闭其他原型窗口。'))
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const db=req.result
+   try{
+    const tx=db.transaction('files',op==='get'?'readonly':'readwrite'),os=tx.objectStore('files')
+    const task=op==='add'?os.add(blob,id):op==='delete'?os.delete(id):os.get(id)
+    tx.oncomplete=()=>resolve(task.result)
+    tx.onabort=()=>reject(tx.error||Error('附件存储中断'))
+   }catch(e){reject(e)}finally{db.close()}
+  }
+ })
+ const input=i=>{
+  const formats=i===2?images:Object.keys(kinds)
+  return `<div class="fileBox93" data-type="${i}">
+   <div class="fileBar93"><strong>${label(i)} <small>选填</small></strong><label class="btn filePick93">${svg('plus',15)}上传${i===2?'资产照片':'附件'}<input type="file" id="adminFile93" aria-label="上传${label(i)}" accept="${formats.map(t=>'.'+t).join(',')}" onchange="adminFiles93.choose(this)"></label></div>
+   <div class="fileStatus93" aria-live="polite"></div>
+   <small>${i===2?'JPG、PNG、WebP':'PDF、JPG、PNG、WebP、Word 或 Excel'}，单个文件不超过 10 MB。提交后原件仅保存在此浏览器。</small>
+   </div>`
+ }
+ function busy(el,on){
+  const btn=$('dialog').querySelector('button[type=submit][form=edit]')
+  if(btn&&el===$('adminFile93'))btn.disabled=on
+ }
+ function report(el,html){
+  put(el.closest('.fileBox93').querySelector('.fileStatus93'),html)
+ }
+ async function verify(file,i){
+  const ext=file.name.split('.').pop().toLowerCase()
+  if(!file.size)throw Error('文件为空，请重新选择。')
+  if(file.size>10485760)throw Error('文件超过 10 MB，请压缩后重试。')
+  if(!valid(i,ext)||!file.name.includes('.'))throw Error(i===2?'资产照片仅支持 JPG、PNG 和 WebP。':'不支持此附件类型，请按下方格式重新选择。')
+  const head=new Uint8Array(await file.slice(0,16).arrayBuffer())
+  const starts=(...bytes)=>bytes.every((b,n)=>head[n]===b)
+  const tag=String.fromCharCode(...head)
+  if(ext==='pdf'){
+   const end=await file.slice(-2048).text()
+   if(!tag.startsWith('%PDF-')||!end.includes('%%EOF'))throw Error('PDF 文件不完整，请检查原件。')
+  }else if(images.includes(ext)){
+   const correct=ext==='png'?starts(137,80,78,71,13,10,26,10):ext==='webp'?tag.startsWith('RIFF')&&tag.slice(8,12)==='WEBP':starts(255,216,255)
+   if(!correct)throw Error('图片内容与扩展名不符，请换用原始照片。')
+   let bitmap
+   try{bitmap=await createImageBitmap(file)}
+   catch{throw Error('图片损坏或无法读取，请重新选择。')}
+   finally{bitmap?.close()}
+  }else if(ext.endsWith('x')?!starts(80,75,3,4):!starts(208,207,17,224,161,177,26,225))throw Error('文档内容与扩展名不符，请检查文件。')
+  return {name:file.name,ext,size:file.size}
+ }
+ async function choose(el){
+  const file=el.files[0],i=+el.closest('.fileBox93').dataset.type
+  if(!file)return clear(el)
+  editorDirty=true
+  const pending={file}
+  files.set(el,pending);busy(el,true);report(el,'正在检查文件…')
+  try{
+   const meta=await verify(file,i)
+   if(!el.isConnected||files.get(el)!==pending)return
+   pending.meta=meta
+   report(el,`<span class="fileName93">${safe(meta.name)}</span><small>${size(meta.size)}</small>`+btn('移除',"adminFiles93.clear($('adminFile93'))",'link'))
+  }catch(e){
+   if(el.isConnected&&files.get(el)===pending){
+    pending.bad=true
+    report(el,`<span class="fileBad93" role="alert">${E(e.message||'读取失败，请重新选择文件。')}</span>`+btn('移除',"adminFiles93.clear($('adminFile93'))",'link'))
+   }
+  }finally{if(files.get(el)===pending)busy(el,!!pending.bad)}
+ }
+ function clear(el){
+  if(!el||el.disabled)return
+  el.value='';files.delete(el);report(el,'');busy(el,false)
+ }
+ const writable=(i,v,p)=>a6brands(i).some(b=>b.id===v.brand)&&allow(a6key(i,1),v)&&
+  (i===1?allow('adm1.3',v):i===2&&admPeople83(i,v.brand).includes(p))
+ async function commit(i,v,p){
+  const el=$('adminFile93'),form=$('edit')
+  if(!el||el.form!==form||+el.closest('.fileBox93').dataset.type!==i||!writable(i,v,p))return error('请核对提交权限和所属品牌后重试。')
+  if(form.dataset.fileBusy)return
+  const state=files.get(el)
+  if(el.files.length&&(!state?.meta||state.file!==el.files[0]))return error('请等待文件检查完成，或移除后重新上传。')
+  const initial=JSON.stringify(read()),before=db
+  let meta,staged=false,saved=false,record
+  form.dataset.fileBusy='1';el.disabled=true;busy(el,true)
+  try{
+   if(state?.meta){
+    meta={...state.meta,id:crypto.randomUUID()}
+    await storage('add',meta.id,state.file.slice(0,meta.size,kinds[meta.ext]))
+    staged=true
+   }
+   if(!form.isConnected||!$('dialog').open)return
+   if(db!==before||files.get(el)!==state||JSON.stringify(read())!==initial||!writable(i,v,p)||pull8())return error('登记资料或权限已变化，请核对后重新提交。')
+   if(i===2&&db.adm.some(a=>a.i===2&&[a.资产编码,a.id].includes(v.资产编码)&&a.state!=='已驳回'))return error('该资产编码已登记。')
+   // 保存失败时撤回本次新增的单据、审批、通知和日志，保留原表单及选中的文件。
+   const counts=['adm','flows83','logs','sent','out83'].map(k=>[k,db[k].length]),seq=db.seq
+   try{
+    const attach=meta?{附件:meta.name,file93:meta}:{}
+    record=a6add(i,v.brand,v.name,{...v,...attach,...(i===2?{state:admPending83[i],申请人编号:p.id}:{})})
+    if(i===2){
+     if(!admSubmit83(record))return error('审批流程未创建，请核对申请人及所属部门的上级设置后重试。')
+    }else audit('新增'+a6titles[i],record.id,record.name,'HR',record)
+    localStorage.setItem(storeKey8,JSON.stringify(db))
+    saved=true
+   }finally{
+    if(!saved){
+     for(const [k,n] of counts)db[k].splice(0,db[k].length-n)
+     db.seq=seq
+    }
+   }
+  }catch{
+   if(form.isConnected&&$('dialog').open)error('保存未完成，请检查本地存储权限及剩余空间后重试。')
+  }finally{
+   if(staged&&!saved)await storage('delete',meta.id).catch(()=>{})
+   delete form.dataset.fileBusy;el.disabled=false;busy(el,false)
+  }
+  if(!saved)return
+  u.pg=1;u.filter=u.filter2=u.q='';clearColumns84()
+  done(i===2?'已提交审批 · '+record.flow83:'已保存')
+ }
+ function panel(x){
+  if(!admCan83(x))return '—'
+  const meta=x.file93
+  if(!meta){
+   if(!x.附件)return '—'
+   const old=admCan83(x,2)?link('下载登记表',`a6download('${x.id}')`):''
+   return `<div class="fileMeta93"><span class="fileName93">${safe(x.附件)}</span><small>历史登记，仅保留名称</small>${old}</div>`
+  }
+  const preview=valid(x.i,meta.ext)&&(images.includes(meta.ext)||meta.ext==='pdf')
+  const open=preview?link(x.i===2?'查看照片':'查看附件',`adminFiles93.open('${x.id}')`):''
+  const get=admCan83(x,2)?link('下载原件',`adminFiles93.open('${x.id}',true)`):''
+  return `<div class="fileMeta93" data-file93="${E(x.id)}"><span class="fileName93">${safe(meta.name)}</span><small>${size(meta.size)}</small>${open}${get}</div>`
+ }
+ async function open(id,get=false){
+  const x=find(db.adm,id),meta=x?.file93
+  const canRead=()=>meta&&valid(x.i,meta.ext)&&admCan83(x)&&(!get||admCan83(x,2))&&find(db.adm,id)?.file93===meta
+  if(!canRead())return error('附件不存在或没有相应权限。')
+  const view=$('dialog').querySelector('[data-file93]')
+  if(!view||view.dataset.file93!==id||view.dataset.pending)return
+  view.dataset.pending='1'
+  try{
+   const blob=await storage('get',meta.id)
+   if(!view.isConnected||!$('dialog').open)return
+   if(!canRead())return error('当前无权访问此附件。')
+   if(!blob||blob.size!==meta.size||blob.type!==kinds[meta.ext])return error('当前浏览器找不到附件原件，请在上传时使用的浏览器中查阅。')
+   if(get)download(meta.name,blob,blob.type)
+   else{
+    if(!images.includes(meta.ext)&&meta.ext!=='pdf')return error('此格式请下载后使用办公软件查看。')
+    const d=document.createElement('dialog')
+    d.className='fileViewer93'
+    d.setAttribute('aria-label',tr(label(x.i)))
+    const url=URL.createObjectURL(blob)
+    put(d,`<div class="fileBar93"><strong class="fileName93">${safe(meta.name)}</strong>${admCan83(x,2)?btn('下载原件',`adminFiles93.open('${x.id}',true)`,'','download'):''}${btn('关闭',"this.closest('dialog').close()")}</div>`)
+    const media=document.createElement(meta.ext==='pdf'?'iframe':'img')
+    media.src=url;media.title=media.alt=meta.name
+    d.append(media);document.body.append(d)
+    d.addEventListener('close',()=>{URL.revokeObjectURL(url);d.remove()},{once:true})
+    d.addEventListener('keydown',e=>{if(e.key==='Escape'){e.stopPropagation();e.preventDefault();d.close()}})
+    d.showModal()
+   }
+   audit((get?'下载':'查阅')+label(x.i),id,meta.name,'HR',x);persist()
+  }catch{if(view.isConnected)error('无法打开附件，请检查浏览器存储权限后重试。')}
+  finally{delete view.dataset.pending}
+ }
+ return {input,choose,clear,commit,panel,open}
+})()
+
+
+/* self93 */
+// Existing task IDs stay intact. Both request types write to their original approval queues.
+const self93=(()=>{
+ const isSelf=p=>!!p&&p.id===actor()?.id&&inJob(p)&&!p.disabled
+ const matchesBrand=p=>!u.brand||p.brand===u.brand
+ const canLeave=p=>isSelf(p)&&matchesBrand(p)&&allow('self.0',p)&&allow('self.1',p)
+ const canAccess=p=>isSelf(p)&&ua7valid(p)&&ua7scope(1,p)
+ const canStartOther=p=>isSelf(p)&&allow('self.0',p)&&allow('flow83.1')
+ const other=[
+  ['self','myDeclare','自助申报','self.3'],
+  ['life','trial','转正评估','life.1'],['life','move','人事异动','life.1'],['life','exit','离职申请','life.3'],
+  ['adm2','','资产登记','adm2.1'],['adm7','','采购申请','adm7.1'],['adm10','','用车申请','adm10.1'],['adm11','','物资申请','adm11.1']
+ ]
+ function items(p=actor()){
+  const list=[]
+  if(canLeave(p))list.push(['假勤申请',"self93.open('leave')"])
+  if(canAccess(p))list.push(['权限申请',"self93.open('access')"])
+  if(canStartOther(p))for(const [k,t,n,r] of other){
+   if(can(k)&&allow(r,k==='self'?p:undefined))list.push([n,`go('${k}','${t}')`])
+  }
+  return list
+ }
+ function targets(){
+  const p=actor(),words=['我提交的','我的申请','我的申請']
+  if(items(p).length)words.push('发起申请','發起申請')
+  if(allow('access.0',p))words.push('权限申请','權限申請','角色申请','角色申請','申请权限','申請權限')
+  if(allow('self.1',p))words.push('假勤申请','假勤申請','申请假勤','申請假勤')
+  const targets=[['mine',words.join(' ')]]
+  if(allow('self.6',p))targets.push(['myShift','我的排班 我的更表 我的月排班'])
+  if(allow('self.0',p))targets.push(['myClock','打卡与假余 打卡與假餘 打卡与余额 打卡與餘額'])
+  return targets
+ }
+ function startButton(){
+  return u.page==='self'&&items().length?primary('发起申请','flowStart83()','plus'):''
+ }
+ function start(){
+  if(u.page!=='self'||u.tab!=='mine')return error('请在员工自助的「我的申请」发起申请')
+  const list=items()
+  if(!list.length)return error('没有适用的申请事项，请核对当前品牌及权限')
+  modal('选择申请事项',`<div class="flowStart83 self93items">${list.map(([name,act])=>btn(name,act,'','doc')).join('')}</div>`,'','','compact')
+ }
+ function open(kind){
+  if(u.page!=='self'||u.tab!=='mine')return error('请先打开员工自助的「我的申请」')
+  const p=actor()
+  if(kind==='leave'&&canLeave(p))return p6request(true)
+  if(kind==='access'&&canAccess(p)){
+   ua7apply()
+   if($('edit')&&!$('fpackId')){
+    const submit=$('dialog').querySelector('[type=submit]')
+    if(submit)submit.disabled=true
+   }
+   return
+  }
+  error('没有该事项的申请权限，请核对任职、品牌及角色')
+ }
+ function leaveFromWx(){
+  if(u.page!=='wx'||!can('wx')||!canLeave(actor()))return error('请核对企微权限和当前品牌')
+  go('self','mine')
+  if(!gateLocked8())open('leave')
+ }
+ function mine(p){
+  if(!matchesBrand(p))return note('当前品牌与本人任职不符，请切换至所属品牌或全部品牌后查看申请。','warm')
+  let strip=''
+  if(canLeave(p)){
+   const b=p6bal(p)
+   const lines=[['年假',b.annual,'天'],['积假',b.extra,'天'],['补偿假',b.comp,'天']]
+   if(p.rule==='香港')lines.push(['补钟',b.hk,'小时'])
+   const annual=annualApplies85(p)&&annualAccess85(p)?link('年假折算明细',`annualDetail85('${p.id}')`):''
+   strip=`<div class="row self93balances">${lines.map(([title,value,unit])=>`<span>${title} <b>${E(value??0)}</b> ${unit}</span>`).join('')}${annual}</div>`
+  }
+  return strip+approvalList92(true)
+ }
+ function returnToMine(){
+  if(u.page!=='self')return
+  u.tab='mine';u.pg=1;u.q=u.filter=u.filter2='';u.filters6={};clearColumns84()
+ }
+ const canWithdrawLeave=q=>!!q&&q.staffId===actor()?.id&&canLeave(actor())&&p6pending(q)
+ function withdrawLink(r){
+  if(u.page!=='self'||r.q.staffId!==actor()?.id)return ''
+  if(r.leave&&canWithdrawLeave(r.q))return link('撤回',`p6cancel('${r.id}')`)
+  if(r.module==='access'&&ua7cancel(r.q,r.p))return link('撤回',`ua7decision('${r.id}','撤回')`)
+  return ''
+ }
+ return {canLeave,canWithdrawLeave,items,mine,targets,startButton,start,open,leaveFromWx,returnToMine,withdrawLink}
+})()
+
+
+/* home93 */
+// Staff status is a subview of the existing staff route, including for dashboard drill-through.
+const statusNames93=p=>typeof staffBrandNames93==='function'?staffBrandNames93(p):brand(p.brand)
+// The dashboard counts employments by primary brand. Match that scope on both drill-through tabs.
+const statusScope93=()=>scoped(db.staff,'staff.0')
+const statusPart93=p=>inJob(p)&&p.type.startsWith('兼职')
+function statusRows93(people=statusScope93()){
+ return people.filter(p=>(u.sub==='part93'?statusPart93(p):u.sub==='active93'?inJob(p):true)
+  &&(!u.filter||staffState7(p)===u.filter)&&(!u.filter2||p.entry===u.filter2)
+  &&has([p.id,p.name,p.type,statusNames93(p),companyName83(p),dept(p.dept),post(p.job),staffState7(p)].join(' '),u.q))
+}
+function statusView93(k){
+ u.sub=k
+ resetFilter()
+}
+const statusHead93=['工号','员工','员工类型','品牌','签约公司','主部门','岗位','入职地','入职日期','员工状态']
+const statusCells93=p=>[p.id,p.name,p.type,statusNames93(p),companyName83(p),dept(p.dept),post(p.job),p.entry,p.join,staffState7(p)]
+function statusCsv93(){
+ if(!check('staff.6'))return
+ const ps=statusRows93().filter(p=>allow('staff.6',p)&&(!u.sub||includeRow84(p)))
+ if(!ps.length)return error('当前范围没有可导出的员工')
+ csv('员工名册',statusHead93,ps.map(statusCells93))
+}
+function statusPage93(){
+ const people=statusScope93(),active=people.filter(inJob),part=active.filter(statusPart93)
+ const top=[['','状态分布',people],['active93','在岗员工',active],['part93','兼职员工',part]]
+ const nav='<div class="seg91">'+top.map(([k,n,ps])=>btn(n+' '+groupPerson91(ps),"statusView93('"+k+"')",(u.sub||'')===k?'on':'')).join('')+'</div>'
+ const rows=statusRows93(people),states=['在职','试用','停职','离职','离职待封存']
+ const summary=groupPerson91(rows)+' 人 · '+rows.length+' 个工号'
+ const hint=tip('在岗包括在职和试用人员。兼职员工只统计在岗兼职。按主品牌筛选，人数按人员标识去重，明细逐一列出获授权的工号。')
+ if(!u.sub)return box('任职状态 '+hint,table('分类 香港 深圳 工号数 操作',states.map((n,i)=>{
+  const ps=rows.filter(p=>staffState7(p)===n)
+  return [n,...areas.map(place=>ps.filter(p=>p.rule===place).length),ps.length,link('查看名册',`pickFacet6('status',${i})`)]
+ })),nav)
+ const filter=search('工号、姓名、类型、品牌、公司或部门',choose('status93','全部状态',states.slice(0,2),'filter')+choose('entry93','全部入职地',areas,'filter2'))
+ const list=slice(rows).map(p=>[pair(E(p.name),E(p.id)),E(p.type),E(statusNames93(p)),E(companyName83(p)),pair(E(dept(p.dept)),E(post(p.job))),E(p.entry),p.join,tag(staffState7(p)),action('staff.1','查看档案',`staffInfo('${p.id}')`,'link','',p)])
+ return box((u.sub==='part93'?'兼职员工':'在岗员工')+' · '+summary+' '+hint,filter+table(['员工 / 工号','员工类型','品牌','签约公司','部门 / 岗位','入职地','入职日期','状态','操作'],list)+pager(rows.length),nav)
+}
+
+
+/* export93 */
+// Inclusive calendar intervals, using the same UTC+8 dates as the HR ledger.
+// Only recognized business fields are read as dates. IDs and document numbers are not dates.
+const dateFields93=['首次阅读时间','已读日期（UTC+8）','提交日期','核验时间','出发日期','日期','时间','预警日期','离职日','指定日','工资月份','核算月份','期间','月份','统计月','购入日期','入职日期','离职日期','发布日期','归档时间','变更时间','变更日期','登记日期','用章日期','生效日期','到期日期','到期日','截止日期','开始日期','保养日期','保险到期','下次跟进','接收时间','发放时间','课税年度','事件日期','领取时间','首次领取时间','安排日期','法定日期','本期起日','本期止日','起日','止日','假勤开始日期','完成日期','首次发现','完成时间','试用期满','最近排团','最后回执','须早于','入职时间','面试日期','到岗期限']
+function span93(value,key){
+ const s=String(value??'').trim()
+ if(key==='课税年度'){
+  const year=s.match(/^(\d{4})[\/-](\d{2}|\d{4})$/)
+  if(year&&(+year[1]+1)%100===+year[2]%100)return [year[1]+'-04-01',(+year[1]+1)+'-03-31']
+  return null
+ }
+ const m=s.match(/^(\d{4})[-/年](\d{1,2})(?:[-/月](\d{1,2})日?)?月?(?:$|[T\s])/)
+ if(!m||+m[2]<1||+m[2]>12)return null
+ const ym=m[1]+'-'+m[2].padStart(2,'0')
+ const end=new Date(Date.UTC(+m[1],+m[2],0)).toISOString().slice(0,10)
+ if(!m[3])return [ym+'-01',end]
+ const d=ym+'-'+m[3].padStart(2,'0')
+ return +m[3]>0&&d<=end?[d,d]:null
+}
+function inRange93(span,from,to){
+ return !from&&!to||!!span&&(!from||span[1]>=from)&&(!to||span[0]<=to)
+}
+function dateNote93(key,from,to){
+ return key+' · '+(!from&&!to?'全部日期':(from||'不限')+' 至 '+(to||'不限'))
+}
+const lastAction93=(x,kind)=>x?.history?.find(h=>kind.test(h.act||h.action||h[1]||''))?.at
+function adminDays93(i,rows){
+ const keys={1:['开始日期','截止日期'],2:['购入日期'],3:['开始日期','截止日期'],4:['生效日期','截止日期'],5:['保养日期','保险到期'],6:['日期'],8:['日期'],10:['日期']}
+ const dates=(keys[i]||[]).map(k=>[k,rows.map(x=>x[k])])
+ if(i===2)dates.push(['盘点日期',rows.map(x=>lastAction93(x,/盘点/))])
+ if(i===11)dates.push(['入职日期',rows.map(x=>x.入职日期)])
+ return [...dates.filter(([,v])=>v.some(Boolean)),['登记日期',rows.map(x=>x.发布日期)]]
+}
+// Recompute group totals from authorized detail rows. A partially matching group should never
+// bring the excluded people's costs, cards or approvals into the file.
+async function groupedExport93(report){
+ const title=report.category+'-'+report.name
+ const groups=report.rows.map(row=>row.group93)
+ const details=groups.flatMap((g,i)=>g.items.map(x=>({i,x})))
+ const dates=Object.keys(groups[0].dates).map(k=>[k,details.map(({i,x})=>groups[i].dates[k](x))]).filter(([,v])=>v.some(Boolean))
+ const regroup=selected=>{
+  const buckets=groups.map(()=>[])
+  for(const {i,x} of selected)buckets[i].push(x)
+  return buckets.flatMap((rows,i)=>rows.length?[groups[i].reduce(rows)]:[])
+ }
+ const choice=await exportRange93(title,details,dates,'CSV',regroup)
+ if(choice)saveCsv93(title,report.headers,choice.rows,choice.range)
+}
+function reportDays93({headers:h,rows:r}){
+ const at=k=>h.indexOf(k)
+ if(h.includes('操作时间'))return [['操作时间',r.map(x=>x[at('操作时间')])]]
+ if(at('工号')===0&&h.includes('员工来源'))return [['入职日期',r.map(x=>emp(x[0])?.join)]]
+ if(h.includes('核算批次')||h.includes('发放进度'))return [['工资月份',r.map(x=>find(db.batches,x[0])?.month)]]
+ if(h.includes('采购项目'))return [['登记日期',r.map(x=>find(db.adm,x[0])?.发布日期)]]
+ if(h.includes('购入金额')||h.includes('资产编号')||h.includes('盘点结果')&&at('编号')===0){
+  const i=Math.max(0,at('资产编号'))
+  const assets=r.map(x=>find(db.adm,x[i])),dates=[]
+  if(h.includes('离职交接'))dates.push(['离职日期',assets.map(y=>db.outs.find(x=>x.staffId===y?.holder&&!/驳回|撤回/.test(x.state))?.day||emp(y?.holder)?.exit)])
+  if(h.includes('盘点结果'))dates.push(['盘点日期',assets.map(x=>lastAction93(x,/盘点/))])
+  if(h.includes('变更时间'))dates.push(['变更时间',r.map(x=>x[at('变更时间')])])
+  if(h.includes('保管人'))dates.push(['领用日期',assets.map(x=>lastAction93(x,/领用|转移/))])
+  return [...dates.filter(([,v])=>v.some(Boolean)),['购入日期',assets.map(x=>x?.购入日期)]]
+ }
+ return []
+}
+function packRange93(){
+ return '<div class="pack93"><h3>导出日期范围</h3><small>按文件生效日期筛选，包含起止当天。留空表示不限。</small>'+fields(field('开始日期','from93','','date',false)+field('结束日期','to93','','date',false))+'</div>'
+}
+function historyDates93(){
+ return `<div class="row dateHistory93">导出日期<input type="date" value="${u.from6||''}" max="${u.to6||''}" aria-label="导出开始日期" onchange="historyDate93(this,'from6')">至<input type="date" value="${u.to6||''}" min="${u.from6||''}" aria-label="导出结束日期" onchange="historyDate93(this,'to6')"></div>`
+}
+function historyDate93(input,key){
+ if(!input.validity.valid){input.value=u[key]||'';return toast('开始日期不能晚于结束日期')}
+ u[key]=input.value;u.pg=1;render()
+}
+// Keep the caller's dialog open when e.g. exporting a notice's readership or a payroll preview.
+function exportRange93(name,rows,dates,format='CSV',regroup=null){
+ if(!rows.length){error('当前筛选范围没有可导出的记录');return null}
+ if($('export93')?.open||gateLocked8())return null
+ const now=today(),month=now.slice(0,7),first=month+'-01',prev=dayplus(first,-1)
+ const presets=[['全部','',''],['本月',first,span93(month)[1]],['上月',prev.slice(0,7)+'-01',prev],['近30天',today(-29),now]]
+ const choices=new Map()
+ for(const [key,values] of dates){
+  if(!choices.has(key)&&values?.length===rows.length)choices.set(key,values.map(v=>span93(v,key)))
+ }
+ if(!choices.size)choices.set('快照日期',rows.map(()=>[now,now]))
+ const keys=[...choices.keys()],defaultKey=keys.find(k=>choices.get(k).some(Boolean))||keys[0]
+ const dlg=document.createElement('dialog')
+ dlg.id='export93';dlg.setAttribute('aria-labelledby','rangeTitle93')
+ const labels=keys.map(k=>[k,k==='期间'?'工资期间':k])
+ put(dlg,`<form novalidate>
+ <div class="rangeHead93"><div><h2 id="rangeTitle93">导出日期范围</h2><div>${E(name)} · ${format}</div></div>
+ <button class="btn icon" type="button" aria-label="关闭" data-dismiss>×</button></div>
+ <div class="rangeBody93">
+ <label class="dateKey93">日期依据<select name="basis" aria-label="日期依据" ${keys.length===1?'disabled':''}>${opts(labels,defaultKey)}</select></label>
+ <div class="ranges93">${presets.map(([t],i)=>'<button type="button" class="btn" data-preset="'+i+'">'+t+'</button>').join('')}</div>
+ <div class="rangeDates93"><label>开始日期<input type="date" name="from" aria-label="开始日期"></label><span>至</span><label>结束日期<input type="date" name="to" aria-label="结束日期"></label></div>
+ <div class="rangeCaption93"></div><div class="rangeCount93" role="status" aria-live="polite"></div>
+ </div>
+ <div class="rangeFoot93"><button class="btn" type="button" data-dismiss>取消</button><button type="submit" class="btn primary">${svg('download',15)}确认导出</button></div>
+ </form>`)
+ document.body.append(dlg)
+ const form=dlg.querySelector('form'),{basis,from,to}=form.elements,submit=form.querySelector('[type=submit]')
+ const context=searchKey84()
+ function update(){
+  const a=from.value,b=to.value,key=basis.value,spans=choices.get(key),limited=!!(a||b)
+  const invalid=from.validity.badInput||to.validity.badInput?'请填写有效日期':a&&b&&a>b?'开始日期不能晚于结束日期':''
+  const matched=invalid?[]:rows.filter((x,i)=>inRange93(spans[i],a,b))
+  const selected=regroup?regroup(matched):matched
+  const missing=spans.filter(x=>!x).length,period=spans.some(x=>x&&x[0]!==x[1])
+  const caption=key==='快照日期'?'这份汇总或配置没有逐条业务日期，按当前快照 '+now+' 筛选。':
+   '在当前结果内筛选，包含起止当天。'+(period?(key==='课税年度'?'按香港课税年度（4 月至次年 3 月）与所选区间的交集筛选。':'所选区间与记录月份有交集时，保留整月记录。'):'留空的一端不限日期。')
+  form.querySelector('.rangeCaption93').textContent=tr(caption+(missing?' 有 '+missing+' 条未填日期，仅在「全部」时保留。':''))
+  form.querySelectorAll('[data-preset]').forEach((el,i)=>el.setAttribute('aria-pressed',String(!invalid&&presets[i][1]===a&&presets[i][2]===b)))
+  const count=form.querySelector('.rangeCount93')
+  submit.disabled=!selected.length
+  count.classList.toggle('warn93',submit.disabled)
+  const summary=regroup?'按 '+matched.length+' 条明细重新汇总，可导出 <b>'+selected.length+'</b> 条记录':'可导出 <b>'+selected.length+'</b> / '+rows.length+' 条记录'
+  put(count,invalid||(!selected.length?'没有符合条件的记录，请调整日期范围。':summary))
+  return {rows:selected,range:dateNote93(key,a,b)}
+ }
+ return new Promise(resolve=>{
+  let sent=false
+  const finish=data=>{
+   if(sent)return
+   sent=true
+   if(dlg.open)dlg.close()
+   dlg.remove()
+   resolve(data)
+  }
+  dlg.oncancel=e=>{e.preventDefault();finish(null)}
+  dlg.onclose=()=>finish(null)
+  dlg.onkeydown=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();e.stopPropagation()}}
+  form.querySelectorAll('[data-dismiss]').forEach(el=>el.onclick=()=>finish(null))
+  form.querySelectorAll('[data-preset]').forEach((el,i)=>el.onclick=()=>{
+   from.value=presets[i][1];to.value=presets[i][2];update()
+  })
+  form.oninput=form.onchange=update
+  form.onsubmit=e=>{
+   e.preventDefault()
+   if(gateLocked8()||context!==searchKey84()){finish(null);return toast('页面已变化，请重新导出')}
+   const result=update()
+   if(result.rows.length)finish(result)
+  }
+  update();dlg.showModal()
+ })
+}
+async function csv(name,h,rows,config={}){
+ // Blank/import templates and a single original document are direct downloads.
+ const direct=config.direct||/模板$|^考核评分$|^离职证明-|^附件登记表（模拟）$|^官网核对资料-|^岗位薪资结构导入$|^工资调整-\d{4}-\d{2}$/.test(name)
+ let selected=rows,range=''
+ if(!direct){
+  const dates=[...(config.extra||[])]
+  for(const key of dateFields93){
+   const i=h.indexOf(key)
+   if(i>=0)dates.push([key,rows.map(r=>r[i])])
+  }
+  const result=await exportRange93(name,rows,dates)
+  if(!result)return
+  selected=result.rows;range=result.range
+ }
+ saveCsv93(config.rename?.(selected)||name,h,selected,range)
+ config.after?.(selected)
+}
 
 ;try{boot()}catch(e){const msg=document.createElement('div');msg.className='note warm';msg.textContent='启动未完成，请用新版 Edge 或 Chrome 打开。'+e.message;document.getElementById('app').prepend(msg);console.error(e);throw e}
 </script></body></html>
