@@ -1193,6 +1193,8 @@ Object.assign(phrases,{'待我审批':'待我審批','审批中心':'審批中�
 Object.assign(phrases,{'设为主品牌':'設為主要品牌','主品牌':'主要品牌','业务归属':'業務歸屬','多选':'多選','核算地区':'核算地區'})
 Object.assign(phrases,{'我的排班':'我的排班','我的申请':'我的申請','打卡与假余':'打卡與假餘','假余':'假餘','已撤回':'已撤回','我的更表':'我的更表','打卡与余额':'打卡與餘額','权限包':'權限包','申请记录':'申請紀錄','提交假勤':'提交假勤','当前品牌':'目前品牌','可用余额':'可用餘額','补钟':'補鐘','选择申请事项':'選擇申請事項','请切换':'請切換','可申请':'可申請','已处理':'已處理'})
 Object.assign(phrases,{'导出日期范围':'匯出日期範圍','日期依据':'日期依據','确认导出':'確認匯出','结束日期':'結束日期','开始日期':'開始日期','快照日期':'快照日期','导出结果':'匯出結果','本月':'本月','近30天':'近30日','可导出':'可匯出','条记录':'筆記錄','兼职员工':'兼職員工','状态分布':'狀態分佈'})
+Object.assign(phrases,{'年终奖查看':'年終獎查閱','年终奖经办':'年終獎經辦','年终奖复核':'年終獎覆核','年终奖付款':'年終獎付款','年终奖导出':'年終獎匯出','我的年终奖':'我的年終獎'})
+Object.assign(phrases,{'年终奖':'年終獎','发放批次':'發放批次','奖金总览':'獎金總覽','月度奖金及提成':'月度獎金及提成'})
 const re=new RegExp(Object.keys(phrases).sort((a,b)=>b.length-a.length).join('|')+'|[\\u4e00-\\u9fff]','g')
 const tr=s=>u.lang==='hk'?String(s??'').replace(re,x=>phrases[x]||dict[x]||x):String(s??'')
 const markup=s=>s.replace(/<[^>]+>|[^<]+/g,x=>x.startsWith('<')?x.replace(/ (placeholder|aria-label|title)="([^"]*)"/g,(_,k,v)=>` ${k}="${tr(v)}"`):tr(x))
@@ -1244,7 +1246,7 @@ const read=()=>{rt85capture();return Object.fromEntries([...new FormData($('edit
 function done(t){stop();render();toast(t)}
 function confirmAction(t,n,fn){modal(t,`<p>${n}</p>`,'','','compact',primary('确认',fn))}
 function check(k,obj){if(allow(k,obj))return true;error('当前角色没有此功能或数据权限');return false}
-const cleanDirty=()=>!u.dirty||confirm(tr('确认放弃未保存的修改吗？'))
+const cleanDirty=()=>bonus94.leave()&&(!u.dirty||confirm(tr('确认放弃未保存的修改吗？')))
 function resetUI(){u.dirFilter85=null;u.dirGroup85="";clearColumns84();u.batch7='';u.kind7='';u.from6=u.to6='';u.ids=[];u.sub='';u.filters6={};u.q=u.filter=u.filter2=u.tab='';u.pg=1;u.dirty=false;u.draft=null;u.tree='all';u.more=false}
 function go(id,t='',sub93=''){
  ;[id,t]=move92(id,t)
@@ -1254,13 +1256,14 @@ function go(id,t='',sub93=''){
  if(!mod[id]||!can(id))return toast('当前角色没有此功能权限')
  if(!cleanDirty())return
  stop();resetUI();u.page=id;u.tab=t
+ if(id==='pay'&&t==='bonus94')u.sub=sub93
  if(id==='staff'&&t==='status6')u.sub=sub93
  const group=menu.find(m=>m.slice(1).includes(id));if(group)u.collapsed[group[0]]=false
  try{const url=new URL(location.href);url.searchParams.delete('tab');url.hash=id;if(url.href!==location.href)history.replaceState(null,'',url.href)}catch{}
  render();window.scrollTo(0,0)
 }
-function switchTab(id){if(u.page==='self')id=move92('self',id)[1];if(u.page==='accounts'&&!['orphan','missing','batch'].includes(id))u.batch7='';u.tab=id;u.sub='';resetFilter()}
-function setBrand(v){if(!cleanDirty())return render();if(v&&!allowedBrands().some(b=>b.id===v))return;u.brand=v;resetUI();render()}
+function switchTab(id){if(!bonus94.leave())return;if(u.page==='self')id=move92('self',id)[1];if(u.page==='accounts'&&!['orphan','missing','batch'].includes(id))u.batch7='';u.tab=id;u.sub='';resetFilter()}
+function setBrand(v){if(!cleanDirty())return render();if(v&&!allowedBrands().some(b=>b.id===v))return;const tab94=$('bonus94')?u.tab:'';u.brand=v;resetUI();if(tab94)u.tab=tab94;render()}
 function navigation(){
  return menu.map(([name,...list],i)=>{
  const items=list.filter(k=>can(k));if(!items.length)return ''
@@ -1282,11 +1285,11 @@ function render(){
  const last=$('sidenav')?.scrollTop||0,oldScroll=document.querySelector('.rlist')?.scrollTop||0,oldP=document.querySelector('.permPanel')?.scrollTop||0
  document.title=tr('大航集团HR系统 · '+title);document.documentElement.lang=u.lang==='hk'?'zh-Hant-HK':'zh-CN'
  document.body.classList.toggle('fold',u.fold)
- put($('app'),`<aside><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#165dff" d="M3 3h13a13 13 0 0 1 0 26h-3v-7h3a6 6 0 0 0 0-12H3z"/><path fill="#165dff" d="M3 13h7v16H3z"/><path fill="#34b9c3" d="M13 13h7l-7 7z"/></svg><span>大航集团HR系统</span></div><nav id="sidenav">${navigation()}</nav><div class="sidefoot">${btn(svg('sync')+'<span>切换演示身份</span>','identity()','navitem','','title="切换演示身份"')}</div></aside><main><header>${R(btn(svg('pane',18),'u.fold=!u.fold;render()','icon','','title="收起或展开"'),`<span class="crumb">${group}</span>`,svg('arrow',14),`<b>${title}</b>`)}<div class="row tools">${btn(svg('search')+'<span>搜索功能</span><kbd>Ctrl K</kbd>','searchPages()','tsearch')}<div class="language">${btn('繁',`u.lang='hk';remember8();render()`,u.lang==='hk'?'on':'')}${btn('&#31616;',`u.lang='cn';remember8();render()`,u.lang==='cn'?'on':'')}</div>${select('brand',[['','全部品牌'],...allowedBrands().map(b=>[b.id,b.name])],u.brand,'setBrand(this.value)')}${tag('模拟数据','quiet')}${can('todo')?btn(svg('msg')+count(taskList6().length),`go('todo')`,'icon noticeBell','','title="我的待办"'):''}${btn(`<span class="avatar">${admin()?'管':safe(actor()?.name?.[0]||'员')}</span>`+pair(admin()?'林嘉欣':safe(actor()?.name),E(active))+svg('down',14),'identity()','user')}</div></header><div class="page" data-screen="${page}">${admin()?'':`<div class="bar preview">正在预览 · ${E(active)}　${safe(actor()?.name||'')} ${link('退出预览','applyPersona()')}</div>`}<div class="bar title"><h1>${title} ${tip(pageTip6(page))}</h1><div class="row">${pageActions()}</div></div>${content}<footer>大航集团HR系统　·　V9.3 内部原型演示　·　资料保存在当前浏览器，请勿输入真实个人资料 ${admin()?link('预览尺寸','preview6()'):''} ${allow('settings.2')?link('保存网页副本','saveSite()'):''}</footer></div></main>`)
+ put($('app'),`<aside><div class="logo"><svg width="30" height="30" viewBox="0 0 32 32"><path fill="#165dff" d="M3 3h13a13 13 0 0 1 0 26h-3v-7h3a6 6 0 0 0 0-12H3z"/><path fill="#165dff" d="M3 13h7v16H3z"/><path fill="#34b9c3" d="M13 13h7l-7 7z"/></svg><span>大航集团HR系统</span></div><nav id="sidenav">${navigation()}</nav><div class="sidefoot">${btn(svg('sync')+'<span>切换演示身份</span>','identity()','navitem','','title="切换演示身份"')}</div></aside><main><header>${R(btn(svg('pane',18),'u.fold=!u.fold;render()','icon','','title="收起或展开"'),`<span class="crumb">${group}</span>`,svg('arrow',14),`<b>${title}</b>`)}<div class="row tools">${btn(svg('search')+'<span>搜索功能</span><kbd>Ctrl K</kbd>','searchPages()','tsearch')}<div class="language">${btn('繁',`u.lang='hk';remember8();render()`,u.lang==='hk'?'on':'')}${btn('&#31616;',`u.lang='cn';remember8();render()`,u.lang==='cn'?'on':'')}</div>${select('brand',[['','全部品牌'],...allowedBrands().map(b=>[b.id,b.name])],u.brand,'setBrand(this.value)')}${tag('模拟数据','quiet')}${can('todo')?btn(svg('msg')+count(taskList6().length),`go('todo')`,'icon noticeBell','','title="我的待办"'):''}${btn(`<span class="avatar">${admin()?'管':safe(actor()?.name?.[0]||'员')}</span>`+pair(admin()?'林嘉欣':safe(actor()?.name),E(active))+svg('down',14),'identity()','user')}</div></header><div class="page" data-screen="${page}">${admin()?'':`<div class="bar preview">正在预览 · ${E(active)}　${safe(actor()?.name||'')} ${link('退出预览','applyPersona()')}</div>`}<div class="bar title"><h1>${title} ${tip(pageTip6(page))}</h1><div class="row">${pageActions()}</div></div>${content}<footer>大航集团HR系统　·　V9.4 内部原型演示　·　资料保存在当前浏览器，请勿输入真实个人资料 ${admin()?link('预览尺寸','preview6()'):''} ${allow('settings.2')?link('保存网页副本','saveSite()'):''}</footer></div></main>`)
  document.querySelectorAll('[data-tri="1"]').forEach(c=>c.indeterminate=true)
  if($('sidenav'))$('sidenav').scrollTop=last;const activeButton=document.querySelector('.tabs>.btn.active');if(activeButton)activeButton.parentElement.scrollLeft=Math.max(0,activeButton.offsetLeft-48);document.body.classList.toggle('compactRows',!!db.compact)
  const oldList=document.querySelector('.rlist'),oldArea=document.querySelector('.permPanel');if(oldList)oldList.scrollTop=oldScroll;if(oldArea){const refs=document.querySelector('.historyPerm');if(refs&&pane)refs.open=true;oldArea.scrollTop=oldP}
- mountFilters84();if(typeof mountDirectory85==='function')mountDirectory85();persist();enforce8()
+ mountFilters84();bonus94.mount();if(typeof mountDirectory85==='function')mountDirectory85();persist();enforce8()
 }
 function pageActions(){
  if(actions6(u.page)!==null)return actions6(u.page)
@@ -1305,7 +1308,7 @@ function searchPages(){
  findPages('');$('needle').focus()
 }
 function findPages(s){
- put($('results'),Object.values(mod).filter(m=>can(m.id)&&has(m.label+' '+({guide:'导游管理 导游档案 领队 月排班',rota82:'ERP 回传记录 班次冲突 同日多班 排班 编更 调班 换班 班次 班次类别',adm0:'集团公告 警告信 规章制度 公示公告 已读日期 历史制度迁移 阅读次数 阅读来源',time:'假勤与加班审批 假期审批 加班与补休 考勤设备 添加设备',pay:(allow('pay.1')?'员工工资表 工资明细 银行转账 '+(allow('pay.2')?'薪资试算 个人试算 ':''):'')+(allow('pay.2')?'福利与津贴 福利及津贴 薪资结构':''),tax:'税表原表 IR56B IR56E IR56F IR56G IR56M 官网申报 回执归档 五年历史查询 课税年度 税表领取 税表预览 导出 PDF 下载明细 打印',self:'我的税表 本人税表核验 '+self93.targets().map(x=>x[1]).join(' '),flow83:'审批流 转正评估 上下游 权限审批 申请审批 假勤待审批 待我审批',sites:'门店 分行 生命周期 常务',relations83:'公司品牌 部门上下游 上级',role:'角色权限 角色授权 自定义角色 '+accessTabs92().map(x=>x[1]).join(' '),org:'组织架构 新增品牌',wx:'企业微信 快捷审批 推送 异常通知',shift:'月排班',docs:'合同台账 合同详情 合同变更 文件类型 续期',dict:'新增字典项 修改 个人信息 字段配置',staff:'员工名册 员工信息 基础信息 个人信息 多公司 ERP 开户 手机号 银行卡 合同 证件 全生命周期',hub:'数据中台 同步 接收日志 数据快照 接收记录',access:'角色申请 权限包 权限审批 定期复核 缺失账号',accounts:'每日全量对账 孤儿账号 缺失账号 SCIM REST Webhook',offboard:'离职断权 SLA 全部系统停用'}[m.id]||'')+' '+m.actions.filter((v,i)=>allow(m.id+'.'+i)).join(' '),s)).map(m=>btn(svg(pageIcon[m.id])+m.label+svg('arrow',14),searchTarget92(m.id,s)|| (m.id==='tax'&&/原表|IR56|官网申报|官網申報/i.test(s)?"go('tax','templates')":m.id==='tax'&&/税表领取|稅表領取|税表预览|稅表預覽|打印|列印|PDF/i.test(s)?"go('tax','pick')":m.id==='self'&&/税表|稅表/.test(s)?"go('self','myTax')":m.id==='pay'&&allow('pay.2')&&/福利|津贴|津貼|薪资结构|薪資結構/.test(s)?"go('pay','structure')":`go('${m.id}')`),'pick')).join('')||blank())
+ put($('results'),Object.values(mod).filter(m=>can(m.id)&&has(m.label+' '+({guide:'导游管理 导游档案 领队 月排班',rota82:'ERP 回传记录 班次冲突 同日多班 排班 编更 调班 换班 班次 班次类别',adm0:'集团公告 警告信 规章制度 公示公告 已读日期 历史制度迁移 阅读次数 阅读来源',time:'假勤与加班审批 假期审批 加班与补休 考勤设备 添加设备',pay:(allow('pay.7')?' 年终奖 年終獎 奖金总览 獎金總覽 发放批次 發放批次 ':'')+(allow('pay.1')?'员工工资表 工资明细 银行转账 '+(allow('pay.2')?'薪资试算 个人试算 ':''):'')+(allow('pay.2')?'福利与津贴 福利及津贴 薪资结构':''),tax:'税表原表 IR56B IR56E IR56F IR56G IR56M 官网申报 回执归档 五年历史查询 课税年度 税表领取 税表预览 导出 PDF 下载明细 打印',self:'我的税表 本人税表核验 '+self93.targets().map(x=>x[1]).join(' '),flow83:'审批流 转正评估 上下游 权限审批 申请审批 假勤待审批 待我审批',sites:'门店 分行 生命周期 常务',relations83:'公司品牌 部门上下游 上级',role:'角色权限 角色授权 自定义角色 '+accessTabs92().map(x=>x[1]).join(' '),org:'组织架构 新增品牌',wx:'企业微信 快捷审批 推送 异常通知',shift:'月排班',docs:'合同台账 合同详情 合同变更 文件类型 续期',dict:'新增字典项 修改 个人信息 字段配置',staff:'员工名册 员工信息 基础信息 个人信息 多公司 ERP 开户 手机号 银行卡 合同 证件 全生命周期',hub:'数据中台 同步 接收日志 数据快照 接收记录',access:'角色申请 权限包 权限审批 定期复核 缺失账号',accounts:'每日全量对账 孤儿账号 缺失账号 SCIM REST Webhook',offboard:'离职断权 SLA 全部系统停用'}[m.id]||'')+' '+m.actions.filter((v,i)=>allow(m.id+'.'+i)).join(' '),s)).map(m=>btn(svg(pageIcon[m.id])+m.label+svg('arrow',14),searchTarget92(m.id,s)|| (m.id==='tax'&&/原表|IR56|官网申报|官網申報/i.test(s)?"go('tax','templates')":m.id==='tax'&&/税表领取|稅表領取|税表预览|稅表預覽|打印|列印|PDF/i.test(s)?"go('tax','pick')":m.id==='self'&&/税表|稅表/.test(s)?"go('self','myTax')":m.id==='pay'&&allow('pay.2')&&/福利|津贴|津貼|薪资结构|薪資結構/.test(s)?"go('pay','structure')":`go('${m.id}')`),'pick')).join('')||blank())
 }
 function persist(){return write8()}
 function download(name,data,mime='text/csv;charset=utf-8'){
@@ -1826,7 +1829,7 @@ function makeSite6(){
  return '<!doctype html><html lang="zh-Hant-HK"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>大航集团HR系统</title><style>'+document.querySelector('style').textContent+'</style></head><body><div id="app"></div><dialog id="dialog"></dialog><dialog id="reader8" aria-labelledby="n8Title" aria-modal="true" closedby="none"></dialog><div id="toast" role="status" hidden></div><scr'+'ipt>'+document.querySelector('script').textContent+'<\/script></body></html>'
 }
 function saveSite(){if(!check('settings.2'))return
- download('大航集团HR系统-V9.3.html',makeSite6(),'text/html;charset=utf-8');toast('已生成独立网页')
+ download('大航集团HR系统-V9.4.html',makeSite6(),'text/html;charset=utf-8');toast('已生成独立网页')
 }
 
 
@@ -1862,6 +1865,7 @@ for(const [id,i,j,name] of spec){
 }
 const activeRule6=region=>db.policies?.find(x=>x.region===region&&x.day<=today())||{}
 function actions6(k){
+ if(k==='pay'&&u.tab==='bonus94'&&allow('pay.7'))return ''
  if(k==='guide')return u.tab==='guideFiles84'?action('guide.2','导出导游资料',"exportData('guide')",'','download'):''
  switch(k){
  case 'accounts':return action('accounts.1','执行全量对账','reconcile7()','primary','sync')
@@ -2653,12 +2657,13 @@ function attendance6(){
 }
 function self6(){
  const p=actor();if(!p||!inJob(p)||!can('self',p)&&!allow('access.0',p))return blank('当前员工没有自助权限')
- const items=[['myShift','我的排班','self.6'],['mine','我的申请'],['myPay','我的工资单','self.2'],['myDeclare','自助申报','self.3'],['myTax','我的税表','self.3'],['myCheck','资料核对','self.4'],['myClock','打卡与假余'],['mySign','待签文件','self.5']].filter(x=>!x[2]||allow(x[2],p))
+ const items=[['myShift','我的排班','self.6'],['mine','我的申请'],['myPay','我的工资单','self.2'],['myBonus94','我的年终奖','self.8'],['myDeclare','自助申报','self.3'],['myTax','我的税表','self.3'],['myCheck','资料核对','self.4'],['myClock','打卡与假余'],['mySign','待签文件','self.5']].filter(x=>!x[2]||allow(x[2],p))
  if(!allow('self.0',p))items.length=0
  if(!items.length&&allow('access.0',p))items.push(['mine','我的申请'])
  if(!items.length)return blank('没有可用的自助事项')
  const t=items.find(x=>x[0]===u.tab)?.[0]||items[0][0]
  const head=`<div class="bar">${actorSelect6()}${tag(brand(p.brand))}</div>`+tabs(items.map(a=>a.slice(0,2)),t)
+ if(t==='myBonus94')return head+'<div id="bonus94"></div>'
  if(t==='mine'){u.tab='mine';return head+self93.mine(p)}
  const b=p6bal(p),a=attendanceRow(p)
  return head+(t==='myShift'?r82mine(p)+receipts6('self.6',p):t==='myCheck'?checksPage6(p):t==='myClock'?meter([['年假余额',b.annual,'天'],['积假',b.extra,'天'],['补偿假',b.comp,'天']])+box('上下班打卡',table('日期 班次 上班 下班 结果',[[today(),E(a.shift),a.actual,db.objects.find(x=>x.k==='punch'&&x.staffId===p.id&&x.op!=='撤销'&&x.data.日期===today())?.data.下班||'—',tag(a.mark)]])):t==='mySign'?signDocs6(p):personal6(p,t))
@@ -2757,7 +2762,7 @@ function settingsPage(){
  const a=spec.flatMap(([k,i,j,l])=>can(k)?v4leaf(k).map(f=>({k,i,j,l,...f})):[]).filter(x=>(!u.filter||x.i+1===+u.filter)&&has([x.n,x.d,x.l].join(),u.q))
  return tabs(items,t)+box(listTitle6('功能及规则',a),search('模块或规则关键词',choose('folder','全部菜单',previous.filter((b,i)=>i!==5).map(b=>[b.id,b.name]),'filter'))+table(['一级菜单','二级菜单','具体功能','业务规则','操作'],slice(a).map(x=>[menu[x.i][0],x.l,x.n,x.d?tip(x.d):'—',open6(x.k,'','进入页面')]))+pager(a.length),action('settings.3','导出核对表','rulesExport6()','','download'))
  }
- return tabs(items,t)+box('系统设置',`<div class="pad">${t==='prefs'?line('显示语言','语言独立于品牌、入职地和核算规则。',select('lang',[['hk','香港繁体'],['cn','简体中文']],u.lang,'u.lang=this.value;remember8();render()'))+line('表格密度','切换后即时生效。',select('density',[['full','标准'],['mini','紧凑']],db.compact?'mini':'full',"db.compact=this.value==='mini';render()")):line('演示身份','按角色或按员工预览菜单、操作及数据范围。',btn(admin()?'切换身份':'退出预览','identity()'))+(allow('settings.2')?line('独立网页','网页副本只含初始模拟资料。',btn('下载 V9.3 网页','saveSite()','','download')):'')+(admin()?line('不同尺寸预览','按桌面窗口宽度查看当前业务页面。',btn('预览页面','preview6()'))+line('原版对照','查看原始 V4 页面与交互，旧样本独立运行。',btn('V4 原貌','preview6(true)'))+line('恢复初始样本','只清除本浏览器的 V8 模拟变更。',btn('重置演示',`confirmAction('恢复演示数据','确认清除本机 V8 演示变更？','restoreDemo()')`)):'')}</div>`)
+ return tabs(items,t)+box('系统设置',`<div class="pad">${t==='prefs'?line('显示语言','语言独立于品牌、入职地和核算规则。',select('lang',[['hk','香港繁体'],['cn','简体中文']],u.lang,'u.lang=this.value;remember8();render()'))+line('表格密度','切换后即时生效。',select('density',[['full','标准'],['mini','紧凑']],db.compact?'mini':'full',"db.compact=this.value==='mini';render()")):line('演示身份','按角色或按员工预览菜单、操作及数据范围。',btn(admin()?'切换身份':'退出预览','identity()'))+(allow('settings.2')?line('独立网页','网页副本只含初始模拟资料。',btn('下载 V9.4 网页','saveSite()','','download')):'')+(admin()?line('不同尺寸预览','按桌面窗口宽度查看当前业务页面。',btn('预览页面','preview6()'))+line('原版对照','查看原始 V4 页面与交互，旧样本独立运行。',btn('V4 原貌','preview6(true)'))+line('恢复初始样本','只清除本浏览器的 V8 模拟变更。',btn('重置演示',`confirmAction('恢复演示数据','确认清除本机 V8 演示变更？','restoreDemo()')`)):'')}</div>`)
 }
 function rulesExport6(){
  if(!check('settings.3')||!check('settings.1'))return
@@ -2793,6 +2798,8 @@ function staffFacets6(t){
 }
 function pickFacet6(k,i){u.tab='all';u.filters6={[k]:(k==='type'?typeOptions85(null,true):['在职','试用','停职','离职','离职待封存'])[i]};u.pg=1;u.q=u.filter=u.filter2='';render()}
 function pageTip6(p){
+ if(p==='pay'&&u.tab==='bonus94'&&allow('pay.7'))return '按奖金年度、签约公司及工号核对。基数以港币计，每期只按所选币种付款，复核后登记成功才计入已发。'
+ if(p==='self'&&u.tab==='myBonus94'&&allow('self.8',actor()))return '仅可查看本人的年终奖。跨年发放按所属年度查询，多份任职按签约公司与工号分别核对。'
  const text92=pageHelp92(p,u.tab);if(text92)return text92
  if(p==='risk'&&u.tab==='guides91')return guideHint91
  if(p==='time'&&['','today','exceptions'].includes(u.tab))return geoHint91
@@ -2905,7 +2912,7 @@ function r6data(exporting=false){
  const msg='仅显示同时获准查阅个人薪金明细的已试算记录。港币与人民币按批次分别核对。'
  if([0,2,5,6,7,8,10].includes(j)&&!allow('pay.1'))return dat('期间 签约公司 品牌 工号 授权状态',[],'该报表涉及个人薪金明细，须另行授权。')
  switch(j){
- case 0:return dat('期间 签约公司 品牌 工号 姓名 币种 奖金及提成 核对状态',v.filter(r=>r.bonus).map(r=>[r.b.month,payCo83(r.b),brand(r.b.brand),r.id,r.name,r.b.currency,r.bonus,r.state]),msg+'样本未拆分年终奖与其他奖金，需按工资项目复核。')
+ case 0:return dat('期间 签约公司 品牌 工号 姓名 币种 奖金及提成 核对状态',v.filter(r=>r.bonus).map(r=>[r.b.month,payCo83(r.b),brand(r.b.brand),r.id,r.name,r.b.currency,r.bonus,r.state]),msg+'统计工资表内月度奖金及提成，独立核算的年终奖请在薪酬管理中查看。')
  case 1:return dat('期间 签约公司 品牌 地区 币种 计薪人数 应发合计 实发合计 雇主供款 进度',b.map(x=>[x.month,payCo83(x),brand(x.brand),x.rule,x.currency,x.rows.length,r6sum(x.rows,'gross'),r6sum(x.rows,'net'),r6sum(x.rows,'employer'),x.stage]))
  case 2:return dat('期间 签约公司 品牌 工号 姓名 币种 固定加班工资 当月加班费 应发 社保或MPF 公积金 预扣个税 其他代扣 实发',v.map(r=>[r.b.month,payCo83(r.b),brand(r.b.brand),r.id,r.name,r.b.currency,r.b.rule==='深圳'?r.fixedOT??'':'',r.b.rule==='深圳'?r.monthlyOT??'':'',r.gross,r.own,r.fund,r.tax,r.other,r.net]),msg)
  case 5:return dat('期间 签约公司 品牌 工号 姓名 币种 个人社保 公积金 单位供款',v.filter(r=>r.b.rule==='深圳').map(r=>[r.b.month,payCo83(r.b),brand(r.b.brand),r.id,r.name,r.b.currency,r.own,r.fund,r.employer]),msg)
@@ -5219,7 +5226,7 @@ function a6notice(id,pid,confirmRead=false){
 
 
 
-const storeKey8='dh.v9.3',session8='dh.v9.3.actor'
+const storeKey8='dh.v9.4',session8='dh.v9.4.actor'
 const categories8=['警告信','规章制度','公示公告','通知']
 const principal8=()=>admin()?emp('DH1017')||actor():actor()
 const validPerson8=p=>!!(p&&inJob(p)&&!p.disabled)
@@ -5251,7 +5258,13 @@ function restoreIdentity8(){
  }catch{}
 }
 function acceptChanges8(saved){
- if(!saved||!Array.isArray(saved.adm)||!(saved.nRev8>db.nRev8))return false
+ const changed94=!!saved?.bonus94&&saved.bonus94.rev>(db.bonus94?.rev??-1)
+ if(changed94){
+  db.bonus94=saved.bonus94
+  db.seq=Math.max(db.seq,saved.seq)
+  for(const x of (saved.logs||[]).slice().reverse())if(x.action==='年终奖'&&!db.logs.some(a=>a.id===x.id))db.logs.unshift(x)
+ }
+ if(!saved||!Array.isArray(saved.adm)||!(saved.nRev8>db.nRev8))return changed94
  db.adm=[...saved.adm.filter(x=>x.i===0),...db.adm.filter(x=>x.i!==0)]
  db.nRev8=saved.nRev8;db.seq=Math.max(db.seq,saved.seq)
  for(const x of (saved.logs||[]).slice().reverse())if(/公告|制度|必读/.test(x.action)&&!db.logs.some(a=>a.id===x.id))db.logs.unshift(x)
@@ -5261,7 +5274,7 @@ function pull8(){
  try{return acceptChanges8(JSON.parse(localStorage.getItem(storeKey8)))}catch{return false}
 }
 function receive8(raw){
- try{if(acceptChanges8(JSON.parse(raw))){if(['adm0','self','reports'].includes(u.page)&&!u.dirty&&!editorDirty&&!$('dialog').open)render();else enforce8()}}catch{}
+ try{if(acceptChanges8(JSON.parse(raw))){if(['adm0','self','reports','pay'].includes(u.page)&&!u.dirty&&!bonus94.dirty()&&!editorDirty&&!$('dialog').open)render();else enforce8()}}catch{}
 }
 function write8(notice=false){rt85flush();
  try{
@@ -5412,8 +5425,9 @@ function activatePolicy8(id,ok=false){
 
 function boot(){
  let saved
- try{saved=JSON.parse((localStorage.getItem(storeKey8)||localStorage.getItem('dh.v9.2')||localStorage.getItem('dh.v9.1')||localStorage.getItem('dh.v9.0')||localStorage.getItem('dh.v8.9')||localStorage.getItem('dh.v8.8')||localStorage.getItem('dh.v8.7')||localStorage.getItem('dh.v8.6')||localStorage.getItem('dh.v8.5')||localStorage.getItem('dh.v8.4')||localStorage.getItem('dh.v8.3')||localStorage.getItem('dh.v8.2')||localStorage.getItem('dh.v8.1'))||localStorage.getItem('dh.v7.1'))}catch{}
+ try{saved=JSON.parse((localStorage.getItem(storeKey8)||localStorage.getItem('dh.v9.3')||localStorage.getItem('dh.v9.2')||localStorage.getItem('dh.v9.1')||localStorage.getItem('dh.v9.0')||localStorage.getItem('dh.v8.9')||localStorage.getItem('dh.v8.8')||localStorage.getItem('dh.v8.7')||localStorage.getItem('dh.v8.6')||localStorage.getItem('dh.v8.5')||localStorage.getItem('dh.v8.4')||localStorage.getItem('dh.v8.3')||localStorage.getItem('dh.v8.2')||localStorage.getItem('dh.v8.1'))||localStorage.getItem('dh.v7.1'))}catch{}
  if(saved?.brands&&saved?.events&&saved?.depts&&saved?.iam7){db=saved;db.platforms??=[];if(Array.isArray(db.resolutions))db.resolutions={}}else {seedAll6();seed7();initProfile84(true);seedPeople91()}
+ initRights94()
  initNews8();restoreIdentity8()
  const mandatory=$('reader8')
  mandatory.addEventListener('cancel',e=>{e.preventDefault();e.stopPropagation()})
@@ -7419,7 +7433,7 @@ const payLineLabel83=(p,r)=>pair(E(r.mainName83||dept(p.dept)),E(r.secondName83|
 const payStaff83=(r,p)=>pair(E(r.name||p.name),r.id)
 pay6=function(){
  p6fresh()
- const nav=[['batches','核算批次',0],['detail','工资明细',1],['register','员工工资表',1],['commission91','ERP 佣金表',1],['verify','核对与异议',1],['structure','薪资结构',2],['average','香港平均工资',2],['issue','工资单发放',4],['ledger','财务对账',5]].filter(([t,n,k])=>allow('pay.'+k)&&(!['average','trial'].includes(t)||allow('pay.1')))
+ const nav=[['batches','核算批次',0],['detail','工资明细',1],['register','员工工资表',1],['commission91','ERP 佣金表',1],['bonus94','年终奖',7],['verify','核对与异议',1],['structure','薪资结构',2],['average','香港平均工资',2],['issue','工资单发放',4],['ledger','财务对账',5]].filter(([t,n,k])=>allow('pay.'+k)&&(!['average','trial'].includes(t)||allow('pay.1')))
  if(u.tab==='trial')u.tab='detail'
  if(u.tab==='welfare')u.tab='structure'
  const t=nav.find(([t])=>t===u.tab)?.[0]||'batches'
@@ -7428,6 +7442,7 @@ pay6=function(){
  if(t==='structure')return head+payStructure83()
  if(t==='ledger')return head+payLedger83()
  if(t==='register')return head+regView83()
+ if(t==='bonus94')return head+'<div id="bonus94"></div>'
  if(t==='commission91')return head+pay91.commissions()
  if(['verify','detail'].includes(t))return head+payDetails83(t)
  const issue=t==='issue',a=payBatches83(issue?4:0)
@@ -10401,9 +10416,9 @@ function rt85flush(){
 function guideTab85(){
  const tabs={wx:['flow','notify','clock'],flow83:['all','pending','leave'],time:['balance','leave','device','monthly83','today','weather'],org:['job'],hub:['errors'],dict:['员工','合同','考勤','假期','薪酬','组织',...b6dictTabs.filter(x=>x!=='招聘')],rota82:['month','sent86','history','shifts','groups'],guide:['erpMonth84'],pay:['detail','ledger','register'],tax:['archive','pick','forms','hold','non','filing','templates'],staff:['roster'],rules:['假期规则'],docs:['合同台账','文件模板'],self:['myApply','myTax']}
  tabs.adm0=['old'];tabs.importer=['员工批量导入','导入结果','员工筛选导出','附件导出','导出历史']
- Object.assign(tabs,{org:['tree','companies','team','department','dept','job','series','grade','quota','capacity','history','places'],staff:['roster','duplicate','multi91','status6'],role:['permissions','scope'],pay:['detail','ledger','register','structure','commission91','jobs'],life:['exit','return'],risk:['guides91']})
+ Object.assign(tabs,{org:['tree','companies','team','department','dept','job','series','grade','quota','capacity','history','places'],staff:['roster','duplicate','multi91','status6'],role:['permissions','scope'],pay:['detail','ledger','register','structure','commission91','bonus94','jobs'],life:['exit','return'],risk:['guides91']})
  const q=new URLSearchParams(location.search).get('tab')
- Object.assign(tabs,{self:['myShift','myApply','mine','apply','myPay','myDeclare','myTax','myCheck','myClock','mySign'],role:['permissions','scope','accounts','security','mask','packs','reviews','missing'],flow83:['pending','all','closed','leave','mine'],access:['apply','packs','approve','reviews','missing']})
+ Object.assign(tabs,{self:['myShift','myApply','mine','apply','myPay','myBonus94','myDeclare','myTax','myCheck','myClock','mySign'],role:['permissions','scope','accounts','security','mask','packs','reviews','missing'],flow83:['pending','all','closed','leave','mine'],access:['apply','packs','approve','reviews','missing']})
  const [page,tab]=move92(u.page,tabs[u.page]?.includes(q)?q:'')
  if(can(page)){u.page=page;u.tab=tab}
 }
@@ -13863,6 +13878,7 @@ function accessInit91(){
   if(r.perms.includes('staff.4'))r.perms=r.perms.filter(x=>x!=='staff.4')
   r.noticeArea91=noticeRegion91(r)
  }
+ initRights94()
  db.tourFollow91??=[]
 }
 function reminder91(key,p){
@@ -14197,12 +14213,36 @@ function move92(k,t){
 }
 function searchTarget92(k,s){
  if(!s)return ''
- const targets={role:accessTabs92(),self:self93.targets(),flow83:[['pending','申请审批 权限审批 假勤待审批 待我审批']]}
+ if(k==='pay'&&allow('pay.7')&&/发放批次|發放批次/.test(s))return "go('pay','bonus94','batches')"
+ const targets={pay:[['bonus94',(allow('pay.7')?' 年终奖 年終獎 奖金总览 獎金總覽 发放批次 發放批次 ':'')]],role:accessTabs92(),self:self93.targets(),flow83:[['pending','申请审批 权限审批 假勤待审批 待我审批']]}
  const tab=targets[k]?.find(x=>has(x[1],s))
  return tab?"go('"+k+"','"+tab[0]+"')":''
 }
 const permissionParts92={self:['flow83.1','access.0','access.1'],flow83:['access.3','access.4'],role:['access.2','access.5','access.6']}
 const permissionLabels92={'access.0':'查看本人权限申请','access.1':'申请权限','access.2':'配置权限包','access.3':'权限申请主管审批','access.4':'权限申请人事复核','access.5':'定期权限复核','access.6':'查看缺失账号'}
+// The regular editor, role audit and scope checks use the same keys.
+const bonusOps94=['pay.8','pay.9','pay.10','pay.11']
+permissionParts92.pay=['pay.7',...bonusOps94]
+permissionParts92.self.push('self.8')
+permissionParts92.pay.forEach((key,i)=>{
+ permissions[key]=[mod.pay.label,'年终奖'+['查看','经办','复核','付款','导出'][i]]
+})
+permissions['self.8']=[mod.self.label,'我的年终奖']
+function initRights94(){
+ if(db.yearEndAcl94)return
+ // Only the shipped roles receive defaults. Preserve custom roles and prior module revocations.
+ const defaults94={
+  R3:['pay.7','pay.8','pay.11'],R4:['pay.7','pay.8','pay.11'],
+  R5:['pay.7','pay.8','pay.10','pay.11'],R7:['pay.7','pay.8','pay.10','pay.11'],
+  R8:['pay.7','pay.9']
+ }
+ for(const r of db.roles){
+  if(!/^R(?:[1-9]|10)$/.test(r.id))continue
+  if(r.perms.includes('self.0')&&!r.perms.includes('self.8'))r.perms.push('self.8')
+  if(r.perms.includes('pay.0'))for(const k of defaults94[r.id]||[])if(!r.perms.includes(k))r.perms.push(k)
+ }
+ db.yearEndAcl94=true
+}
 function permKeys92(id){
  return mod[id].actions.map((a,i)=>id+'.'+i).filter(k=>!['staff.4','reports.4','flow83.1'].includes(k)).concat(permissionParts92[id]||[])
 }
@@ -14219,6 +14259,8 @@ function permRow92(id,draft,edit){
 function updateGrant92(a,id,n,on){
  const list=n===-1?permKeys92(id):[id+'.'+n]
  for(const key of list){
+  if(on&&bonusOps94.includes(key))a.add('pay.7')
+  if(!on&&key==='pay.7')for(const k of bonusOps94)a.delete(k)
   if(on){
    a.add(key)
    if(key!=='flow83.1')a.add(key.split('.')[0]+'.0')
@@ -14627,6 +14669,7 @@ const self93=(()=>{
   if(allow('access.0',p))words.push('权限申请','權限申請','角色申请','角色申請','申请权限','申請權限')
   if(allow('self.1',p))words.push('假勤申请','假勤申請','申请假勤','申請假勤')
   const targets=[['mine',words.join(' ')]]
+  if(allow('self.8',p))targets.push(['myBonus94','我的年终奖 我的年終獎 个人年终奖 個人年終獎'])
   if(allow('self.6',p))targets.push(['myShift','我的排班 我的更表 我的月排班'])
   if(allow('self.0',p))targets.push(['myClock','打卡与假余 打卡與假餘 打卡与余额 打卡與餘額'])
   return targets
@@ -14891,5 +14934,1229 @@ async function csv(name,h,rows,config={}){
  config.after?.(selected)
 }
 
-;try{boot()}catch(e){const msg=document.createElement('div');msg.className='note warm';msg.textContent='启动未完成，请用新版 Edge 或 Chrome 打开。'+e.message;document.getElementById('app').prepend(msg);console.error(e);throw e}
+;reports[3][0]='月度奖金及提成'
+v4leaf('pay').push({n:'年终奖',d:'奖金总览、员工明细与发放批次。'})
+v4leaf('self').push({n:'我的年终奖',d:'按任职查看本人的应发、已发、待发及分期详情。'})
+const bonus94=(()=>{
+ /* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+const glyphs={"LayoutDashboard":"<rect width=\"7\" height=\"9\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"9\" x=\"14\" y=\"12\" rx=\"1\"/><rect width=\"7\" height=\"5\" x=\"3\" y=\"16\" rx=\"1\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","BookOpenCheck":"<path d=\"M12 21V7\"/><path d=\"m16 12 2 2 4-4\"/><path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","PanelLeft":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M9 3v18\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","Building2":"<path d=\"M10 12h4\"/><path d=\"M10 8h4\"/><path d=\"M14 21v-3a2 2 0 0 0-4 0v3\"/><path d=\"M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2\"/><path d=\"M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16\"/>","Banknote":"<rect width=\"20\" height=\"12\" x=\"2\" y=\"6\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Trash2":"<path d=\"M10 11v6\"/><path d=\"M14 11v6\"/><path d=\"M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6\"/><path d=\"M3 6h18\"/><path d=\"M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","FileCheck2":"<path d=\"M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"m14 20 2 2 4-4\"/>","ArrowDownToLine":"<path d=\"M12 17V3\"/><path d=\"m6 11 6 6 6-6\"/><path d=\"M19 21H5\"/>","AlertTriangle":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","CircleDollarSign":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","MoreHorizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","BadgeCheck":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"m9 12 2 2 4-4\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","ArrowDownUp":"<path d=\"m3 16 4 4 4-4\"/><path d=\"M7 20V4\"/><path d=\"m21 8-4-4-4 4\"/><path d=\"M17 4v16\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","Pencil":"<path d=\"M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z\"/><path d=\"m15 5 4 4\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Send":"<path d=\"M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z\"/><path d=\"m21.854 2.147-10.94 10.939\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","BadgeDollarSign":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8\"/><path d=\"M12 18V6\"/>","Split":"<path d=\"M16 3h5v5\"/><path d=\"M8 3H3v5\"/><path d=\"M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3\"/><path d=\"m15 9 6-6\"/>","SquareCheck":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"m9 12 2 2 4-4\"/>","Minus":"<path d=\"M5 12h14\"/>","CircleMinus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/>","ArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","BadgeAlert":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","ListPlus":"<path d=\"M16 5H3\"/><path d=\"M11 12H3\"/><path d=\"M16 19H3\"/><path d=\"M18 9v6\"/><path d=\"M21 12h-6\"/>","UploadCloud":"<path d=\"M12 13v8\"/><path d=\"M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242\"/><path d=\"m8 17 4-4 4 4\"/>","Landmark":"<path d=\"M10 18v-7\"/><path d=\"M11.12 2.198a2 2 0 0 1 1.76.006l7.866 3.847c.476.233.31.949-.22.949H3.474c-.53 0-.695-.716-.22-.949z\"/><path d=\"M14 18v-7\"/><path d=\"M18 18v-7\"/><path d=\"M3 22h18\"/><path d=\"M6 18v-7\"/>","CalendarClock":"<path d=\"M16 14v2.2l1.6 1\"/><path d=\"M16 2v4\"/><path d=\"M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5\"/><path d=\"M3 10h5\"/><path d=\"M8 2v4\"/><circle cx=\"16\" cy=\"16\" r=\"6\"/>","HandCoins":"<path d=\"M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17\"/><path d=\"m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9\"/><path d=\"m2 16 6 6\"/><circle cx=\"16\" cy=\"9\" r=\"2.9\"/><circle cx=\"6\" cy=\"5\" r=\"3\"/>","BadgeInfo":"<path d=\"M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z\"/><line x1=\"12\" x2=\"12\" y1=\"16\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"8\" y2=\"8\"/>","Archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\"/><path d=\"M10 12h4\"/>","ListOrdered":"<path d=\"M11 5h10\"/><path d=\"M11 12h10\"/><path d=\"M11 19h10\"/><path d=\"M4 4h1v5\"/><path d=\"M4 9h2\"/><path d=\"M6.5 20H3.4c0-1 2.6-1.925 2.6-3.5a1.5 1.5 0 0 0-2.6-1.02\"/>","NotebookPen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\"/><path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\"/>","UserRoundCheck":"<path d=\"M2 21a8 8 0 0 1 13.292-6\"/><circle cx=\"10\" cy=\"8\" r=\"5\"/><path d=\"m16 19 2 2 4-4\"/>","EyeOff":"<path d=\"M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49\"/><path d=\"M14.084 14.158a3 3 0 0 1-4.242-4.242\"/><path d=\"M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143\"/><path d=\"m2 2 20 20\"/>","ArrowDownLeft":"<path d=\"M17 7 7 17\"/><path d=\"M17 17H7V7\"/>","Shield":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/>","CalendarCheck":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"m9 16 2 2 4-4\"/>","ArrowUpFromLine":"<path d=\"m18 9-6-6-6 6\"/><path d=\"M12 3v14\"/><path d=\"M5 21h14\"/>"},hmap={"万":"萬","与":"與","专":"專","业":"業","丛":"叢","东":"東","丝":"絲","丢":"丟","两":"兩","严":"嚴","丧":"喪","个":"個","丰":"豐","临":"臨","为":"為","丽":"麗","举":"舉","义":"義","乌":"烏","乐":"樂","乔":"喬","习":"習","乡":"鄉","书":"書","买":"買","乱":"亂","争":"爭","亏":"虧","亘":"亙","亚":"亞","产":"產","亩":"畝","亲":"親","亵":"褻","亿":"億","仅":"僅","从":"從","仑":"侖","仓":"倉","仪":"儀","们":"們","价":"價","众":"眾","优":"優","会":"會","伛":"傴","伞":"傘","伟":"偉","传":"傳","伤":"傷","伥":"倀","伦":"倫","伧":"傖","伪":"偽","伫":"佇","体":"體","佣":"傭","佥":"僉","侠":"俠","侣":"侶","侥":"僥","侦":"偵","侧":"側","侨":"僑","侩":"儈","侪":"儕","侬":"儂","俣":"俁","俦":"儔","俨":"儼","俩":"倆","俪":"儷","俭":"儉","债":"債","倾":"傾","偬":"傯","偻":"僂","偾":"僨","偿":"償","傥":"儻","傧":"儐","储":"儲","傩":"儺","儿":"兒","兑":"兌","兖":"兗","党":"黨","兰":"蘭","关":"關","兴":"興","兹":"茲","养":"養","兽":"獸","冁":"囅","内":"內","冈":"岡","册":"冊","写":"寫","军":"軍","农":"農","冯":"馮","冲":"沖","决":"決","况":"況","冻":"凍","净":"凈","准":"準","凉":"涼","减":"減","凑":"湊","凛":"凜","几":"幾","凤":"鳳","凫":"鳧","凭":"憑","凯":"凱","凶":"兇","击":"擊","凿":"鑿","刍":"芻","划":"劃","刘":"劉","则":"則","刚":"剛","创":"創","删":"刪","别":"別","刭":"剄","刹":"剎","刽":"劊","刿":"劌","剀":"剴","剂":"劑","剐":"剮","剑":"劍","剥":"剝","剧":"劇","劝":"勸","办":"辦","务":"務","劢":"勱","动":"動","励":"勵","劲":"勁","劳":"勞","势":"勢","勋":"勛","匀":"勻","匦":"匭","匮":"匱","区":"區","医":"醫","华":"華","协":"協","单":"單","卖":"賣","卢":"盧","卤":"鹵","卧":"臥","卫":"衛","却":"卻","卺":"巹","厂":"廠","厅":"廳","历":"歷","厉":"厲","压":"壓","厌":"厭","厍":"厙","厕":"廁","厢":"廂","厣":"厴","厦":"廈","厨":"廚","厩":"廄","厮":"廝","县":"縣","参":"參","双":"雙","发":"發","变":"變","叙":"敘","叠":"疊","台":"臺","叶":"葉","号":"號","叹":"嘆","叽":"嘰","吓":"嚇","吕":"呂","吗":"嗎","吨":"噸","听":"聽","启":"啟","吴":"吳","呐":"吶","呒":"嘸","呓":"囈","呕":"嘔","呖":"嚦","呗":"唄","员":"員","呙":"咼","呛":"嗆","呜":"嗚","咏":"詠","咙":"嚨","咛":"嚀","响":"響","哑":"啞","哒":"噠","哓":"嘵","哔":"嗶","哕":"噦","哗":"嘩","哙":"噲","哜":"嚌","哝":"噥","哟":"喲","唛":"嘜","唠":"嘮","唢":"嗩","唤":"喚","啧":"嘖","啬":"嗇","啭":"囀","啮":"嚙","啸":"嘯","喷":"噴","喽":"嘍","喾":"嚳","嗫":"囁","嗳":"噯","嘘":"噓","嘤":"嚶","嘱":"囑","噜":"嚕","嚣":"囂","团":"團","园":"園","囱":"囪","围":"圍","囵":"圇","国":"國","图":"圖","圆":"圓","圹":"壙","场":"場","坏":"壞","块":"塊","坚":"堅","坛":"壇","坜":"壢","坝":"壩","坞":"塢","坟":"墳","坠":"墜","垄":"壟","垆":"壚","垒":"壘","垦":"墾","垧":"坰","垩":"堊","垫":"墊","垭":"埡","垲":"塏","埘":"塒","埙":"塤","埚":"堝","堑":"塹","堕":"墮","墒":"墑","墙":"墻","壮":"壯","声":"聲","壳":"殼","壶":"壺","处":"處","备":"備","复":"復","够":"夠","头":"頭","夹":"夾","夺":"奪","奁":"奩","奂":"奐","奋":"奮","奖":"獎","奥":"奧","妆":"妝","妇":"婦","妈":"媽","妩":"嫵","妪":"嫗","妫":"媯","姗":"姍","娄":"婁","娅":"婭","娆":"嬈","娇":"嬌","娈":"孌","娱":"娛","娲":"媧","娴":"嫻","婴":"嬰","婵":"嬋","婶":"嬸","媪":"媼","嫒":"嬡","嫔":"嬪","嫱":"嬙","嬷":"嬤","孙":"孫","学":"學","孪":"孿","宁":"寧","宝":"寶","实":"實","宠":"寵","审":"審","宪":"憲","宫":"宮","宽":"寬","宾":"賓","寝":"寢","对":"對","寻":"尋","导":"導","寿":"壽","将":"將","尔":"爾","尘":"塵","尝":"嘗","尧":"堯","尴":"尷","尽":"盡","层":"層","屉":"屜","届":"屆","属":"屬","屡":"屢","屦":"屨","屿":"嶼","岁":"歲","岂":"豈","岖":"嶇","岗":"崗","岘":"峴","岚":"嵐","岛":"島","岩":"巖","岭":"嶺","岽":"崠","岿":"巋","峄":"嶧","峡":"峽","峤":"嶠","峥":"崢","峦":"巒","崂":"嶗","崃":"崍","崭":"嶄","嵘":"嶸","嵛":"崳","嵝":"嶁","巅":"巔","巩":"鞏","巯":"巰","币":"幣","帅":"帥","师":"師","帏":"幃","帐":"帳","帘":"簾","帜":"幟","带":"帶","帧":"幀","帮":"幫","帱":"幬","帻":"幘","帼":"幗","幂":"冪","广":"廣","庄":"莊","庆":"慶","庐":"廬","庑":"廡","库":"庫","应":"應","庙":"廟","庞":"龐","废":"廢","廪":"廩","开":"開","异":"異","弃":"棄","弑":"弒","张":"張","弥":"彌","弪":"弳","弯":"彎","弹":"彈","强":"強","归":"歸","当":"當","录":"錄","彦":"彥","彻":"徹","径":"徑","徕":"徠","忆":"憶","忏":"懺","忧":"憂","忾":"愾","怀":"懷","态":"態","怂":"慫","怃":"憮","怄":"慪","怅":"悵","怆":"愴","怜":"憐","总":"總","怼":"懟","怿":"懌","恋":"戀","恳":"懇","恶":"惡","恸":"慟","恹":"懨","恺":"愷","恻":"惻","恼":"惱","恽":"惲","悦":"悅","悫":"愨","悬":"懸","悭":"慳","悯":"憫","惊":"驚","惧":"懼","惨":"慘","惩":"懲","惫":"憊","惬":"愜","惭":"慚","惮":"憚","惯":"慣","愠":"慍","愤":"憤","愦":"憒","慑":"懾","懑":"懣","懒":"懶","戆":"戇","戋":"戔","戏":"戲","戗":"戧","战":"戰","戬":"戩","户":"戶","扑":"撲","扞":"捍","执":"執","扩":"擴","扪":"捫","扫":"掃","扬":"揚","扰":"擾","抚":"撫","抛":"拋","抟":"摶","抠":"摳","抡":"掄","抢":"搶","护":"護","报":"報","担":"擔","拟":"擬","拢":"攏","拣":"揀","拥":"擁","拦":"攔","拧":"擰","拨":"撥","择":"擇","挂":"掛","挚":"摯","挛":"攣","挝":"撾","挞":"撻","挟":"挾","挠":"撓","挡":"擋","挢":"撟","挣":"掙","挤":"擠","挥":"揮","捞":"撈","损":"損","捡":"撿","换":"換","捣":"搗","据":"據","掳":"擄","掴":"摑","掷":"擲","掸":"撣","掺":"摻","掼":"摜","揽":"攬","揿":"撳","搀":"攙","搁":"擱","搂":"摟","搅":"攪","携":"攜","摄":"攝","摅":"攄","摆":"擺","摇":"搖","摈":"擯","摊":"攤","撄":"攖","撑":"撐","撵":"攆","撷":"擷","撸":"擼","撺":"攛","擀":"搟","擞":"擻","攒":"攢","敌":"敵","敛":"斂","数":"數","斋":"齋","斓":"斕","斩":"斬","断":"斷","无":"無","旧":"舊","时":"時","旷":"曠","昙":"曇","昼":"晝","显":"顯","晋":"晉","晒":"曬","晓":"曉","晔":"曄","晕":"暈","晖":"暉","暂":"暫","暧":"曖","术":"術","朴":"樸","机":"機","杀":"殺","杂":"雜","权":"權","杆":"桿","条":"條","来":"來","杨":"楊","杩":"榪","极":"極","构":"構","枞":"樅","枢":"樞","枣":"棗","枥":"櫪","枨":"棖","枪":"槍","枫":"楓","枭":"梟","柠":"檸","柽":"檉","栀":"梔","栅":"柵","标":"標","栈":"棧","栉":"櫛","栊":"櫳","栋":"棟","栌":"櫨","栎":"櫟","栏":"欄","树":"樹","栖":"棲","样":"樣","栾":"欒","桠":"椏","桡":"橈","桢":"楨","档":"檔","桤":"榿","桥":"橋","桦":"樺","桧":"檜","桨":"槳","桩":"樁","梦":"夢","检":"檢","棂":"欞","椁":"槨","椟":"櫝","椠":"槧","椤":"欏","椭":"橢","楼":"樓","榄":"欖","榇":"櫬","榈":"櫚","榉":"櫸","槛":"檻","槟":"檳","槠":"櫧","横":"橫","樯":"檣","樱":"櫻","橱":"櫥","橹":"櫓","橼":"櫞","檩":"檁","欢":"歡","欤":"歟","欧":"歐","歼":"殲","殁":"歿","殇":"殤","残":"殘","殒":"殞","殓":"殮","殚":"殫","殡":"殯","殴":"毆","毁":"毀","毂":"轂","毕":"畢","毙":"斃","毡":"氈","毵":"毿","氇":"氌","气":"氣","氢":"氫","氩":"氬","氲":"氳","汇":"匯","汉":"漢","汤":"湯","汹":"洶","沟":"溝","没":"沒","沣":"灃","沤":"漚","沥":"瀝","沦":"淪","沧":"滄","沩":"溈","沪":"滬","泞":"濘","泪":"淚","泶":"澩","泷":"瀧","泸":"瀘","泺":"濼","泻":"瀉","泼":"潑","泽":"澤","泾":"涇","洁":"潔","洒":"灑","浃":"浹","浅":"淺","浆":"漿","浇":"澆","浈":"湞","浊":"濁","测":"測","浍":"澮","济":"濟","浏":"瀏","浑":"渾","浒":"滸","浓":"濃","浔":"潯","涛":"濤","涝":"澇","涞":"淶","涟":"漣","涠":"潿","涡":"渦","涣":"渙","涤":"滌","润":"潤","涧":"澗","涨":"漲","涩":"澀","渊":"淵","渌":"淥","渍":"漬","渎":"瀆","渐":"漸","渑":"澠","渔":"漁","渖":"瀋","渗":"滲","温":"溫","湾":"灣","湿":"濕","溃":"潰","溅":"濺","滗":"潷","滚":"滾","滞":"滯","滠":"灄","满":"滿","滢":"瀅","滤":"濾","滥":"濫","滦":"灤","滨":"濱","滩":"灘","潆":"瀠","潇":"瀟","潋":"瀲","潍":"濰","潜":"潛","澜":"瀾","濑":"瀨","濒":"瀕","灏":"灝","灭":"滅","灯":"燈","灵":"靈","灾":"災","灿":"燦","炀":"煬","炉":"爐","炖":"燉","炜":"煒","炝":"熗","点":"點","炼":"煉","炽":"熾","烁":"爍","烂":"爛","烃":"烴","烛":"燭","烟":"煙","烦":"煩","烧":"燒","烨":"燁","烩":"燴","烫":"燙","烬":"燼","热":"熱","焕":"煥","焖":"燜","焘":"燾","爱":"愛","爷":"爺","牍":"牘","牵":"牽","牺":"犧","犊":"犢","状":"狀","犷":"獷","犹":"猶","狈":"狽","狞":"獰","独":"獨","狭":"狹","狮":"獅","狯":"獪","狰":"猙","狱":"獄","狲":"猻","狸":"貍","猃":"獫","猎":"獵","猕":"獼","猡":"玀","猪":"豬","猫":"貓","献":"獻","獭":"獺","玑":"璣","玛":"瑪","玮":"瑋","环":"環","现":"現","玺":"璽","珏":"玨","珐":"琺","珑":"瓏","珲":"琿","琅":"瑯","琏":"璉","琐":"瑣","琼":"瓊","瑶":"瑤","瑷":"璦","璎":"瓔","瓒":"瓚","瓮":"甕","瓯":"甌","电":"電","画":"畫","畅":"暢","畲":"畬","畴":"疇","疖":"癤","疗":"療","疟":"瘧","疠":"癘","疡":"瘍","疮":"瘡","疯":"瘋","疱":"皰","症":"癥","痈":"癰","痉":"痙","痒":"癢","痨":"癆","痪":"瘓","痫":"癇","痴":"癡","瘅":"癉","瘗":"瘞","瘘":"瘺","瘪":"癟","瘫":"癱","瘾":"癮","瘿":"癭","癞":"癩","癣":"癬","癫":"癲","皑":"皚","皱":"皺","皲":"皸","盏":"盞","盐":"鹽","监":"監","盖":"蓋","盗":"盜","盘":"盤","眦":"眥","眯":"瞇","着":"著","睁":"睜","睃":"脧","睐":"睞","睑":"瞼","睾":"睪","瞒":"瞞","瞩":"矚","矫":"矯","矶":"磯","矾":"礬","矿":"礦","砀":"碭","码":"碼","砖":"磚","砗":"硨","砚":"硯","砺":"礪","砻":"礱","砾":"礫","础":"礎","硕":"碩","硖":"硤","硗":"磽","确":"確","硷":"鹼","碍":"礙","碛":"磧","碜":"磣","碱":"堿","礼":"禮","祢":"禰","祯":"禎","祷":"禱","祸":"禍","禀":"稟","禄":"祿","禅":"禪","离":"離","秃":"禿","秆":"稈","种":"種","积":"積","称":"稱","秽":"穢","税":"稅","稣":"穌","稳":"穩","穑":"穡","穷":"窮","窃":"竊","窍":"竅","窑":"窯","窜":"竄","窝":"窩","窥":"窺","窦":"竇","窭":"窶","竖":"豎","竞":"競","笃":"篤","笋":"筍","笔":"筆","笕":"筧","笺":"箋","笼":"籠","笾":"籩","筚":"篳","筛":"篩","筝":"箏","筹":"籌","签":"簽","简":"簡","箦":"簀","箧":"篋","箨":"籜","箩":"籮","箪":"簞","箫":"簫","篑":"簣","篓":"簍","篮":"籃","篱":"籬","簖":"籪","籁":"籟","籴":"糴","类":"類","籼":"秈","粜":"糶","粝":"糲","粤":"粵","粪":"糞","粮":"糧","糁":"糝","紧":"緊","絷":"縶","纠":"糾","纡":"紆","红":"紅","纣":"紂","纤":"纖","纥":"紇","约":"約","级":"級","纨":"紈","纩":"纊","纪":"紀","纫":"紉","纬":"緯","纭":"紜","纯":"純","纰":"紕","纱":"紗","纲":"綱","纳":"納","纵":"縱","纶":"綸","纷":"紛","纸":"紙","纹":"紋","纺":"紡","纽":"紐","纾":"紓","线":"線","绀":"紺","绁":"紲","绂":"紱","练":"練","组":"組","绅":"紳","细":"細","织":"織","终":"終","绉":"縐","绊":"絆","绋":"紼","绌":"絀","绍":"紹","绎":"繹","经":"經","绐":"紿","绑":"綁","绒":"絨","结":"結","绕":"繞","绗":"絎","绘":"繪","给":"給","绚":"絢","绛":"絳","络":"絡","绝":"絕","绞":"絞","统":"統","绠":"綆","绡":"綃","绢":"絹","绣":"繡","绥":"綏","绦":"絳","继":"繼","绨":"綈","绩":"績","绪":"緒","绫":"綾","续":"續","绮":"綺","绯":"緋","绰":"綽","绲":"緄","绳":"繩","维":"維","绵":"綿","绶":"綬","绷":"繃","绸":"綢","绺":"綹","绻":"綣","综":"綜","绽":"綻","绾":"綰","绿":"綠","缀":"綴","缁":"緇","缂":"緙","缃":"緗","缄":"緘","缅":"緬","缆":"纜","缇":"緹","缈":"緲","缉":"緝","缋":"繢","缌":"緦","缍":"綞","缎":"緞","缏":"緶","缑":"緱","缒":"縋","缓":"緩","缔":"締","缕":"縷","编":"編","缗":"緡","缘":"緣","缙":"縉","缚":"縛","缛":"縟","缜":"縝","缝":"縫","缟":"縞","缠":"纏","缡":"縭","缢":"縊","缣":"縑","缤":"繽","缥":"縹","缦":"縵","缧":"縲","缨":"纓","缩":"縮","缪":"繆","缫":"繅","缬":"纈","缭":"繚","缮":"繕","缯":"繒","缰":"韁","缱":"繾","缲":"繰","缳":"繯","缴":"繳","缵":"纘","罂":"罌","网":"網","罗":"羅","罚":"罰","罢":"罷","罴":"羆","羁":"羈","羟":"羥","羡":"羨","翘":"翹","耧":"耬","耸":"聳","耻":"恥","聂":"聶","聋":"聾","职":"職","聍":"聹","联":"聯","聩":"聵","聪":"聰","肃":"肅","肠":"腸","肤":"膚","肮":"骯","肾":"腎","肿":"腫","胀":"脹","胁":"脅","胆":"膽","胜":"勝","胧":"朧","胪":"臚","胫":"脛","胶":"膠","脉":"脈","脍":"膾","脏":"臟","脐":"臍","脑":"腦","脓":"膿","脔":"臠","脚":"腳","脱":"脫","脶":"腡","脸":"臉","腊":"臘","腻":"膩","腼":"靦","腽":"膃","腾":"騰","膑":"臏","舆":"輿","舣":"艤","舰":"艦","舱":"艙","舻":"艫","艰":"艱","艳":"艷","艹":"艸","艺":"藝","节":"節","芈":"羋","芗":"薌","芜":"蕪","芦":"蘆","芸":"蕓","苁":"蓯","苄":"芐","苇":"葦","苈":"藶","苋":"莧","苌":"萇","苍":"蒼","苎":"苧","苏":"蘇","苟":"茍","苹":"蘋","茎":"莖","茏":"蘢","茑":"蔦","茔":"塋","茕":"煢","茧":"繭","荆":"荊","荐":"薦","荚":"莢","荛":"蕘","荜":"蓽","荞":"蕎","荟":"薈","荠":"薺","荡":"蕩","荣":"榮","荤":"葷","荥":"滎","荦":"犖","荧":"熒","荨":"蕁","荩":"藎","荪":"蓀","荫":"蔭","荭":"葒","药":"藥","莅":"蒞","莱":"萊","莲":"蓮","莳":"蒔","莴":"萵","莶":"薟","获":"獲","莸":"蕕","莹":"瑩","莺":"鶯","萝":"蘿","萤":"螢","营":"營","萦":"縈","萧":"蕭","萨":"薩","葱":"蔥","蒇":"蕆","蒉":"蕢","蒋":"蔣","蒌":"蔞","蓝":"藍","蓟":"薊","蓠":"蘺","蓣":"蕷","蓥":"鎣","蓦":"驀","蔷":"薔","蔹":"蘞","蔺":"藺","蔼":"藹","蕲":"蘄","蕴":"蘊","薮":"藪","藓":"蘚","蘖":"蘗","虏":"虜","虑":"慮","虚":"虛","虫":"蟲","虮":"蟣","虽":"雖","虾":"蝦","虿":"蠆","蚀":"蝕","蚁":"蟻","蚂":"螞","蚕":"蠶","蚝":"蠔","蚬":"蜆","蛊":"蠱","蛎":"蠣","蛏":"蟶","蛮":"蠻","蛰":"蟄","蛱":"蛺","蛲":"蟯","蛳":"螄","蛴":"蠐","蜕":"蛻","蜗":"蝸","蜡":"蠟","蝇":"蠅","蝈":"蟈","蝉":"蟬","蝼":"螻","蝾":"蠑","衅":"釁","衔":"銜","补":"補","衬":"襯","衮":"袞","袄":"襖","袅":"裊","袜":"襪","袭":"襲","装":"裝","裆":"襠","裢":"褳","裣":"襝","裤":"褲","褛":"褸","褴":"襤","见":"見","观":"觀","规":"規","觅":"覓","视":"視","觇":"覘","览":"覽","觉":"覺","觊":"覬","觋":"覡","觌":"覿","觎":"覦","觏":"覯","觐":"覲","觑":"覷","觞":"觴","触":"觸","觯":"觶","誉":"譽","誊":"謄","计":"計","订":"訂","讣":"訃","认":"認","讥":"譏","讦":"訐","讧":"訌","讨":"討","让":"讓","讪":"訕","讫":"訖","训":"訓","议":"議","讯":"訊","记":"記","讲":"講","讳":"諱","讴":"謳","讵":"詎","讶":"訝","讷":"訥","许":"許","讹":"訛","论":"論","讼":"訟","讽":"諷","设":"設","访":"訪","诀":"訣","证":"證","诂":"詁","诃":"訶","评":"評","诅":"詛","识":"識","诈":"詐","诉":"訴","诊":"診","诋":"詆","诌":"謅","词":"詞","诎":"詘","诏":"詔","译":"譯","诒":"詒","诓":"誆","诔":"誄","试":"試","诖":"詿","诗":"詩","诘":"詰","诙":"詼","诚":"誠","诛":"誅","诜":"詵","话":"話","诞":"誕","诟":"詬","诠":"詮","诡":"詭","询":"詢","诣":"詣","诤":"諍","该":"該","详":"詳","诧":"詫","诨":"諢","诩":"詡","诫":"誡","诬":"誣","语":"語","诮":"誚","误":"誤","诰":"誥","诱":"誘","诲":"誨","诳":"誑","说":"說","诵":"誦","诶":"誒","请":"請","诸":"諸","诹":"諏","诺":"諾","读":"讀","诼":"諑","诽":"誹","课":"課","诿":"諉","谀":"諛","谁":"誰","谂":"諗","调":"調","谄":"諂","谅":"諒","谆":"諄","谇":"誶","谈":"談","谊":"誼","谋":"謀","谌":"諶","谍":"諜","谎":"謊","谏":"諫","谐":"諧","谑":"謔","谒":"謁","谓":"謂","谔":"諤","谕":"諭","谖":"諼","谗":"讒","谘":"諮","谙":"諳","谚":"諺","谛":"諦","谜":"謎","谝":"諞","谟":"謨","谠":"讜","谡":"謖","谢":"謝","谣":"謠","谤":"謗","谥":"謚","谦":"謙","谧":"謐","谨":"謹","谩":"謾","谪":"謫","谬":"謬","谭":"譚","谮":"譖","谯":"譙","谰":"讕","谱":"譜","谲":"譎","谳":"讞","谴":"譴","谵":"譫","谶":"讖","贝":"貝","贞":"貞","负":"負","贡":"貢","财":"財","责":"責","贤":"賢","败":"敗","账":"賬","货":"貨","质":"質","贩":"販","贪":"貪","贫":"貧","贬":"貶","购":"購","贮":"貯","贯":"貫","贰":"貳","贱":"賤","贲":"賁","贳":"貰","贴":"貼","贵":"貴","贶":"貺","贷":"貸","贸":"貿","费":"費","贺":"賀","贻":"貽","贼":"賊","贽":"贄","贾":"賈","贿":"賄","赀":"貲","赁":"賃","赂":"賂","赃":"贓","资":"資","赅":"賅","赆":"贐","赇":"賕","赈":"賑","赉":"賚","赊":"賒","赋":"賦","赌":"賭","赎":"贖","赏":"賞","赐":"賜","赓":"賡","赔":"賠","赕":"賧","赖":"賴","赘":"贅","赙":"賻","赚":"賺","赛":"賽","赜":"賾","赝":"贗","赞":"贊","赠":"贈","赡":"贍","赢":"贏","赣":"贛","赵":"趙","赶":"趕","趋":"趨","趱":"趲","趸":"躉","跃":"躍","跄":"蹌","跞":"躒","践":"踐","跷":"蹺","跸":"蹕","跹":"躚","跻":"躋","踊":"踴","踌":"躊","踪":"蹤","踬":"躓","踯":"躑","蹑":"躡","蹒":"蹣","蹰":"躕","蹿":"躥","躏":"躪","躜":"躦","躯":"軀","车":"車","轧":"軋","轨":"軌","轩":"軒","轫":"軔","转":"轉","轭":"軛","轮":"輪","软":"軟","轰":"轟","轲":"軻","轳":"轤","轴":"軸","轵":"軹","轶":"軼","轸":"軫","轹":"轢","轺":"軺","轻":"輕","轼":"軾","载":"載","轾":"輊","轿":"轎","辁":"輇","辂":"輅","较":"較","辄":"輒","辅":"輔","辆":"輛","辇":"輦","辈":"輩","辉":"輝","辊":"輥","辋":"輞","辍":"輟","辎":"輜","辏":"輳","辐":"輻","辑":"輯","输":"輸","辔":"轡","辕":"轅","辖":"轄","辗":"輾","辘":"轆","辙":"轍","辚":"轔","辞":"辭","辩":"辯","辫":"辮","边":"邊","辽":"遼","达":"達","迁":"遷","过":"過","迈":"邁","运":"運","还":"還","这":"這","进":"進","远":"遠","违":"違","连":"連","迟":"遲","迩":"邇","迳":"逕","迹":"跡","适":"適","选":"選","逊":"遜","递":"遞","逦":"邐","逻":"邏","遗":"遺","遥":"遙","邓":"鄧","邝":"鄺","邬":"鄔","邮":"郵","邹":"鄒","邺":"鄴","邻":"鄰","郏":"郟","郐":"鄶","郑":"鄭","郓":"鄆","郦":"酈","郧":"鄖","郸":"鄲","酝":"醞","酱":"醬","酽":"釅","酾":"釃","酿":"釀","释":"釋","鉴":"鑒","銮":"鑾","錾":"鏨","钆":"釓","钇":"釔","针":"針","钉":"釘","钊":"釗","钋":"釙","钌":"釕","钍":"釷","钎":"釬","钏":"釧","钐":"釤","钒":"釩","钓":"釣","钔":"鍆","钕":"釹","钗":"釵","钙":"鈣","钛":"鈦","钜":"鉅","钝":"鈍","钞":"鈔","钟":"鐘","钠":"鈉","钡":"鋇","钢":"鋼","钣":"鈑","钤":"鈐","钥":"鑰","钦":"欽","钧":"鈞","钨":"鎢","钩":"鉤","钪":"鈧","钫":"鈁","钬":"鈥","钭":"鈄","钮":"鈕","钯":"鈀","钰":"鈺","钱":"錢","钲":"鉦","钳":"鉗","钴":"鈷","钵":"缽","钶":"鈳","钸":"鈽","钹":"鈸","钺":"鉞","钻":"鉆","钼":"鉬","钽":"鉭","钾":"鉀","钿":"鈿","铀":"鈾","铁":"鐵","铂":"鉑","铃":"鈴","铄":"鑠","铅":"鉛","铆":"鉚","铈":"鈰","铉":"鉉","铊":"鉈","铋":"鉍","铌":"鈮","铍":"鈹","铎":"鐸","铐":"銬","铑":"銠","铒":"鉺","铕":"銪","铖":"鋮","铗":"鋏","铙":"鐃","铛":"鐺","铜":"銅","铝":"鋁","铟":"銦","铠":"鎧","铡":"鍘","铢":"銖","铣":"銑","铤":"鋌","铥":"銩","铧":"鏵","铨":"銓","铩":"鎩","铪":"鉿","铫":"銚","铬":"鉻","铭":"銘","铮":"錚","铯":"銫","铰":"鉸","铱":"銥","铲":"鏟","铳":"銃","铴":"鐋","铵":"銨","银":"銀","铷":"銣","铸":"鑄","铹":"鐒","铺":"鋪","铼":"錸","铽":"鋱","链":"鏈","铿":"鏗","销":"銷","锁":"鎖","锂":"鋰","锄":"鋤","锅":"鍋","锆":"鋯","锇":"鋨","锈":"銹","锉":"銼","锊":"鋝","锋":"鋒","锌":"鋅","锐":"銳","锑":"銻","锒":"鋃","锓":"鋟","锔":"鋦","锕":"錒","锖":"錆","锗":"鍺","错":"錯","锚":"錨","锛":"錛","锞":"錁","锟":"錕","锡":"錫","锢":"錮","锣":"鑼","锤":"錘","锥":"錐","锦":"錦","锩":"錈","锬":"錟","锭":"錠","键":"鍵","锯":"鋸","锰":"錳","锱":"錙","锲":"鍥","锴":"鍇","锵":"鏘","锶":"鍶","锷":"鍔","锸":"鍤","锹":"鍬","锺":"鍾","锻":"鍛","锼":"鎪","锾":"鍰","镀":"鍍","镁":"鎂","镂":"鏤","镄":"鐨","镆":"鏌","镇":"鎮","镉":"鎘","镊":"鑷","镌":"鐫","镍":"鎳","镏":"鎦","镐":"鎬","镑":"鎊","镒":"鎰","镓":"鎵","镔":"鑌","镖":"鏢","镗":"鏜","镘":"鏝","镙":"鏍","镛":"鏞","镜":"鏡","镝":"鏑","镞":"鏃","镟":"鏇","镡":"鐔","镣":"鐐","镤":"鏷","镦":"鐓","镧":"鑭","镨":"鐠","镪":"鏹","镫":"鐙","镬":"鑊","镭":"鐳","镯":"鐲","镰":"鐮","镱":"鐿","镳":"鑣","镶":"鑲","长":"長","门":"門","闩":"閂","闪":"閃","闫":"閆","闭":"閉","问":"問","闯":"闖","闰":"閏","闱":"闈","闲":"閑","闳":"閎","间":"間","闵":"閔","闶":"閌","闷":"悶","闸":"閘","闹":"鬧","闺":"閨","闻":"聞","闼":"闥","闽":"閩","闾":"閭","阀":"閥","阁":"閣","阂":"閡","阃":"閫","阄":"鬮","阅":"閱","阆":"閬","阈":"閾","阉":"閹","阊":"閶","阋":"鬩","阌":"閿","阍":"閽","阎":"閻","阏":"閼","阐":"闡","阑":"闌","阒":"闃","阔":"闊","阕":"闋","阖":"闔","阗":"闐","阙":"闕","阚":"闞","队":"隊","阳":"陽","阴":"陰","阵":"陣","阶":"階","际":"際","陆":"陸","陇":"隴","陈":"陳","陉":"陘","陕":"陜","陧":"隉","陨":"隕","险":"險","随":"隨","隐":"隱","隶":"隸","隽":"雋","难":"難","雏":"雛","雠":"讎","雳":"靂","雾":"霧","霁":"霽","霭":"靄","靓":"靚","静":"靜","靥":"靨","鞑":"韃","鞯":"韉","韦":"韋","韧":"韌","韩":"韓","韪":"韙","韫":"韞","韬":"韜","韵":"韻","页":"頁","顶":"頂","顷":"頃","顸":"頇","项":"項","顺":"順","须":"須","顼":"頊","顽":"頑","顾":"顧","顿":"頓","颀":"頎","颁":"頒","颂":"頌","颃":"頏","预":"預","颅":"顱","领":"領","颇":"頗","颈":"頸","颉":"頡","颊":"頰","颌":"頜","颍":"潁","颏":"頦","颐":"頤","频":"頻","颓":"頹","颔":"頷","颖":"穎","颗":"顆","题":"題","颚":"顎","颛":"顓","颜":"顏","额":"額","颞":"顳","颟":"顢","颠":"顛","颡":"顙","颢":"顥","颤":"顫","颦":"顰","颧":"顴","风":"風","飑":"颮","飒":"颯","飓":"颶","飕":"颼","飘":"飄","飙":"飆","飞":"飛","飨":"饗","餍":"饜","饥":"饑","饧":"餳","饨":"飩","饩":"餼","饪":"飪","饫":"飫","饬":"飭","饭":"飯","饮":"飲","饯":"餞","饰":"飾","饱":"飽","饲":"飼","饴":"飴","饵":"餌","饶":"饒","饷":"餉","饺":"餃","饼":"餅","饽":"餑","饿":"餓","馁":"餒","馄":"餛","馅":"餡","馆":"館","馈":"饋","馊":"餿","馋":"饞","馍":"饃","馏":"餾","馐":"饈","馑":"饉","馒":"饅","馔":"饌","马":"馬","驭":"馭","驮":"馱","驯":"馴","驰":"馳","驱":"驅","驳":"駁","驴":"驢","驵":"駔","驶":"駛","驷":"駟","驸":"駙","驹":"駒","驺":"騶","驻":"駐","驼":"駝","驽":"駑","驾":"駕","驿":"驛","骀":"駘","骁":"驍","骂":"罵","骄":"驕","骅":"驊","骆":"駱","骇":"駭","骈":"駢","骊":"驪","骋":"騁","验":"驗","骏":"駿","骐":"騏","骑":"騎","骒":"騍","骓":"騅","骖":"驂","骗":"騙","骘":"騭","骚":"騷","骛":"騖","骜":"驁","骝":"騮","骞":"騫","骟":"騸","骠":"驃","骡":"騾","骢":"驄","骣":"驏","骤":"驟","骥":"驥","骧":"驤","髅":"髏","髋":"髖","髌":"髕","鬓":"鬢","魇":"魘","魉":"魎","鱼":"魚","鱿":"魷","鲁":"魯","鲂":"魴","鲈":"鱸","鲋":"鮒","鲍":"鮑","鲎":"鱟","鲐":"鮐","鲑":"鮭","鲒":"鮚","鲔":"鮪","鲕":"鮞","鲚":"鱭","鲛":"鮫","鲜":"鮮","鲟":"鱘","鲠":"鯁","鲡":"鱺","鲢":"鰱","鲣":"鰹","鲤":"鯉","鲥":"鰣","鲦":"鰷","鲧":"鯀","鲨":"鯊","鲩":"鯇","鲫":"鯽","鲭":"鯖","鲮":"鯪","鲰":"鯫","鲱":"鯡","鲲":"鯤","鲳":"鯧","鲵":"鯢","鲶":"鯰","鲷":"鯛","鲸":"鯨","鲻":"鯔","鲽":"鰈","鳃":"鰓","鳄":"鱷","鳅":"鰍","鳆":"鰒","鳇":"鰉","鳌":"鰲","鳍":"鰭","鳎":"鰨","鳏":"鰥","鳐":"鰩","鳓":"鰳","鳔":"鰾","鳕":"鱈","鳖":"鱉","鳗":"鰻","鳜":"鱖","鳝":"鱔","鳞":"鱗","鳟":"鱒","鳢":"鱧","鸟":"鳥","鸠":"鳩","鸡":"雞","鸢":"鳶","鸣":"鳴","鸥":"鷗","鸦":"鴉","鸨":"鴇","鸩":"鴆","鸪":"鴣","鸫":"鶇","鸬":"鸕","鸭":"鴨","鸯":"鴦","鸱":"鴟","鸲":"鴝","鸳":"鴛","鸵":"鴕","鸶":"鷥","鸷":"鷙","鸸":"鴯","鸹":"鴰","鸺":"鵂","鸽":"鴿","鸾":"鸞","鸿":"鴻","鹁":"鵓","鹂":"鸝","鹃":"鵑","鹄":"鵠","鹅":"鵝","鹆":"鵒","鹇":"鷴","鹈":"鵜","鹉":"鵡","鹊":"鵲","鹌":"鵪","鹎":"鵯","鹏":"鵬","鹑":"鶉","鹕":"鶘","鹗":"鶚","鹘":"鶻","鹚":"鶿","鹜":"鶩","鹞":"鷂","鹣":"鶼","鹤":"鶴","鹦":"鸚","鹧":"鷓","鹨":"鷚","鹩":"鷯","鹪":"鷦","鹫":"鷲","鹬":"鷸","鹭":"鷺","鹰":"鷹","鹳":"鸛","鹾":"鹺","麦":"麥","麸":"麩","麽":"麼","黄":"黃","黉":"黌","黩":"黷","黪":"黲","黾":"黽","鼋":"黿","鼍":"鼉","鼹":"鼴","齐":"齊","齑":"齏","齿":"齒","龀":"齔","龃":"齟","龄":"齡","龅":"齙","龆":"齠","龇":"齜","龈":"齦","龉":"齬","龊":"齪","龋":"齲","龌":"齷","龙":"龍","龚":"龔","龛":"龕","龟":"龜"},styles94=":host{\n --blue:#165dff;--muted:#667085;--line:#e5e9f0;--bg:#f7f8fa;--ink:#1d2739;\n --copy:#475569;--light:#f1f6ff;--nav-width:220px;--hover:#4080ff;--danger:#c93636;\n font:14px/1.5 Inter,Arial,\"PingFang SC\",\"Microsoft YaHei UI\",\"Microsoft YaHei\",\"Noto Sans CJK SC\",sans-serif;\n color:var(--ink);font-variant-numeric:tabular-nums;scroll-padding-top:72px;\n}\nhtml:lang(zh-HK){font-family:Inter,Arial,\"PingFang HK\",\"Microsoft JhengHei\",\"Microsoft YaHei\",sans-serif}\n*,*::before,*::after{box-sizing:border-box}\nbody,h1,h2,h3,p,form{margin:0}\nbody{background:var(--bg);min-height:100vh}\nbody.fold{--nav-width:64px}\nbody:has(#modal[open]){overflow:hidden}\n[hidden]{display:none!important}\nh1,h2,h3,strong,b{font-weight:600;color:var(--ink)}\nh1{font-size:22px;line-height:32px}\nh2{font-size:16px;line-height:24px}\nh3{font-size:15px;line-height:24px}\nsmall{font-size:12px;color:var(--muted)}\nsvg{vertical-align:middle;flex-shrink:0}\nbutton,input,select,textarea{font:inherit;letter-spacing:inherit;font-variant-numeric:tabular-nums;color:inherit}\nbutton,select,input,textarea{outline:none;transition:border-color .16s,background-color .16s,color .16s,box-shadow .16s}\nbutton,select,input[type=checkbox],input[type=radio]{cursor:pointer}\nbutton:focus-visible,a:focus-visible,[tabindex]:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #79a5ff;outline-offset:2px}\nbutton:disabled,select:disabled,input:disabled,textarea:disabled{cursor:not-allowed}\ninput:not([type=checkbox],[type=radio],[type=file]),select,textarea{\n min-width:0;max-width:100%;border:1px solid #d9dfe9;background-color:#fff;border-radius:6px;padding:0 10px;height:34px;\n}\nselect{padding-right:6px}\ninput[type=checkbox],input[type=radio]{margin:0;accent-color:var(--blue);height:15px;width:15px;vertical-align:middle}\ntextarea{width:100%;padding:8px 10px;min-height:82px;resize:vertical;line-height:1.55}\ninput[type=date]{color-scheme:light}\ninput::placeholder,textarea::placeholder{color:#8995a6}\ninput:not([type=checkbox],[type=radio],[type=file]):enabled:hover,select:enabled:hover,textarea:enabled:hover{border-color:#87a8ef}\ninput:not([type=checkbox],[type=radio],[type=file]):focus,select:focus,textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #165dff12;outline:0}\ninput:not([type=checkbox],[type=radio]):disabled,select:disabled,textarea:disabled{background-color:var(--bg);color:var(--muted)}\n.btn{border:1px solid #d9dfe9;color:#344054;background:white;height:34px;padding:0 13px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;white-space:nowrap;gap:6px;line-height:1.25;font-weight:400;flex-shrink:0}\n.btn:enabled:hover{color:var(--blue);border-color:#8db0ff;background:#f8fbff}\n.btn:enabled:active{color:#0e42d2;background:#edf4ff}\n.btn.primary{color:#fff;background:var(--blue);border-color:var(--blue);font-weight:500}\n.btn.primary:enabled:hover{color:#fff;background:var(--hover);border-color:var(--hover)}\n.btn.primary:enabled:active{background:#0e42d2;border-color:#0e42d2}\n.btn.soft{background:var(--light);border-color:#d8e5ff;color:var(--blue)}\n.btn.soft:enabled:hover{background:#e4efff;border-color:#acc8ff}\n.btn.icon,.btn.link{border-color:transparent;background-color:transparent}\n.btn.icon{width:32px;height:32px;padding:0;color:var(--copy)}\n.btn.icon:enabled:hover{border-color:transparent;background:#eef3fc}\n.btn.link{padding:0;border:0;color:var(--blue);height:26px;gap:3px;border-radius:3px}\n.btn.link:enabled:hover{background:transparent;color:#0a46c9;text-decoration:underline;text-underline-offset:3px}\ntd>.link+.link{margin-left:14px}\n.btn:disabled{opacity:.45}\n.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px;min-width:0}\n.pair{display:flex;flex-direction:column;align-items:flex-start;max-width:100%;gap:1px;line-height:20px}\n.pair strong{font-weight:500}\n.pair small{line-height:17px;font-size:12px;letter-spacing:.1px}\n.pill{display:inline-flex;align-items:center;min-height:23px;font-size:12px;line-height:17px;padding:3px 8px;border-radius:4px;white-space:nowrap}\n.pill.blue{background:#eef4ff;color:#165ad8}\n.pill.green{background:#e8f7f0;color:#09794f}\n.pill.gray{background:#f0f2f6;color:#55647a}\n.pill.red{background:#fff0ef;color:#c63437}\n.pill.orange,.pill.warn{background:#fff4e5;color:#b65606}\n.blueText{color:var(--blue)}\n.muted{color:var(--muted)}\n.orange{color:#cc5805}\n.num{font-variant-numeric:tabular-nums;white-space:nowrap}\n.tip{color:#8899b0;display:inline-flex;vertical-align:middle;cursor:help;line-height:1;border-radius:50%}\n.tip:hover,.tip:focus{color:var(--blue)}\n.field{display:flex;flex-direction:column;align-items:stretch;gap:6px;min-width:0;color:var(--ink)}\n.field>span:first-child{font-size:13px;line-height:20px;color:var(--copy)}\n.field>input:not([type=checkbox],[type=radio]),.field>select{width:100%}\n.modalBody>.field+.field,.modalBody>h3+.field,.modalBody>p+.field{margin-top:14px}\n.note{display:flex;align-items:flex-start;gap:8px;border-radius:6px;font-size:13px;color:#35567c;line-height:21px;padding:11px 14px;background:#f0f6ff;overflow-wrap:anywhere}\n.note svg{margin-top:2px;color:var(--blue)}\n.note.warn,.note.orange{background:#fff6e8;color:#93500d}\n.note.warn svg,.note.orange svg{color:#d67411}\n.note.red,.note.error{background:#fff2f0;color:#b02b2b}\n.note.red svg,.note.error svg{color:var(--danger)}\n.note.green{background:#ecfaf4;color:#147656}\n.note.green svg{color:#178864}\n.note .link{font-size:inherit;height:auto}\n#app>aside{position:fixed;inset:0 auto 0 0;width:var(--nav-width);background:#fff;border-right:1px solid var(--line);display:flex;flex-direction:column;overflow:auto;padding:0 12px;z-index:20}\n.brand{height:56px;display:flex;align-items:center;flex-shrink:0;gap:10px;padding:0 8px;margin-bottom:6px;white-space:nowrap}\n.brand b{font-size:17px;letter-spacing:.1px}\n.navLabel{font-size:12px;color:#77859a;padding:17px 13px 8px;letter-spacing:.45px}\n.btn.nav{border:0;display:flex;justify-content:flex-start;gap:12px;padding:0 13px;height:40px;width:100%;margin:2px 0;color:#35445a}\n.btn.nav>svg{color:#697a93}\n.btn.nav:enabled:hover{color:#1a4382;background:#f5f8fc}\n.btn.nav.active,.btn.nav.active:enabled:hover{background:#eaf2ff;color:var(--blue);font-weight:600}\n.btn.nav.active svg,.btn.nav:hover svg{color:currentColor}\n.btn.nav em{margin-left:auto;color:#c9500a;background:#fff1e4;font:500 12px/19px Inter,Arial,sans-serif;text-align:center;min-width:19px;padding:0 5px;border-radius:5px}\naside hr{border:0;border-top:1px solid #eff2f6;margin:15px 10px 1px}\n.asideBottom{margin-top:auto;padding-top:32px}\n.local{display:flex;align-items:center;gap:9px;border-top:1px solid var(--line);padding:16px 13px 20px;margin-top:8px;color:var(--muted);font-size:12px;white-space:nowrap}\n.fold .brand b,.fold .nav span,.fold .nav em,.fold .local span,.fold .navLabel{display:none}\n.fold .brand,.fold .btn.nav,.fold .local{justify-content:center;padding-inline:0}\n.fold .brand{margin-bottom:27px}\n.fold aside hr{margin:13px 3px}\n#app>main{margin-left:var(--nav-width);min-width:0}\n#app>main>header{position:sticky;z-index:15;top:0;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;background:white;padding:0 24px 0 18px;border-bottom:1px solid var(--line)}\nheader>.row{white-space:nowrap;flex-wrap:nowrap}\nheader>.row:first-child{gap:9px;color:#96a2b5}\nheader .crumb,header .who{color:var(--muted);font-size:13px}\nheader b{font-size:14px;font-weight:500}\nheader .sep{width:1px;height:18px;background:var(--line);margin:0 6px}\n.avatar{height:30px;width:30px;display:grid;place-items:center;color:#1b59d4;background:#e6efff;font-size:13px;border-radius:50%;font-weight:600}\n#actor{border-color:transparent;padding:0 1px;margin-left:-4px;height:32px;max-width:230px}\n#actor:hover{background:var(--bg)}\n.seg{display:inline-flex;gap:2px;background:#f2f4f8;border-radius:6px;padding:3px}\n.seg .btn{height:24px;padding:0 9px;background:transparent;border:0;color:var(--copy);font-size:13px;border-radius:4px}\n.seg .btn.selected{background:white;color:var(--blue);font-weight:600}\n.workspace{padding:22px 24px 28px;display:flex;flex-direction:column;align-items:stretch;gap:16px;min-width:0}\n.heading,.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;min-width:0}\n.heading{margin-bottom:2px;min-height:34px}\n.heading h1{margin-right:5px}\n.unit{color:var(--muted);font-size:13px;margin-left:2px;font-weight:400}\n#year{min-width:108px}\n.box{background:white;border:1px solid var(--line);border-radius:8px;min-width:0;overflow:hidden}\n.box>.bar{padding:15px 20px}\n.box.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:20px 0}\n.metric{min-width:0;padding:0 clamp(18px,1.75vw,32px);border-left:1px solid var(--line)}\n.metric:first-child{border-left:0}\n.metric>.row{color:var(--copy);gap:7px;line-height:20px;flex-wrap:nowrap}\n.metric>.row>svg{color:#657b9c}\n.metric>.row .tip{margin-left:-1px}\n.metric strong{display:block;line-height:38px;font-size:clamp(26px,2vw,30px);letter-spacing:-.45px;margin:6px 0 5px;white-space:nowrap;overflow-x:auto;scrollbar-width:thin}\n.metric .meta{display:flex;align-items:center;gap:10px;line-height:20px;font-size:13px;color:var(--muted);min-height:20px;white-space:nowrap}\n.meter{width:84px;max-width:42%;height:5px;border-radius:3px;background:#e7effe;overflow:hidden}\n.meter i{display:block;height:100%;background:var(--blue);border-radius:inherit}\n.meta .btn.link{font-size:13px;height:20px;flex-direction:row-reverse}\n.tabs{display:flex;align-items:center;gap:26px;padding:0 20px;border-bottom:1px solid var(--line);overflow-x:auto}\n.tabs .btn{position:relative;height:49px;border:0;padding:0;color:var(--copy);border-radius:0;gap:7px}\n.tabs .btn:enabled:hover,.tabs .btn.chosen{background:white;color:var(--blue)}\n.tabs .btn.chosen{font-weight:600}\n.tabs .btn.chosen:after{content:\"\";height:2px;position:absolute;inset:auto 0 0;background:var(--blue)}\n.tabs .btn span{background:#f1f3f7;color:#64738a;font-size:12px;font-weight:500;line-height:18px;min-width:19px;padding:0 5px;border-radius:4px}\n.tabs .btn.chosen span{background:#edf3ff;color:var(--blue)}\n.tabs .btn:focus-visible{outline-offset:-2px}\n.filters{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 20px;min-width:0}\n.bar+.filters{padding-top:0}\n.filters .search{display:block;position:relative;min-width:155px;width:clamp(220px,18vw,350px)}\n.search>svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#7f8da2;pointer-events:none}\n.filters input#query{width:100%;padding-left:34px}\n.filters #company{width:clamp(210px,17vw,304px)}\n.filters .dates{gap:7px;color:var(--muted);font-size:13px}\n.filters .dates input{width:144px;color:var(--ink)}\n.scroll{overflow:auto;max-width:100%;min-width:0;scrollbar-width:thin;scrollbar-color:#c6cfdd #f6f7f9}\n.workspace>.box>.scroll{max-height:max(440px,calc(100vh - 228px))}\ntable{border-spacing:0;border-collapse:separate;width:100%;text-align:left;white-space:nowrap;font-size:14px;line-height:20px;color:#344157}\nth,td{padding:7px 16px;vertical-align:middle;background:#fff;border-bottom:1px solid #edf0f5;height:54px}\nth{position:sticky;top:0;z-index:2;background:#f6f8fb;color:#4a596e;font-weight:500;height:42px;border-bottom-color:#e9edf3}\nth:first-child,td:first-child{padding-left:20px}\nth:last-child,td:last-child{padding-right:20px}\nth.right,td.right{text-align:right}\ntbody tr:last-child td{border-bottom:0}\ntbody tr:hover td{background:#f6faff}\n.fix th:last-child,.fix td:last-child{position:sticky;right:0;z-index:1;box-shadow:inset 1px 0 #edf0f5}\n.fix th:last-child{z-index:3}\ntd .row{flex-wrap:nowrap}\ntd .num{color:#23314a}\ntd .num.muted{color:#96a1b3}\ntd .num.orange{color:#cc5805;font-weight:500}\n.box .pager{border-top:1px solid var(--line);padding:13px 20px;line-height:20px;color:var(--muted);font-size:13px}\n.pager .row{gap:12px}\n.pager .btn.icon{border-color:#e1e6ee;height:29px;width:29px}\n.pager #size{height:30px;font-size:13px;color:var(--copy)}\n.empty,.denied{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;padding:54px 20px;min-height:210px;text-align:center;color:var(--muted)}\n.empty svg,.denied svg{color:#94a6bd}\n.bottomHint{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px;flex-wrap:wrap}\n.bottomHint .btn{font-size:inherit;height:22px}\n#modal{width:min(480px,95vw);max-width:95vw;max-height:92vh;padding:0;border:1px solid var(--line);border-radius:12px;color:var(--ink);background:white;box-shadow:0 16px 56px #0c223a25;overflow:hidden}\n#modal[open]{display:flex;flex-direction:column}\n#modal::backdrop{background:#101a315c}\n#modal.wide{width:min(900px,95vw)}\n#modal.drawer{width:min(780px,95vw);height:100dvh;max-height:none;margin:0 0 0 auto;border-radius:0;border:0}\n.modalHead,.modalFoot{display:flex;align-items:center;flex-shrink:0;gap:10px;padding:15px 24px}\n.modalHead{justify-content:space-between;border-bottom:1px solid var(--line);padding-right:18px}\n.modalHead h2{font-size:17px;overflow-wrap:anywhere}\n.modalBody{padding:20px 24px;overflow:auto;min-height:0;overscroll-behavior:contain}\n.drawer .modalBody{flex:1}\n.modalBody>.note+*:not(.note),.modalBody>*+.note{margin-top:14px}\n.modalFoot{justify-content:flex-end;border-top:1px solid var(--line);flex-wrap:wrap}\n#feedback{margin:0 24px 12px;padding:10px 12px;background:#fff0ee;color:#b33333;font-size:13px;line-height:20px;border-radius:6px;overflow:auto;max-height:18vh;overflow-wrap:anywhere}\n#toast{position:fixed;top:68px;left:50%;transform:translateX(-50%);z-index:100;color:white;max-width:75vw;background:#153454;box-shadow:0 6px 18px #19304c19;padding:10px 18px;border-radius:7px;font-size:14px;overflow-wrap:anywhere}\n#toast.badmsg{background:#b22c34}\n@media(max-width:1400px){\n th,td{padding-inline:12px}\n .filters:has(.dates){gap:8px}\n .filters:has(.dates) .search{width:180px}\n .filters:has(.dates) #company{width:180px}\n .filters:has(.dates) .dates input{width:137px}\n}\n@media(max-width:1120px){\n .metric{padding-inline:15px}\n .metric strong{font-size:23px}\n .workspace{padding-inline:18px}\n header .who{display:none}\n}\n@media(max-width:980px){\n body{--nav-width:64px}\n .brand b,.nav span,.btn.nav em,.local span,.navLabel{display:none}\n .brand,.btn.nav,.local{justify-content:center;padding-inline:0}\n .brand{margin-bottom:27px}\n aside hr{margin:13px 3px}\n .box.summary{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}\n .metric:nth-child(3){border-left:0}\n}\n@media(max-width:760px){\n #app>main>header{padding-inline:12px}\n header>.row:first-child>:not(b),header .avatar,header .sep{display:none}\n .workspace{padding:14px;gap:12px}\n .heading{align-items:flex-start}\n .heading>.row{gap:6px}\n .filters{padding:12px}\n .filters .search,.filters #company{width:100%}\n .tabs{gap:16px;padding-inline:12px}\n .metric{padding-inline:11px}\n .metric strong{font-size:20px;line-height:28px}\n .modalBody,.modalFoot,.modalHead{padding:15px}\n .meter{display:none}\n}\n@media(max-width:520px){\n #app>aside{padding-inline:5px}\n body,body.fold{--nav-width:46px}\n .workspace{padding:10px}\n header>.row:first-child{display:none}\n #app>main>header{justify-content:flex-end}\n .box.summary{grid-template-columns:1fr}\n .metric{border:0}\n .heading .btn{padding-inline:7px;font-size:13px}\n .pager .row{gap:6px}\n}\n\n#modal.huge{width:min(1180px,96vw)}\n.refPay{display:flex;flex-wrap:wrap;gap:10px 24px;font-size:13px;color:var(--muted);padding:14px 0 0}\n.refPay small{margin-left:auto}\n.ledgerSum+.scroll :is(th,td){padding-inline:11px}\n.ledgerSum+.scroll :is(th,td):first-child{padding-left:18px}\n.drawer .scroll :is(th,td){padding-inline:10px}\n#modal.drawer{width:min(940px,95vw)}\n#modal .scroll{max-height:54vh}\n.modalBody>.bar{margin:16px 0 12px}\n.modalBody>.bar:first-child{margin-top:0}\n.modalBody p{line-height:1.75;margin:8px 0;color:#4e5969;overflow-wrap:anywhere}\n.modalBody h3{font-size:15px;font-weight:600;line-height:1.7}\n.field{margin-block:8px}\n.infoGrid,.cols2,.editHead{display:grid;align-items:center;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}\n.infoGrid{background:#f7f9fc;padding:16px 20px;border-radius:6px}\n.infoGrid small,.infoGrid b{display:block}\n.infoGrid small,.caption,.editHint,.trail span{color:var(--muted);font-size:13px;line-height:1.65}\n.infoGrid b{margin-top:6px;overflow-wrap:anywhere;font-weight:550}\n.padX{padding:0 20px 12px}\n.cols2{grid-template-columns:1fr 1fr;margin-top:12px}\n.editHead{padding:0 20px 14px;grid-template-columns:1fr 1fr 1fr 1.6fr}\n.editHint{padding-top:18px}\n.editHead .field input{min-width:0}\n.entry input,.entry select{width:100%;font-size:13px}\n.entry input[inputmode]{text-align:right;font-variant-numeric:tabular-nums}\n.entry td:nth-child(3),.entry td:nth-child(5){min-width:128px;width:14%}\n.entry td:nth-child(4){min-width:105px;width:12%}\n.entry td:nth-child(7){min-width:144px;width:20%}\n.entry td:nth-child(6){min-width:98px}\n.entry td,.entry th{padding:9px}\n.entry td:first-child,.entry th:first-child{padding-left:20px}\n.entry td:last-child,.entry th:last-child{padding-right:20px}\n.lineHint{white-space:normal;line-height:1.4;font-size:12px;margin-top:2px}\n.lineHint:empty{display:none}\n.errorText{color:#cb3229}\n#editSum{border-top:1px solid var(--line);font-size:13px;color:var(--muted)}\n#editSum b,.ledgerSum b{color:var(--ink);font-weight:600}\n.ledgerSum{font-size:13px;padding:10px 20px;color:#526078;background:#f7faff;border-top:1px solid #eef1f7}\n.ledgerSum span{margin-left:20px}\n.wrap,.auditText{max-width:240px;overflow-wrap:anywhere;white-space:normal;font-size:13px;line-height:1.6}\n.auditText{max-width:580px}\n.wrap summary{color:var(--blue);cursor:pointer}\n.space{margin:24px 0 8px}\n.trail{display:grid;grid-template-columns:154px 72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px;overflow-wrap:anywhere}\n.upload{border:1px dashed #a0b7d9;background:#f8fbff;position:relative;border-radius:6px;padding:18px;display:flex;align-items:center;gap:6px;flex-direction:column;font-size:14px;color:var(--blue);text-align:center}\n.upload:hover,.upload:focus-within{border-color:#165dff}\n.upload input{cursor:pointer;position:absolute;inset:0;width:100%;height:100%;opacity:0}\n.upload small{font-size:12px;color:var(--muted)}\ntextarea.paste{min-height:118px;width:100%;margin-top:16px;white-space:pre;tab-size:10}\n.checks{display:flex;gap:12px 24px;flex-wrap:wrap;margin:10px 0 22px}\n.checks label,#pickList label{cursor:pointer;display:flex;gap:6px;align-items:center}\n#pickList .bar{padding:18px 0 10px}\n.help h3{margin-top:20px}\n.pill.amber{color:#ae5505;background:#fff4e3}\n.scroll td .pair strong{max-width:195px;overflow:hidden;text-overflow:ellipsis}\n.scroll td .pair small{max-width:195px;overflow:hidden;text-overflow:ellipsis}\n#fileLabel,.metric strong,.ledgerSum,.brand b{overflow-wrap:anywhere}\n@media(max-width:900px){.editHead,.infoGrid{grid-template-columns:1fr 1fr}.trail{display:flex;flex-wrap:wrap}.cols2{grid-template-columns:1fr}}\n\n.nav small{margin-left:auto;background:#f1f5fb;border-radius:4px;padding:0 5px;font-size:11px}\n.fold .nav small{display:none}\n.employee .workspace{max-width:1580px;margin-inline:auto}\n.employee .navLabel{padding-top:21px}\n.mineId{border-bottom:1px solid #edf0f5;color:var(--copy)}\n.mineId b{font-weight:600;font-size:15px}\n.mineId .avatar{background:#eaf2ff;color:#165dff;width:34px;height:34px}\n.mineId .sep{width:1px;height:15px;background:var(--line);margin:0 6px}\n.mineId #mineJob{max-width:100%;color:var(--ink)}\n.private{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted)}\n.mineAmounts{display:grid;grid-template-columns:repeat(3,1fr) 1.22fr;gap:0;margin:26px 0}\n.mineAmounts>div{min-width:0;padding:0 clamp(18px,1.9vw,36px);display:flex;flex-direction:column;justify-content:center;gap:9px;font-size:14px;color:var(--copy)}\n.mineAmounts>div+div{border-left:1px solid var(--line)}\n.mineAmounts small{font-size:12px;margin-left:4px}\n.mineAmounts strong{font-size:clamp(23px,2.05vw,31px);line-height:1.3;letter-spacing:-.4px;overflow-wrap:anywhere}\n.mineProgress>div{display:flex;align-items:center;justify-content:space-between;gap:3px}\n.mineProgress small{margin-left:0}\n.mineTrack{height:7px;background:#edf1f8;border-radius:3px;overflow:hidden}\n.mineTrack i{background:var(--blue);height:100%;border-radius:3px}\n.mineList .bar{padding-block:18px}\n.mineList h2 small{margin-left:8px;font-weight:400}\n.overMine{padding:0 20px 20px}\n.netCash{color:var(--muted);font-size:13px}\n.netCash b{font-size:15px;font-weight:600}\n.myTable td{height:60px}\n.myTable b{font-weight:500}\n.myTable .right b{font-weight:600}\n.myTable th:last-child,.myTable td:last-child{width:120px;padding-left:36px}\n.netDetail{background:#f4f8ff;display:flex;gap:4px;padding:17px;flex-direction:column;align-items:center;border-radius:8px}\n.netDetail strong{color:#165dff;font-size:24px;overflow-wrap:anywhere}\n.myDetails{margin-top:14px}\n.myDetails>div{display:flex;justify-content:space-between;gap:14px;align-items:baseline;padding-block:10px;border-bottom:1px solid #eef1f6}\n.myDetails>div span{color:var(--muted);flex-shrink:0}\n.myDetails b{font-weight:500;text-align:right;overflow-wrap:anywhere}\n@media(max-width:1100px){\n .mineAmounts{grid-template-columns:1fr 1fr;row-gap:26px}\n .mineAmounts>div:nth-child(3){border-left:0}\n .myTable :is(th,td),.myTable th:last-child,.myTable td:last-child{padding-inline:12px;width:auto}\n}\n@media(max-width:980px){.nav small{display:none}}\n@media(max-width:840px){\n .employee #app>aside{display:none}\n .employee #app>main{margin:0}\n .employee #app>main>header{padding:0 12px;justify-content:space-between}\n .employee #app>main>header>.row:first-child{display:flex}\n .employee #app>main>header>.row:first-child>:not(b){display:none}\n .employee #app>main>header>.row{gap:5px}\n .employee #app>main>header .avatar,.employee .sep{display:none}\n .employee #actor{max-width:145px}\n .employee .workspace{padding:14px;gap:14px}\n .employee .heading{align-items:center}\n .employee .heading h1{display:none}\n .employee .heading .btn{font-size:13px;padding:0 9px}\n .employee .heading select{width:105px;font-size:14px}\n .mineId .row{gap:8px}\n .mineId .row span:last-child,.mineId #mineJob{width:100%}\n .mineId .private{display:none}\n .mineAmounts>div{padding:0 14px;gap:7px}\n .mineAmounts{margin-block:19px;row-gap:22px}\n .mineAmounts strong{font-size:21px}\n .mineAmounts>div>span,.mineProgress>div{font-size:13px}\n .employee .mineList .bar,.mineHero .mineId{padding:14px}\n .mineProgress .pill{font-size:11px;min-height:20px;padding:2px 5px}\n .mineProgress .mineTrack{height:5px}\n .mineProgress small{font-size:11px}\n .mineList .netCash b{font-size:14px}\n .employee .bottomHint{flex-wrap:nowrap;align-items:start;line-height:1.65}\n .employee .bottomHint svg{margin-top:3px}\n .overMine{padding:0 14px 14px}\n}\n@media(max-width:680px){\n .employee .mineList .scroll{max-height:none}\n .myTable,.myTable tbody{display:block}\n .myTable thead{display:none}\n .myTable tr{display:grid;grid-template-columns:1fr auto;gap:8px 6px;border-top:1px solid var(--line);padding:13px 14px 10px;align-items:center}\n .myTable tr td,.myTable tr td:last-child{padding:0;border:0;height:auto;white-space:normal;overflow-wrap:anywhere}\n .myTable tr td:nth-child(1){grid-area:1 / 1;font-size:15px}\n .myTable tr td:nth-child(2){grid-area:2 / 1;color:var(--muted);font-size:12px}\n .myTable tr td:nth-child(3){grid-area:1 / 2;text-align:right}\n .myTable tr td:nth-child(4),.myTable tr td:nth-child(5){display:flex;justify-content:space-between;color:var(--copy);grid-column:1/-1;font-size:13px}\n .myTable tr td:nth-child(4):before{content:'HKD'}\n .myTable tr.domestic td:nth-child(4),.myTable tr.domestic td:nth-child(5){display:none}\n .myTable tr td:nth-child(5):before{content:'汇率'}\n html:lang(zh-HK) .myTable tr td:nth-child(5):before{content:'匯率'}\n .myTable tr td:nth-child(6){grid-area:2 / 2}\n .myTable tr td:nth-child(7){grid-column:1/-1;text-align:right}\n}\n@media(max-width:400px){\n .employee .workspace{padding:10px}\n .employee .heading .btn{font-size:12px;padding:0 7px}\n .employee .heading .btn svg{width:14px}\n .mineAmounts>div{padding:0 10px}\n .mineAmounts strong{font-size:19px}\n .employee header .seg .btn{padding:0 6px}\n .employee header #actor{max-width:134px}\n .employee .heading{gap:4px}\n .mineProgress .pill{padding-inline:3px}\n}\n\n:host{display:block;min-width:0;max-width:100%;scroll-margin-top:110px}\n.workspace{padding:0;gap:16px}\n.heading h1{font-size:17px;line-height:26px}\n.workspace>.heading{min-height:32px}\n.workspace>.summary{padding:16px 0}\n.workspace>.summary .metric strong{font-size:clamp(23px,1.84vw,29px);line-height:1.32}\n.workspace .tabs{gap:24px}\n.workspace .tabs .btn{height:46px;font-weight:500}\n.workspace .filters{gap:8px;padding:14px 18px}\n.workspace .filters #company{width:clamp(194px,16vw,285px)}\n.workspace .filters .search{width:clamp(185px,15vw,320px)}\n.workspace .filters .dates input{width:138px}\n.workspace .filters .dates{gap:4px}\n.workspace .scroll:not(.entry) th,.workspace .scroll:not(.entry) td{padding-inline:14px}\n.workspace>.box>.scroll{max-height:max(454px,calc(100vh - 320px))}\n.workspace .pair strong{font-weight:500}\n.workspace .bar.pager{padding:12px 18px}\n.workspace .mineHero .bar{padding:14px 20px}\n.workspace .mineAmounts{margin:22px 0}\n#modal .modalFoot{flex-wrap:wrap}\n:host(:lang(zh-HK)){font-family:Inter,Arial,\"PingFang HK\",\"Microsoft JhengHei\",\"Microsoft YaHei\",sans-serif}\n@media(max-width:1390px){\n .workspace .filters .search{width:178px}\n .workspace .filters .dates input{width:128px}\n .workspace .filters #company{width:190px}\n .workspace .scroll:not(.entry) :is(th,td){padding-inline:10px}\n}\n@media(max-width:760px){\n .workspace>.summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 0}\n .workspace .filters .search,.workspace .filters #company{width:100%}\n .workspace .filters .dates{flex-wrap:nowrap}\n .workspace>.heading>.row{flex-wrap:wrap}\n .workspace .mineId .row{min-width:0}\n}\n";
+const BonusFiles=// Local, values-only XLSX/CSV transport. Employee and instalment validation lives in the ledger.
+(() => {
+ 'use strict'
+ const MB=1048576, maxFile=10*MB, maxXML=36*MB, maxRows=20001, maxCols=128, maxCells=400000
+ const ns='http://schemas.openxmlformats.org/spreadsheetml/2006/main'
+ const rel='http://schemas.openxmlformats.org/officeDocument/2006/relationships'
+ const pkg='http://schemas.openxmlformats.org/package/2006/relationships'
+ const type='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+ const enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true})
+ function fail(s){throw Error(s)}
+ function column(i){let s='';for(i++;i;i=Math.floor((i-1)/26))s=String.fromCharCode(65+(i-1)%26)+s;return s}
+ function valueOf(v,ref){
+  const s=String(v??'').trim()
+  if(s.length>32767||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(s))fail(ref+' 文本过长或包含无效字符。')
+  if(/^[=+@\-＝＋＠－]/.test(s)&&!/^[-+]?\d+(?:\.\d+)?$/.test(s))fail(ref+' 含公式或公式前缀，请移除后再导入。')
+  return s
+ }
+ function collect(rows,data,n){
+  if(data.some(v=>v!=='')){
+   if(rows.length>=maxRows)fail('单次最多导入 20,000 条明细，请分批导入。')
+   Object.defineProperty(data,'line',{value:n})
+   rows.push(data)
+  }
+ }
+ function parse(input){
+  const s=String(input??'').replace(/^\ufeff/,'').replace(/\r\n?/g,'\n')
+  if(s.length>maxFile||enc.encode(s).length>maxFile)fail('单次粘贴请控制在 10 MB 内。')
+  let quoted=false,sep=',',hasContent=false
+  for(let i=0;i<s.length;i++){
+   if(s[i]==='"')quoted=!quoted
+   if(!quoted&&s[i]==='\t'){sep='\t';break}
+   if(!quoted&&s[i]==='\n'&&hasContent)break
+   if(!/\s/.test(s[i]))hasContent=true
+  }
+  quoted=false
+  let closed=false,text='',row=[],rows=[],n=1,cells=0
+  for(let i=0;i<=s.length;i++){
+   const ch=i===s.length?'\n':s[i]
+   if(quoted){
+    if(ch==='"'){
+     if(s[i+1]==='"'){text+='"';i++}
+     else {quoted=false;closed=true}
+    }else text+=ch
+   }else if(ch===sep||ch==='\n'){
+    if(row.length>=maxCols||++cells>maxCells)fail('列数过多，请按模板整理后分批导入。')
+    row.push(valueOf(text,column(row.length)+n));text='';closed=false
+    if(ch==='\n'){collect(rows,row,n++);row=[]}
+   }else if(closed){
+    if(ch!==' ')fail('第 '+n+' 行引号后多出字符，请检查文件分隔符。')
+   }else if(ch==='"'&&!text.trim()){quoted=true;text=''}
+   else text+=ch
+   if(text.length>32767)fail('第 '+n+' 行单元格内容过长，请检查双引号是否配对。')
+  }
+  if(quoted)fail('第 '+n+' 行有未闭合的双引号。')
+  return rows
+ }
+ const crcTable=Uint32Array.from({length:256},(_,n)=>{
+  for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0)
+  return n>>>0
+ })
+ function checksum(data){
+  let n=0xffffffff
+  for(const b of data)n=(n>>>8)^crcTable[(n^b)&255]
+  return (~n)>>>0
+ }
+ // ZIP STORE for offline output. All file names are fixed ASCII paths in an OOXML package.
+ function zip(xml){
+  function pack(...values){
+   const out=[]
+   for(const value of values){
+    if(Array.isArray(value)){const n=value[0];out.push(n,n>>>8,n>>>16,n>>>24)}
+    else out.push(value,value>>>8)
+   }
+   return Uint8Array.from(out)
+  }
+  let offset=0,size=0,count=0
+  const parts=[],directory=[]
+  for(const [path,body] of Object.entries(xml)){
+   const file=enc.encode(path),data=enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+body)
+   const info=[20,0,0,0,33,[checksum(data)],[data.length],[data.length],file.length,0]
+   const local=pack([0x04034b50],...info),central=pack([0x02014b50],20,...info,0,0,0,[0],[offset])
+   parts.push(local,file,data)
+   directory.push(central,file)
+   offset+=local.length+file.length+data.length;size+=central.length+file.length;count++
+  }
+  const end=pack([0x06054b50],0,0,count,count,[size],[offset],0)
+  return new Blob([...parts,...directory,end],{type})
+ }
+ function archive(bytes){
+  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+  const bad=()=>fail('Excel 文件已损坏、加密或格式不支持，请另存为标准 .xlsx 后重试。')
+  const u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true)
+  let end=bytes.length-22
+  for(;end>=0&&end>=bytes.length-65557;end--)if(u32(end)===0x06054b50&&end+22+u16(end+20)===bytes.length)break
+  if(end<0||end<bytes.length-65557||u16(end+4)||u16(end+6)||u16(end+10)>2048)bad()
+  const dir=new Map()
+  let pos=u32(end+16),total=0
+  for(let i=0;i<u16(end+10);i++){
+   if(pos+46>end||u32(pos)!==0x02014b50)bad()
+   const len=u16(pos+28),name=dec.decode(bytes.subarray(pos+46,pos+46+len))
+   if(dir.has(name))bad()
+   dir.set(name,{crc:u32(pos+16),size:u32(pos+24),packed:u32(pos+20),off:u32(pos+42),method:u16(pos+10),flags:u16(pos+8)})
+   pos+=46+len+u16(pos+30)+u16(pos+32)
+  }
+  return async function xml(path,optional=false){
+   const info=dir.get(path)
+   if(!info){if(optional)return null;bad()}
+   const {crc,size,packed,off,method,flags}=info
+   total+=size
+   if(size>maxXML||total>48*MB)fail('工作表解压后过大，请删除空行、无关列及多余格式后分批导入。')
+   if(off+30>end||u32(off)!==0x04034b50||(flags&1)||![0,8].includes(method)||method!==u16(off+8))bad()
+   const start=off+30+u16(off+26)+u16(off+28)
+   if(start+packed>end)bad()
+   let data=bytes.subarray(start,start+packed)
+   if(method===8){
+    if(!window.DecompressionStream)fail('请使用新版 Edge 或 Chrome 打开，或改用 UTF-8 CSV 文件。')
+    const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+    const flat=new Uint8Array(size)
+    let n=0
+    try{
+     while(true){
+      const {done,value}=await stream.read()
+      if(done)break
+      if(n+value.length>size){await stream.cancel();bad()}
+      flat.set(value,n);n+=value.length
+     }
+    }catch{bad()}
+    if(n!==size)bad()
+    data=flat
+   }
+   if(data.length!==size||checksum(data)!==crc)bad()
+   const s=dec.decode(data)
+   if(/<!DOCTYPE|<!ENTITY/i.test(s))bad()
+   const dom=new DOMParser().parseFromString(s,'application/xml')
+   if(dom.querySelector('parsererror'))bad()
+   return dom
+  }
+ }
+ const tags=(node,name)=>node?.getElementsByTagNameNS('*',name)||[]
+ const first=(node,name)=>tags(node,name)[0]
+ const plain=node=>Array.from(tags(node,'t')).filter(t=>t.parentNode.localName!=='rPh').map(t=>t.textContent).join('').replace(/_x([a-f\d]{4})_/gi,(_,hex)=>String.fromCharCode(parseInt(hex,16)))
+ function excelNumber(value,style,use1904){
+  if(!value||!Number.isFinite(+value))return value
+  if(style?.date){
+   const day=Math.floor(+value)
+   if(!use1904&&day===60)fail('工作表包含无效日期 1900-02-29。')
+   const t=new Date((day-(use1904?24107:day<60?25568:25569))*86400000)
+   if(!Number.isFinite(t.getTime()))fail('工作表中的日期超出可用范围。')
+   return t.toISOString().slice(0,10)
+  }
+  return style?.pad&&/^\d+$/.test(value)?value.padStart(style.pad,'0'):value
+ }
+ async function excel(bytes){
+  const xml=archive(bytes),book=await xml('xl/workbook.xml'),rels=await xml('xl/_rels/workbook.xml.rels')
+  const sheet=first(book,'sheet'),id=sheet?.getAttributeNS(rel,'id')||sheet?.getAttribute('r:id')
+  const links=Array.from(tags(rels,'Relationship'))
+  function path(link){
+   const target=link?.getAttribute('Target')
+   if(!target||link.getAttribute('TargetMode')==='External'||/:|\\|(^|\/)\.\.(\/|$)/.test(target))fail('请使用普通 Excel 工作表，不支持外部链接工作表。')
+   return target.startsWith('/')?target.slice(1):'xl/'+target.replace(/^\.\//,'')
+  }
+  const sheetLink=links.find(x=>x.getAttribute('Id')===id)
+  if(!sheet||!sheetLink?.getAttribute('Type')?.endsWith('/worksheet'))fail('Excel 第一张表必须是包含表头和数据的工作表。')
+  const targetFor=kind=>links.find(x=>x.getAttribute('Type')?.endsWith('/'+kind))
+  const shared=targetFor('sharedStrings'),stylePart=targetFor('styles')
+  const strings=shared?Array.from(tags(await xml(path(shared)),'si'),plain):[]
+  const styles=stylePart?await xml(path(stylePart)):null
+  const formats=new Map(Array.from(tags(styles,'numFmt'),n=>[+n.getAttribute('numFmtId'),n.getAttribute('formatCode')||'']))
+  const xf=Array.from(tags(first(styles,'cellXfs'),'xf'),x=>{
+   const i=+x.getAttribute('numFmtId'),s=(formats.get(i)||'').replace(/"[^"]*"|\[[^\]]*\]|\\./g,'')
+   return {date:i>=14&&i<=17||i===22||i>=27&&i<=36||i>=50&&i<=58||/[dy]/i.test(s),pad:/^0{2,40}$/.test(s)?s.length:0}
+  })
+  const use1904=/^(true|1)$/.test(first(book,'workbookPr')?.getAttribute('date1904'))
+  const doc=await xml(path(sheetLink)),data=first(doc,'sheetData')
+  if(!data)fail('第一张工作表没有数据。')
+  const rows=[]
+  let n=0,count=0
+  for(const row of tags(data,'row')){
+   const result=[]
+   n=Number(row.getAttribute('r'))||n+1
+   for(const cell of row.children){
+    if(cell.localName!=='c')continue
+    if(++count>maxCells)fail('单元格过多，请移除空白格式或分批导入。')
+    const ref=cell.getAttribute('r')||column(result.length)+n,match=ref.match(/^([A-Z]{1,3})\d+$/)
+    if(!match)fail('工作表中有无效的单元格位置。')
+    const i=Array.from(match[1]).reduce((v,l)=>v*26+l.charCodeAt(0)-64,0)-1
+    if(first(cell,'f'))fail(ref+' 含公式，请复制后选择「粘贴为值」再导入。')
+    const kind=cell.getAttribute('t')||'n'
+    let v=first(cell,'v')?.textContent||''
+    if(kind==='inlineStr')v=plain(first(cell,'is'))
+    else if(kind==='s'&&v!==''){
+     if(!/^\d+$/.test(v)||strings[+v]==null)fail(ref+' 引用的共享文本已损坏。')
+     v=strings[+v]
+    }else if(kind==='n')v=excelNumber(v,xf[Number(cell.getAttribute('s'))],use1904)
+    else if(kind==='d')v=v.slice(0,10)
+    else if(kind==='e')fail(ref+' 是 Excel 错误值，请修改后重试。')
+    if(!v)continue
+    if(i>=maxCols)fail('工作表列数过多，请按模板保留有效列。')
+    if(result[i])fail('工作表中存在重复的单元格 '+ref+'。')
+    while(result.length<i)result.push('')
+    result[i]=valueOf(v,ref)
+   }
+   collect(rows,result,n)
+  }
+  return rows.map(row=>{while(row.length<rows[0].length)row.push('');return row})
+ }
+ async function read(file){
+  if(!file||!file.size)fail('文件为空，请重新选择。')
+  if(file.size>maxFile)fail('文件超过 10 MB，请按模板分批导入。')
+  const name=(file.name||'').toLowerCase(),bytes=new Uint8Array(await file.arrayBuffer())
+  try{
+   if(name.endsWith('.xlsx')||!name&&bytes[0]===80&&bytes[1]===75)return await excel(bytes)
+   if(name&&!/\.(csv|tsv|txt)$/.test(name))fail('仅支持 .xlsx、UTF-8 CSV 或制表符分隔的文本文件。')
+   return parse(dec.decode(bytes))
+  }catch(e){
+   if(e instanceof TypeError||e instanceof RangeError)fail('无法读取文件，请重新另存为 .xlsx 或 UTF-8 CSV。')
+   throw e
+  }
+ }
+ // Writer below keeps strings as inline values and never emits formula or external references.
+function escape(s){
+  return String(s).replace(/_(?=x[0-9a-f]{4}_)/gi,'_x005F_').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g,'')
+   .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\r/g,'&#13;')
+ }
+ function kindOf(title){
+  if(/工[号號]|[编編][号號]|[账賬帐戶]号|公司|姓名|[标標][识識]|日期|備註|备注|原因|狀態|状态/.test(title))return 0
+  if(/[汇匯]率|換算率|换算率/.test(title))return 2
+  if(/金[额額]|[幣币]|港元|[发發]|[奖獎]|基[数數]|[额額度]|差[异異]|[冲沖]正|实收|回收|HKD|CNY|RMB/i.test(title))return 1
+  return 0
+ }
+ function styleXml(){
+  const font=(name,color,bold=false)=>`<font>${bold?'<b/>':''}<sz val="11"/><color rgb="FF${color}"/><name val="${name}"/></font>`
+  const fill=c=>`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor indexed="64"/></patternFill></fill>`
+  const xf=(font,fill,numFmt,align)=>`<xf numFmtId="${numFmt}" fontId="${font}" fillId="${fill}" borderId="0" xfId="0" applyFill="1" applyNumberFormat="1" applyAlignment="1" applyFont="1"><alignment horizontal="${align}" vertical="center" indent="${align==='center'?0:1}" wrapText="1"/></xf>`
+  const styles=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>',xf(1,2,0,'center')]
+  for(const fill of [0,3])styles.push(xf(0,fill,49,'left'),xf(0,fill,164,'right'),xf(0,fill,165,'right'))
+  return `<styleSheet xmlns="${ns}"><numFmts count="2"><numFmt numFmtId="164" formatCode="#,##0.00;[Red](#,##0.00);0.00"/><numFmt numFmtId="165" formatCode="0.0000####"/></numFmts><fonts count="2">${font('Microsoft YaHei','233651')}${font('Microsoft YaHei','FFFFFF',true)}</fonts><fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>${fill('17396B')}${fill('F0F6FF')}</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="${styles.length}">${styles.join('')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`
+ }
+ const width=s=>Array.from(String(s||'')).reduce((n,c)=>n+(c.charCodeAt(0)>255?2:1),0)
+ function workbook(headers,rows=[]){
+  if(!headers?.length||headers.length>16384||rows.length>=1048576)fail('表格行列数超出 Excel 范围。')
+  const kinds=headers.map(kindOf),coords=headers.map((_,i)=>column(i))
+  const widths=headers.map((h,i)=>Math.max(width(h)+7,/公司/.test(h)?33:kinds[i]===1?20:16))
+  const lines=[headers,...rows].map((row,r)=>{
+   if(row.length>headers.length)fail('第 '+(r+1)+' 行内容超过表头列数。')
+   let height=r?25:32
+   const cells=headers.map((_,i)=>{
+    const ref=coords[i]+(r+1),v=String(row[i]??''),k=kinds[i]
+    if(v.length>32767)fail(ref+' 内容超出单元格长度限制，请缩短文字后重试。')
+    const numberText=/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(v)?v.replaceAll(',',''):v
+    const num=r&&k&&/^-?\d+(?:\.\d+)?$/.test(numberText)&&Number.isFinite(Number(numberText))&&numberText.replace(/[^0-9]/g,'').length<=15
+    const style=r?2+(r%2===0?3:0)+(num||!v?k:0):1
+    const c=`<c r="${ref}" s="${style}"`
+    if(v==='')return c+'/>'
+    const ws=v.split(/\r?\n/).map(width)
+    widths[i]=Math.min(66,Math.max(widths[i],...ws.map(w=>w+5)))
+    height=Math.min(400,Math.max(height,ws.reduce((n,w)=>n+Math.max(1,Math.ceil(w/(widths[i]-4))),0)*17+6))
+    return num?c+' t="n"><v>'+numberText+'</v></c>':c+' t="inlineStr"><is><t xml:space="preserve">'+escape(v)+'</t></is></c>'
+   })
+   return `<row r="${r+1}" ht="${height}" customHeight="1">${cells.join('')}</row>`
+  })
+  const columns=widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" style="${2+kinds[i]}" customWidth="1"/>`).join('')
+  const ref='A1:'+coords.at(-1)+lines.length
+  const sheet=`<worksheet xmlns="${ns}"><dimension ref="${ref}"/><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/></sheetView></sheetViews><sheetFormatPr defaultRowHeight="24"/><cols>${columns}</cols><sheetData>${lines.join('')}</sheetData><autoFilter ref="${ref}"/><pageMargins left="0.4" right="0.4" top="0.6" bottom="0.6" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`
+  return zip({
+   '[Content_Types].xml':`<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`,
+   '_rels/.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/officeDocument" Target="xl/workbook.xml"/></Relationships>`,
+   'xl/workbook.xml':`<workbook xmlns="${ns}" xmlns:r="${rel}"><bookViews><workbookView/></bookViews><sheets><sheet name="年终奖" sheetId="1" r:id="rId1"/></sheets></workbook>`,
+   'xl/_rels/workbook.xml.rels':`<Relationships xmlns="${pkg}"><Relationship Id="rId1" Type="${rel}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${rel}/styles" Target="styles.xml"/></Relationships>`,
+   'xl/styles.xml':styleXml(),
+   'xl/worksheets/sheet1.xml':sheet
+  })
+ }
+ function download(name,headers,rows){
+  const blob=workbook(headers,rows),url=URL.createObjectURL(blob),link=document.createElement('a')
+  link.href=url
+  link.download=String(name||'年终奖').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').replace(/\.xlsx$/i,'')+'.xlsx'
+  document.body.append(link)
+  try{link.click()}finally{link.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)}
+ }
+ return Object.freeze({read,parse,workbook,download})
+})()
+;
+
+ const keys={see:'pay.7',edit:'pay.8',review:'pay.9',pay:'pay.10',out:'pay.11'}
+ let current
+ const dirty=()=>!!current?.dirty()
+ const leave=()=>!dirty()||confirm(tr('仍有未保存的年终奖内容，确定放弃修改吗？'))
+ window.addEventListener('beforeunload',e=>{if(dirty()){e.preventDefault();e.returnValue=''}})
+ const uid=p=>p?.personId91||p?.id
+ function start(){
+  const data={companies:[],companyIds:[],rev:0,seq:500,people:[],batches:[],logs:[]}
+  connect(data)
+  for(const year of ['2025','2026']){
+   const eligible=db.staff.filter(p=>inJob(p)&&/^DH10(0[1-9]|[12]\d|3[0-3])$/.test(p.id)&&p.join<=year+'-12-31'&&data.companyIds.includes(p.company83))
+   const payments=[[],[]]
+   for(const p of eligible){
+    const co=data.companyIds.indexOf(p.company83),no=p.id,i=+no.slice(2)-1000
+    const base=year==='2025'?15000+i*500:({DH1001:30000,DH1002:24000,DH1007:26800,DH1033:12500}[no]||14500+(i*7%25)*500)
+    const rec={id:++data.seq,year,co,no,name:p.name,identity:uid(p),base:base*100}
+    data.people.push(rec)
+    const plan=year==='2025'?[0,base]:({DH1001:[18000,12800],DH1002:[12000,12000],DH1007:[12000,4000],DH1033:[0,0]}[no]||[[base/2,base/2],[8000,0],[0,0],[6000,3000]][i%4])
+    data.logs.unshift({year,co,emp:rec.id,by:'DH1017',kind:'导入基数',at:year+'-12-12 09:30:00',text:no+' · 初始核准 HKD '+base.toFixed(2)})
+    plan.forEach((amt,j)=>{
+     const day=year+(j?'-12-28':'-12-18')
+     if(!amt||p.join>day)return
+     const h=amt*100,fx=j?921500:914000
+     payments[j].push({emp:rec.id,cur:p.rule==='深圳'?'CNY':'HKD',h,fx,c:Math.round(h*fx/1e6),why:no==='DH1001'&&j&&year==='2026'?'本期含额外奖励，待核对年度基数。':'',state:'success',attempts:[{at:day+' 15:20:00',by:'DH1003',ok:true,ref:'DEMO-'+year+'-'+(j+1)+'-'+no}],backs:[]})
+    })
+   }
+   payments.forEach((rows,j)=>{
+    if(!rows.length)return
+    const day=year+(j?'-12-28':'-12-18')
+    data.batches.unshift({id:++data.seq,day,year,n:String(j+1),maker:'DH1017',reviewer:'DH1002',state:'closed',rows,history:[{at:day+' 15:20:00',by:'DH1003',text:'登记付款成功'},{at:day+' 12:00:00',by:'DH1002',text:'复核通过'},{at:day+' 10:00:00',by:'DH1017',text:'提交复核'}]})
+   })
+  }
+  return data
+ }
+ function connect(data){
+  for(const c of db.companies83){
+   if(!data.companyIds.includes(c.id))data.companyIds.push(c.id)
+   data.companies[data.companyIds.indexOf(c.id)]=c.name
+  }
+ }
+ function mount(){
+  const host=document.getElementById('bonus94')
+  if(!host){current=null;return}
+  const self=u.page==='self',viewer=actor(),operator=principal8()
+  if(self?!allow('self.8',viewer):!allow(keys.see)){current=null;return}
+  const data=db.bonus94??=start()
+  connect(data)
+  const key=[self,u.actor,u.role,u.brand,operator?.id,admin(),data.rev].join('/')
+  const prev=u.sub==='batches'&&!self?{u:{page:'batches'}}:current?.key===key?current.keep():null
+  if(!self&&u.sub==='batches')u.sub=''
+  const ctx={self,key,lang:u.lang,viewer,operator,model:data,
+   staff:no=>emp(no),uid,live:()=>host.isConnected&&!gateLocked8(),
+   own:p=>self&&allow('self.8',viewer)&&!!p&&uid(p)===uid(viewer),
+   permit:(k,p)=>!self&&!!keys[k]&&allow(keys.see,p)&&allow(keys[k],p)&&(!p||!u.brand||p.brand===u.brand),
+   roster:db.staff.filter(p=>p.company83&&!p.disabled),
+   persist(next){
+    if(!ctx.live()||pull8()||db.bonus94.rev!==next.rev-1)throw Error('数据已更新，请刷新后重新核对本次操作。')
+    const old=db.bonus94,seq=db.seq
+    db.bonus94=next
+    audit('年终奖',next.logs[0]?.kind||'更新记录',(next.logs[0]?.year||'')+' 年度 · '+(self?'自助':'薪酬管理'))
+    if(!write8(true)){
+     db.logs.shift();db.seq=seq;db.bonus94=old
+     throw Error('未能保存，请检查本机存储空间后重试。')
+    }
+    ctx.key=ctx.key.replace(/\/\d+$/,'/'+next.rev)
+   }
+  }
+  const root=host.attachShadow({mode:'open'})
+  root.innerHTML='<style>'+styles94+'</style><div id="app" class="workspace"></div><dialog id="modal"></dialog><div id="toast" hidden role="status"></div>'
+  current=create(root,ctx,prev)
+ }
+ function create(root,ctx,prev){
+  const db=structuredClone(ctx.model)
+  const u={page:ctx.self?'mine':'home',year:'2026',q:'',co:'',status:'',from:'',to:'',pg:1,size:10,masked:false,...prev?.u,lang:ctx.lang,actor:ctx.operator.id}
+  let edit=prev?.edit??null,imp=null,modalState=null,formDirty=false
+  const today=()=>new Date(Date.now()+288e5).toISOString().slice(0,10),now=()=>new Date(Date.now()+288e5).toISOString().slice(0,19).replace('T',' ')
+const $=q=>root.querySelector(q),$$=q=>Array.from(root.querySelectorAll(q)),el=id=>root.getElementById(id)
+const fail=s=>{throw Error(s)},must=(v,s)=>v||fail(s)
+const statusMap={draft:'草稿',returned:'已退回',pending:'待复核',ready:'待发放',closed:'已完成',cancel:'已撤销'}
+const roleNames={see:'查看',edit:'经办',review:'复核',pay:'出纳',out:'导出',salary:'薪金',sales:'提成'}
+const rowNames={waiting:'待付款',success:'已发放',failed:'发放失败',void:'已关闭'}
+const datestr=d=>/^\d{4}-\d\d-\d\d$/.test(d)&&!isNaN(Date.parse(d))&&new Date(d).toISOString().slice(0,10)===d
+const money=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})
+const raw=n=>n==null?'':(n/100).toFixed(2)
+const fxText=n=>n==null?'':(n/1e6).toFixed(6).replace(/0{1,4}$/,'').replace(/\.$/,'')
+function num(value,places=2,zero=false){
+ let s=String(value??'').trim()
+ if(/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replaceAll(',','')
+ if(!/^\d+(\.\d+)?$/.test(s))return null
+ const [n,tail='']=s.split('.')
+ if(tail.replace(/0+$/,'').length>places||Number(n)>9999999999)return null
+ const v=Number(n)*10**places+Number(tail.slice(0,places).padEnd(places,'0'))
+ return Number.isSafeInteger(v)&&(v>0||zero)&&v<=(places===6?9999999999:999999999999)?v:null
+}
+const conv=(h,fx)=>Number((BigInt(h)*BigInt(fx)+500000n)/1000000n)
+function numericKey(v){return String(v).trim().replace(/^0+(?=\d)/,'')}
+const normalize=x=>String(x??'').trim().normalize('NFKC').toUpperCase().replace(/[\u4e00-\u9fff]/g,c=>hmap[c]||c)
+const keyOf=(year,co,no)=>JSON.stringify([year,co,normalize(no)])
+
+
+  const staff=p=>{const row=ctx.staff(p.no);return row&&ctx.uid(row)===p.identity?row:null}
+  const permitted=(p,k='see')=>!!p&&!!staff(p)&&ctx.permit(k,staff(p))
+  const roster=(k='edit')=>ctx.roster.filter(p=>ctx.permit(k,p)&&db.companyIds.includes(p.company83)&&(!p.join||p.join<=u.year+'-12-31')).map(p=>({name:p.name,no:p.id,co:db.companyIds.indexOf(p.company83),identity:ctx.uid(p)}))
+  const has=(k='see',co)=>ctx.permit(k)&&(co===undefined||ctx.roster.some(p=>p.company83===db.companyIds[co]&&ctx.permit(k,p))||db.people.some(p=>p.co===co&&permitted(p,k)))
+  const allowed=(k,co)=>must(has(k,co),'当前身份没有此操作或公司的权限。')
+  const by=no=>esc(ctx.staff(no)?.name||'—')
+  const currency=p=>staff(p)?.rule==='深圳'?'CNY':'HKD'
+  const person=id=>peopleIndex.get(+id),batch=id=>db.batches.find(b=>b.id===+id)
+const coName=co=>db.companies[co],code=b=>'J'+b.year+'-'+b.id
+const total=(a,f)=>a.reduce((s,x)=>s+f(x),0)
+const net=r=>r.state==='success'?r.h-total(r.backs,z=>z.h):0
+const cash=r=>r.state==='success'?r.c-total(r.backs,z=>z.c):0
+const active=r=>r.state==='waiting'||r.state==='failed'
+const bits=r=>r.cur==='HKD'?r.h:r.c
+const batchOK=(b,k='see')=>b&&b.year===u.year&&b.rows.length&&b.rows.every(r=>permitted(person(r.emp),k))
+const visible=(b,k='see')=>b.year===u.year?b.rows.filter(r=>permitted(person(r.emp),k)&&(u.co===''||person(r.emp).co===+u.co)):[]
+const byCo=p=>p.year===u.year&&permitted(p)&&(u.co===''||p.co===+u.co)
+const listPeople=()=>db.people.filter(byCo)
+const seen=(p,q=u.q)=>!q||normalize(p.name+' '+p.no+' '+coName(p.co)).includes(normalize(q))
+const oid=(emp,n)=>emp+'-'+n
+let peopleIndex,lines,occupied,allKeys
+function refresh(){
+ peopleIndex=new Map(db.people.map(p=>[p.id,p]))
+ allKeys=new Map(db.people.map(p=>[keyOf(p.year,p.co,p.no),p]))
+ lines=new Map(db.people.map(p=>[p.id,[]]));occupied=new Map()
+ for(const b of db.batches)if(b.state!=='cancel')for(const r of b.rows){
+  const list=lines.get(r.emp)
+  if(!list||person(r.emp).year!==b.year)fail('批次与基数年度不一致。')
+  list.push({r,b})
+  if(active(r)||net(r)>0)occupied.set(oid(r.emp,b.n),b.id)
+ }
+}
+refresh()
+function balance(p,exclude=0){
+ const a=lines.get(p.id).filter(x=>x.b.id!==exclude),paid=total(a,x=>net(x.r))
+ const reserve=total(a,x=>active(x.r)?x.r.h:0),due=p.base-paid
+ return {paid,reserve,left:Math.max(0,due),over:Math.max(0,-due),state:due<0?'超发':due===0?'已结清':paid?'部分发放':'未发放',avail:Math.max(0,due-reserve)}
+}
+const inDates=d=>(!u.from||d>=u.from)&&(!u.to||d<=u.to)
+function stampLog(kind,text,co,year=u.year){db.logs.unshift({kind,text,co,year,at:now(),by:u.actor})}
+
+
+  function commit(fn){
+   const before=structuredClone(db)
+   try{fn();refresh();db.rev++;ctx.persist(structuredClone(db))}
+   catch(err){Object.assign(db,before);refresh();throw err}
+  }
+  function checkAmount(row){
+ must(Number.isSafeInteger(row.h)&&row.h>0&&row.h<=999999999999,'请填写大于零的港币金额，最多两位小数。')
+ must(Number.isSafeInteger(row.fx)&&row.fx>0&&row.fx<=9999999999,'汇率必须大于零，最多 6 位小数。')
+ must(Number.isSafeInteger(row.c)&&row.c>0&&row.c<=999999999999,'请填写正数人民币金额，最多两位小数。')
+ must(['HKD','CNY'].includes(row.cur),'请选择 HKD 或 CNY。')
+}
+function testRow(b,r,strict=true){
+ const p=person(r.emp)
+ must(permitted(p)&&p.year===b.year,'员工不在当前年度的基数总表。')
+ const existing=occupied.get(oid(r.emp,b.n))
+ must(!existing||existing===b.id,'本期已有记录 '+(existing?'J'+b.year+'-'+existing:'')+'，请更换期次。')
+ checkAmount(r)
+ const z=balance(p,b.id),warnings=[]
+ if(z.paid+z.reserve+r.h>p.base)warnings.push('预计超发 HKD '+money(z.paid+z.reserve+r.h-p.base))
+ if(r.c!==conv(r.h,r.fx))warnings.push('折算差额 CNY '+money(r.c-conv(r.h,r.fx)))
+ if(warnings.length&&strict)must(r.why?.trim(),warnings.join('，')+'，请补充说明。')
+ return warnings
+}
+function addBatchHistory(b,text){
+ b.history.unshift({at:now(),by:u.actor,text})
+ for(const co of new Set(b.rows.map(r=>person(r.emp).co)))stampLog('发放批次',code(b)+' · '+text,co)
+}
+function validateBatch(b,strict){
+ must(/^[1-9]\d*$/.test(b.n),'期次须为正整数，可以跳期。')
+ must(datestr(b.day),'请选择有效的发放日期。')
+ must(b.year===u.year&&b.rows.length,'请添加至少一名员工。')
+ must(new Set(b.rows.map(r=>r.emp)).size===b.rows.length,'同一任职本期只能出现一次。')
+ for(const r of b.rows)try{testRow(b,r,strict)}catch(e){fail(person(r.emp).name+' · '+e.message)}
+}
+function saveBatch(submit){
+ const b=structuredClone(edit),old=b.id&&batch(b.id);delete b.dirty
+ must(batchOK(b,'edit')&&(!old||batchOK(old,'edit')&&['draft','returned'].includes(old.state)),'仅允许经办修改草稿或退回批次。')
+ validateBatch(b,submit)
+ commit(()=>{
+  if(!old)b.id=++db.seq
+  b.state=submit?'pending':'draft';b.maker=u.actor
+  if(submit)for(const r of b.rows)r.baseAtSubmit=person(r.emp).base
+  if(old)db.batches.splice(db.batches.indexOf(old),1)
+  db.batches.unshift(b);addBatchHistory(b,submit?'提交复核':'保存草稿')
+ })
+ return b
+}
+function routeBatch(b,op,note){
+ const review=op==='approve'||op==='back'
+ must(batchOK(b,review?'review':'edit'),'需要获授本批次全部公司的权限。')
+ if(review){
+  must(b.state==='pending'&&ctx.uid(ctx.staff(u.actor))!==ctx.uid(ctx.staff(b.maker)),'须由另一名复核人处理待复核批次。')
+  if(op==='approve'){
+   must(b.rows.every(r=>r.baseAtSubmit===person(r.emp).base),'基数已变化，请退回经办重新核对。')
+   validateBatch(b,true)
+  }
+ }else must(op==='cancel'&&['draft','pending','returned','ready'].includes(b.state)&&!b.rows.some(r=>r.attempts.length),'已登记付款的批次不能撤销。')
+ must(note||op==='approve','请填写处理原因。')
+ commit(()=>{
+  b.state={approve:'ready',back:'returned',cancel:'cancel'}[op]
+  if(review)b.reviewer=u.actor
+  addBatchHistory(b,({approve:'复核通过',back:'退回修改',cancel:'撤销批次'})[op]+(note?' · '+note:''))
+ })
+}
+function register(b,ids,op,ref){
+ ref=ref.trim()
+ must(batchOK(b,'pay')&&b.state==='ready'&&ids.length,'没有可处理的记录。')
+ const rows=b.rows.filter(r=>ids.includes(r.emp))
+ must(rows.length===ids.length&&rows.every(active),'不可重复登记或覆盖成功流水。')
+ must(['ok','failed','void'].includes(op)&&ref,'请填写有效回单号或处理原因。')
+ if(op!=='void')must(b.day<=today(),'尚未到计划发放日，不能提前登记结果。')
+ if(op==='void')must(rows.every(r=>r.state==='failed'),'只能关闭失败的付款。')
+ if(op==='ok'){
+  must(!db.batches.some(x=>x.rows.some(r=>r.attempts.some(t=>t.ok&&normalize(t.ref)===normalize(ref)))),'已有相同回单号，请核对后再操作。')
+  // Approval checks all open allocations. A subsequent draft cannot invalidate a signed payout.
+  for(const r of rows){must(r.baseAtSubmit===person(r.emp).base,'基数已变化，不能付款。');checkAmount(r)}
+ }
+ commit(()=>{
+  const action={ok:'发放成功',failed:'发放失败',void:'关闭失败项'}[op]
+  rows.forEach(r=>{
+   r.attempts.unshift({at:now(),by:u.actor,ok:op==='ok',ref,op})
+   r.state=op==='ok'?'success':op
+   const p=person(r.emp)
+   stampLog(action,code(b)+' · '+p.name+' '+p.no+' · '+ref+' · '+r.cur+' '+money(bits(r)),p.co)
+  })
+  if(!b.rows.some(active))b.state='closed'
+  addBatchHistory(b,action+' · '+rows.length+' 笔')
+ })
+}
+
+
+  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const t=s=>u.lang!=='hk'?String(s):String(s).replace(/导入|导出|员工|批次|回单|复核|只读|重置|汇率|信息|上传|撤销|网络|确认|权限|[一-龥]/g,c=>({'导入':'匯入','导出':'匯出','员工':'員工','批次':'批次','回单':'回單','复核':'覆核','只读':'唯讀','重置':'重設','汇率':'匯率','信息':'資料','上传':'上載','撤销':'撤銷','网络':'網絡','确认':'確認','权限':'權限'}[c]||hmap[c]||c))
+function translate(root){
+ if(u.lang!=='hk')return
+ const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node
+ while(node=it.nextNode())if(!node.parentElement.closest('[data-original],textarea'))node.data=t(node.data)
+ root.querySelectorAll('[title],[aria-label],[placeholder]').forEach(e=>['title','aria-label','placeholder'].forEach(a=>{if(e.hasAttribute(a))e.setAttribute(a,t(e.getAttribute(a)))}))
+}
+const I=(name,n=17)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${glyphs[name]}</svg>`
+function btn(text,action,icon='',cl='',arg='',extra=''){
+ return `<button type="button" data-act="${action}" data-id="${esc(arg)}" class="btn ${cl}" ${extra}>${icon?I(icon):''}${text}</button>`
+}
+const mini=(text,action,id='',icon='',extra='')=>btn(text,action,icon,'link',id,extra)
+const ic=(icon,act,title,id='',cl='')=>btn('',act,icon,'icon '+cl,id,`aria-label="${esc(title)}" title="${esc(title)}"`)
+const pill=(s,cl='')=>`<span class="pill ${cl||(/超发|失败|退回/.test(s)?'red':/成功|结清|已完成|已发放/.test(s)?'green':/部分|待复核|待发放|待付款/.test(s)?'blue':'gray')}">${esc(s)}</span>`
+const tip=s=>`<span class="tip" tabindex="0" title="${esc(s)}" aria-label="${esc(s)}">${I('CircleHelp',14)}</span>`
+const note=(s,cl='')=>`<div class="note ${cl}">${I('Info',16)}<div>${s}</div></div>`
+const pair=(top,sub)=>`<div class="pair"><strong>${top}</strong><small>${sub}</small></div>`
+const userCell=p=>pair(esc(p.name),esc(p.no))
+const txt=(v,cl='')=>`<span class="${cl}">${esc(v)}</span>`
+const cell=(n,cls='')=>`<span class="num ${cls}">${n==null?'—':money(n)}</span>`
+const options=(arr,val)=>arr.map(x=>{const [k,label]=Array.isArray(x)?x:[x,x];return `<option value="${esc(k)}" ${String(k)===String(val)?'selected':''}>${esc(label)}</option>`}).join('')
+const select=(id,arr,val,label,attr='')=>`<select id="${id}" aria-label="${label}" ${attr}>${options(arr,val)}</select>`
+const field=(label,name,v='',type='text',attrs='')=>`<label class="field"><span>${label}</span><input id="${name}" type="${type}" value="${esc(v)}" ${attrs}></label>`
+const memo=(label,id,place,v='')=>`<label class="field"><span>${label}</span><textarea id="${id}" placeholder="${esc(place)}" maxlength="300">${esc(v)}</textarea></label>`
+const get=id=>el(id)?.value.trim()||''
+const years=()=>Array.from(new Set([u.year,'2026',...db.people.filter(x=>permitted(x)).map(x=>x.year)])).sort().reverse()
+const companies=(key='see')=>db.companies.flatMap((x,i)=>has(key,i)?[[i,x]]:[])
+const yearPick=()=>select('year',[...years().map(y=>[y,y+' 年度']),['+','＋ 其他年度']],u.year,'奖金年度')
+const desc=(t,d)=>`<div><small>${t}</small><b>${d}</b></div>`
+const box=(title,action,body,cl='')=>`<section class="box ${cl}">${title?`<div class="bar"><h2>${title}</h2><div class="row">${action}</div></div>`:''}${body}</section>`
+const empty=(s='没有符合条件的记录')=>`<div class="empty">${I('ClipboardList',29)}<div>${s}</div></div>`
+function table(head,rows,cl='',none){
+ return rows.length?`<div class="scroll ${cl}"><table><thead><tr>${head.map(h=>`<th class="${h.startsWith('#')?'right':''}">${h.replace(/^#/,'')}</th>`).join('')}</tr></thead><tbody>${rows.map(cells=>'<tr>'+cells.map((s,i)=>`<td class="${head[i].startsWith('#')?'right':''}">${s}</td>`).join('')+'</tr>').join('')}</tbody></table></div>`:empty(none)
+}
+function pageSlice(a){
+ u.pg=Math.max(1,Math.min(u.pg,Math.ceil(a.length/u.size)))
+ return a.slice((u.pg-1)*u.size,u.pg*u.size)
+}
+function pager(n){
+ const last=Math.max(1,Math.ceil(n/u.size))
+ return `<div class="bar pager"><span>共 ${n} 条</span><div class="row">${select('size',[10,20,50,100].map(n=>[n,n+' 条 / 页']),u.size,'每页条数')}${btn('','prev','ChevronLeft','icon','','aria-label="上一页" '+(u.pg<2?'disabled':''))}<span>${u.pg} / ${last}</span>${btn('','next','ChevronRight','icon','','aria-label="下一页" '+(u.pg>=last?'disabled':''))}</div></div>`
+}
+const title=(s,side='',right='')=>`<div class="heading"><div class="row"><h1>${s}</h1>${side}</div><div class="row">${right}</div></div>`
+function clearFilters(){Object.assign(u,{q:'',status:'',co:'',pg:1,from:'',to:''})}
+function go(page,filter=''){
+ close();edit=null;imp=null;u.page=page;clearFilters();u.status=filter;draw();root.host.scrollIntoView({block:"nearest"})
+}
+function pop(name,body,actions='',size='',data={}){
+ const d=el('modal')
+ modalState=data;formDirty=false
+ d.className=size
+ d.innerHTML=`<div class="modalHead"><h2>${name}</h2>${ic('X','close','关闭')}</div><div class="modalBody">${body}</div><div id="feedback" role="alert" hidden></div><div class="modalFoot">${actions||btn('关闭','close')}</div>`
+ d.setAttribute('aria-label',t(name.replace(/<[^>]+>/g,'')))
+ translate(d);if(!d.open)d.showModal()
+ d.querySelector('.modalBody').scrollTop=0
+}
+function close(){
+ el('modal').close();el('modal').replaceChildren();modalState=null;formDirty=false
+}
+function quit(){
+ if(formDirty&&!confirm(t('有未保存的修改，确认放弃？')))return
+ close();imp=null
+}
+function flash(msg,error=false){
+ if(error&&el('feedback')){
+  el('feedback').hidden=false;el('feedback').textContent=t(msg);return
+ }
+ const e=el('toast');e.className=error?'badmsg':'';e.hidden=false;e.textContent=t(msg)
+ clearTimeout(flash.timer);flash.timer=setTimeout(()=>e.hidden=true,error?5200:2600)
+}
+function done(msg){close();draw();flash(msg)}
+const okBar=(s,a,id='',cl='primary')=>btn('取消','close')+btn(s,a,'',cl,id)
+function searchBar(dates=false,more='',placeholder='搜索姓名、工号'){
+ return `<form id="filters" class="filters"><label class="search">${I('Search',16)}<input type="search" aria-label="关键词" placeholder="${placeholder}" id="query" value="${esc(u.q)}"></label>
+ ${select('company',[['','全部公司'],...companies()],u.co,'签约公司')}${more}
+ ${dates?`<div class="row dates"><input aria-label="开始日期" id="from" type="date" value="${u.from}">至<input aria-label="结束日期" id="to" type="date" value="${u.to}"></div>`:''}
+ <button class="btn soft" type="submit">查询</button>${btn('重置','reset')}</form>`
+}
+function filter(){
+ const from=get('from'),to=get('to')
+ must(!from||!to||from<=to,'开始日期不能晚于结束日期。')
+ Object.assign(u,{q:get('query'),co:get('company'),pg:1,from,to})
+ if(el('status'))u.status=get('status')
+ draw()
+}
+function actions(){
+ return (has('out')?btn(u.page==='batches'?'导出批次':'导出','export','Download'):'')+(has('edit')?(u.page==='home'?btn('导入基数','importBase','Upload'):'')+btn('新建发放','new','Plus','primary'):'')
+}
+function summary(ps){
+ const b=ps.map(x=>balance(x)),sum=k=>total(b,x=>x[k])
+ const values=[total(ps,p=>p.base),sum('paid'),sum('left'),sum('over')],pct=values[0]?100*(values[0]-values[2])/values[0]:0
+ const counts=[b.length,b.filter(x=>x.paid).length,b.filter(x=>x.left).length,b.filter(x=>x.over).length]
+ const info=[['应发总额','按年度、签约公司和工号汇总年终奖基数。','Wallet'],['已发金额','仅计入成功付款，包含超发部分。','CircleCheck'],['待发金额','逐人汇总尚未发足的金额，包含已安排但未付的款项。','Clock3'],['超发金额','逐人计算超过应发基数的净付款，不抵销他人待发。','CircleAlert']]
+ return `<section class="box summary">${info.map(([n,h,i],k)=>`<div class="metric">
+ <div class="row">${I(i,17)}${n} ${tip(h)}</div><strong class="${['','blueText','','orange'][k]}">${money(values[k])}</strong>
+ <div class="meta">${k===1?`<span title="核销率＝（应发－待发）÷ 应发，超发不计入进度">核销率 ${pct.toFixed(1)}%</span><div class="meter"><i style="width:${pct}%"></i></div>`:k===3?counts[k]+' 份任职超发':k===0?counts[k]+' 份任职 · '+new Set(ps.map(p=>p.co)).size+' 家公司':counts[k]+' 份任职未结清'}</div></div>`).join('')}</section>`
+}
+const tabStates=['','未发放','部分发放','已结清','超发']
+const baseRows=()=>listPeople().filter(p=>seen(p)&&(!u.status||balance(p).state===u.status))
+
+
+  const isSelf=()=>ctx.self
+  const acct=()=>ctx.self&&ctx.own(ctx.viewer)?ctx.viewer:null
+  const selfPeople=()=>acct()?db.people.filter(p=>ctx.own(staff(p))):[]
+  const myList=()=>selfPeople().filter(p=>p.year===u.year).sort((a,b)=>Number(b.no===ctx.viewer.id)-Number(a.no===ctx.viewer.id))
+  const currentMine=()=>myList().find(p=>p.id===u.selfJob)
+  function help(){
+   if(ctx.self)return selfHelp()
+   pop('年终奖核算说明',`<div class="help"><h3>核对任职</h3><p>按奖金年度、签约公司与工号单独核算，导入时同时核对姓名。同一员工在多家公司的奖金分开显示。</p>
+    <h3>分期发放</h3><p>期次可以跳号，日期可以跨年。经办提交后由其他人员复核，出纳登记付款成功后，员工才能看到相应期次。付款失败可重试或关闭。</p>
+    <h3>港币核销</h3><p>应发和已发均按港币计算。每期可按独立汇率折算为人民币，每笔只支付一种币种。超出基数或修改折算金额时须补充说明。</p>
+    <h3>总额核对</h3><p>应发＋超发＝已发＋待发。逐人计算超发金额，不抵销其他人的待发金额。调整应发基数须填写核准依据。</p></div>`)
+  }
+  function draw(){
+   let content
+   if(isSelf()){
+    const years=selfPeople().map(x=>x.year).sort().reverse()
+    if(!years.includes(u.year))u.year=years[0]||'2026'
+    content=myBonus()
+   }else if(!has())content=denied()
+   else if(u.page==='editor')content=editor()
+   else{
+    const batches=u.page==='batches'
+    const nav='<div class="tabs">'+[['home','员工明细'],['batches','发放批次']].map(([k,s])=>btn(s,'go','',u.page===k?'chosen':'',k)).join('')+'</div>'
+    const ps=listPeople().filter(p=>batches||seen(p))
+    content=title('奖金总览',yearPick()+txt('HKD · 港币','unit'),actions())+summary(ps)+box('','',nav+(batches?batchList():overview()))+
+     '<div class="bottomHint">'+I('Info',15)+(batches?'按计划发放日期筛选批次。上方总额统计所选年度及公司的全部任职。':'总额按公司和关键词统计，超发不抵销其他员工的待发。')+mini('核算说明','help')+'</div>'
+   }
+   el('app').innerHTML=content
+   translate(el('app'))
+   if(u.page==='editor')checkEditor()
+  }
+  function overview(){
+ const rows=baseRows()
+ return searchBar(false,select('status',[['','全部发放状态'],...tabStates.slice(1)],u.status,'发放状态'))+table(['员工 / 工号','签约公司','#应发基数','#已发金额','#待发金额','#超发金额','发放状态','操作'],pageSlice(rows).map(p=>{
+  const z=balance(p)
+  return [userCell(p),esc(coName(p.co)),cell(p.base),cell(z.paid),cell(z.left,z.left?'':'muted'),z.over?cell(z.over,'orange'):'—',pill(z.state),mini('明细','person',p.id)+(has('edit')?mini('发放','new',p.id):'')]
+ }),'fix',db.people.some(p=>p.year===u.year)?'没有符合条件的员工':'本年度还没有基数，请先导入基数总表。')+pager(rows.length)
+}
+function denied(){
+ return box('','',`<div class="denied">${I('LockKeyhole',36)}<h2>无权查看此页面</h2>当前演示身份未获授权。请联系薪酬主管或切换演示身份。</div>`)
+}
+
+
+  const newRow=(emp,h=null,fx=920000)=>({emp,h,fx,c:h&&fx?conv(h,fx):null,cur:currency(person(emp)),why:'',state:'waiting',attempts:[],backs:[]})
+function openEdit(id,employee){
+ allowed('edit')
+ const prior=id?batch(id):null
+ if(id)must(batchOK(prior,'edit')&&['draft','returned'].includes(prior.state),'此批次无法编辑。')
+ let last=0n
+ for(const b of db.batches)if(b.year===u.year&&b.state!=='cancel'&&visible(b).length&&BigInt(b.n)>last)last=BigInt(b.n)
+ const b=prior?structuredClone(prior):{year:u.year,n:String(last+1n),day:today(),state:'draft',rows:[],history:[]}
+ if(employee){const p=person(employee);must(permitted(p,'edit')&&p.year===u.year,'无权操作此员工。');b.rows.push(newRow(p.id,balance(p).avail||null));b.dirty=true}
+ close();edit=b;u.page='editor';clearFilters();draw();window.scrollTo(0,0)
+}
+function editLine(r){
+ const p=person(r.emp),z=balance(p,edit.id)
+ const input=(k,v,ph,label)=>`<input aria-label="${label} · ${esc(p.no)}" data-field="${k}" inputmode="decimal" value="${esc(v)}" placeholder="${ph}">`
+ return [userCell(p),pair(esc(coName(p.co)),`可安排 HKD ${money(z.avail)}`),input('h',raw(r.h),'0.00','港币金额'),input('fx',fxText(r.fx),'0.9200','汇率'),input('c',raw(r.c),'0.00','人民币金额'),`<select aria-label="付款币种" data-field="cur">${options(['HKD','CNY'],r.cur)}</select>`,`<input data-field="why" aria-label="差额或超发说明" placeholder="选填说明" maxlength="180" value="${esc(r.why)}"><div class="lineHint"></div>`,ic('Trash2','remove','移除本行',r.emp)]
+}
+function editor(){
+ const periods=[...new Set([...Array.from({length:10},(_,i)=>String(i+1)),...db.batches.filter(b=>visible(b).length).map(b=>b.n),edit.n])].filter(x=>/^[1-9]\d*$/.test(x)).sort((a,b)=>a.length-b.length||a.localeCompare(b))
+ return title(edit.id?'编辑发放批次':'新建发放',pill(edit.id?code(edit):'未保存'),btn('取消','go','','','batches')+btn('保存草稿','save')+btn('提交复核','submit','Send','primary'))+
+ box('发放安排','',`<div class="editHead"><label class="field"><span>奖金归属年度</span><input value="${u.year}" disabled></label>
+ ${field('发放期次 '+tip('输入任意正整数，可跨期或跳期。同一任职在同一年度、同一期不能重复发放。'),'period',edit.n,'text','inputmode="numeric" list="periods" autocomplete="off"')+field('计划发放日期','day',edit.day,'date')}
+ <datalist id="periods">${periods.map(k=>'<option value="'+k+'">第 '+k+' 期</option>').join('')}</datalist>
+ <div class="editHint">期次可跳号，日期可跨年。<br>每笔仅按选定的币种付款一次。</div></div>`)+
+ box('发放明细 <span class="unit">'+edit.rows.length+' 人次</span>',btn('下载模板','tpl','Download','','pay')+btn('导入明细','importPay','Upload')+btn('添加员工','pick','Plus','primary'),
+ `<div class="padX">${note('汇率为 1 港币可兑换的人民币。输入港币和汇率后自动折算，人民币金额可改。如有折算差额或预计超发，提交前请填写说明。')}</div>`+
+ table(['员工 / 工号','公司 / 可安排金额','#港币 HKD','#汇率','#人民币 CNY','付款币种','说明与校验','操作'],edit.rows.map(editLine),'entry','从基数总表添加员工，或导入本期发放明细。')+
+ `<div id="editSum" class="bar"></div>`,'editorBox')
+}
+function checkEditor(){
+ if(u.page!=='editor')return
+ let bad=0,warn=0
+ const trs=$$('.entry tbody tr')
+ edit.rows.forEach((r,i)=>{
+  const tr=trs[i],hint=tr.querySelector('.lineHint')
+  tr.dataset.emp=r.emp;let error=false,alerts=[]
+  try{alerts=testRow(edit,r,false);if(alerts.length)warn++}catch(e){error=true;bad++;alerts=[e.message]}
+  hint.textContent=t(alerts.join(' · '))
+  hint.className='lineHint '+(error?'errorText':'orange')
+  const f=tr.querySelector('[data-field=why]');f.placeholder=t(alerts.length&&!error?'必填原因':'选填说明')
+ })
+ const sum=el('editSum')
+ sum.innerHTML=`<span>${bad?'待修正 '+bad+' 行':'已填 '+edit.rows.length+' 行'} · ${warn} 行需说明</span><div class="row">本期核销 <b>HKD ${money(total(edit.rows,r=>r.h||0))}</b><i class="sep"></i>实际付款 <b>HKD ${money(total(edit.rows.filter(r=>r.cur==='HKD'),r=>r.h||0))}</b> <b>CNY ${money(total(edit.rows.filter(r=>r.cur==='CNY'),r=>r.c||0))}</b></div>`
+ translate(sum)
+}
+function updateEdit(input){
+ const k=input.dataset.field
+ if(input.id==='period')edit.n=numericKey(input.value)
+ if(input.id==='day')edit.day=input.value
+ if(k){
+  const tr=input.closest('tr'),r=edit.rows[tr.sectionRowIndex]
+  if(['h','fx','c'].includes(k)){
+   r[k]=num(input.value,k==='fx'?6:2)
+   if(k!=='c'){
+    r.c=r.h&&r.fx?conv(r.h,r.fx):null
+    tr.querySelector('[data-field=c]').value=raw(r.c)
+   }
+  }else r[k]=input.value
+ }
+ edit.dirty=true;checkEditor()
+}
+function pick(){
+ allowed('edit')
+ const chosen=new Set(edit.rows.map(r=>r.emp))
+ const people=db.people.filter(p=>p.year===edit.year&&permitted(p,'edit')&&!chosen.has(p.id))
+ pop('从基数总表添加员工',`<div class="row"><input id="pickQ" placeholder="搜索姓名或工号" aria-label="搜索员工">${select('pickCo',[['','全部公司'],...companies('edit')],u.co,'签约公司')}</div><div id="pickList"></div>`,okBar('添加所选','addChosen'),'wide',{people,chosen:new Set()})
+ updatePick()
+}
+function updatePick(){
+ const v=modalState,results=v.people.filter(p=>seen(p,get('pickQ'))&&(!get('pickCo')||p.co===+get('pickCo')))
+ v.visible=results.filter(p=>{const b=occupied.get(oid(p.id,edit.n));return !b||b===edit.id})
+ const all=v.visible.length&&v.visible.every(p=>v.chosen.has(p.id))
+ el('pickList').innerHTML=`<div class="bar"><label><input type="checkbox" id="selectAll" ${all?'checked':''}> 选择当前结果</label><span>已选 ${v.chosen.size} 人次</span></div>`+table(['选择','员工 / 工号','签约公司','#待发 HKD','#其他在途','#可安排 HKD'],results.map(p=>{
+  const z=balance(p,edit.id),dup=occupied.get(oid(p.id,edit.n))
+  return [dup&&dup!==edit.id?'本期已录':`<input type="checkbox" aria-label="选择 ${esc(p.name)}" data-pick="${p.id}" ${v.chosen.has(p.id)?'checked':''}>`,userCell(p),esc(coName(p.co)),cell(z.left),cell(z.reserve),cell(z.avail)]
+ }),'','暂无可添加员工，请先导入本年度基数。')
+ translate(el('pickList'))
+}
+function addChosen(){
+ const a=modalState.people.filter(p=>modalState.chosen.has(p.id))
+ must(a.length,'请选择员工。')
+ edit.rows.push(...a.map(p=>newRow(p.id)))
+ edit.dirty=true;done('已添加 '+a.length+' 行，请填写本期金额。')
+}
+function batchRows(){
+ return db.batches.flatMap(b=>{
+  const rows=visible(b)
+  if(!rows.length||!inDates(b.day)||u.status&&b.state!==u.status)return []
+  if(u.q&&!normalize(code(b)+' 第'+b.n+'期 '+by(b.maker)).includes(normalize(u.q))&&!rows.some(r=>seen(person(r.emp))))return []
+  return [{b,rows}]
+ }).sort((a,b)=>b.b.id-a.b.id)
+}
+const payoutText=(rows)=>['HKD','CNY'].map(k=>k+' '+money(total(rows.filter(r=>r.cur===k&&r.state!=='void'),r=>r.state==='success'?(k==='HKD'?net(r):cash(r)):bits(r)))).join('　')
+const bstate=b=>b.state==='ready'&&b.rows.some(r=>r.state==='failed')?'有失败项':b.state==='closed'&&b.rows.some(r=>r.state==='void')?'已结束':statusMap[b.state]
+function batchList(){
+ const a=batchRows()
+ return searchBar(true,select('status',[['','全部状态'],...Object.entries(statusMap)],u.status,'批次状态'),'批次号、期次或员工')+table(['批次 / 期次','发放日期','经办人','已成功 / 总笔数','#原计划 HKD','#净已发 HKD','批次状态','操作'],pageSlice(a).map(({b,rows})=>[pair('第 '+b.n+' 期',code(b)),b.day,by(b.maker),rows.filter(r=>r.state==='success').length+' / '+rows.length,cell(total(rows,r=>r.h)),cell(total(rows,net)),pill(bstate({...b,rows})),mini('查看','batch',b.id)]),'fix')+pager(a.length)
+}
+function batchDetail(id){
+ const b=batch(id),rows=visible(b),full=!!batchOK(b)&&rows.length===b.rows.length
+ must(rows.length,'没有此批次的查看权限。')
+ const can=k=>full&&batchOK(b,k)
+ const reviewing=b.state==='pending'&&can('review')&&ctx.uid(ctx.staff(u.actor))!==ctx.uid(ctx.staff(b.maker))
+ const canEdit=['draft','returned'].includes(b.state)&&can('edit')
+ const payable=b.state==='ready'&&can('pay')
+ const canCancel=can('edit')&&['draft','returned','pending','ready'].includes(b.state)&&!b.rows.some(r=>r.attempts.length)
+ let controls=btn('关闭','close')
+ if(canCancel)controls+=btn('撤销批次','route','','danger','cancel')
+ if(reviewing)controls+=btn('退回修改','route','','','back')+btn('复核通过','route','Check','primary','approve')
+ if(canEdit)controls+=btn('修改批次','edit','Pencil','primary',id)
+ if(payable)controls+=btn('登记全部待付款','pay','','primary','all',b.day>today()||!rows.some(r=>r.state==='waiting')?'disabled':'')
+ let hint=''
+ if(!full)hint='仅显示当前筛选和授权范围内的明细。整批操作须查看完整批次。'
+ else if(b.state==='pending'&&!reviewing)hint='等待其他复核人处理。演示时可从左下角切换至有复核权限的财务人员。'
+ else if(b.state==='ready')hint=b.day>today()?'尚未到发放日，系统不会提前记入已发。':payable?'仅登记银行返回结果。失败行需单独重试或关闭，已成功行不会重复登记。':'已复核，出纳可登记每笔付款结果。'
+ const body=`<div class="infoGrid">${desc('批次编号',code(b))+desc('计划发放日',b.day)+desc('经办人',by(b.maker))+desc('状态',pill(bstate({...b,rows})))}</div>`+
+ (hint?note(hint):'')+`<div class="bar"><h3>明细 · ${rows.length} 笔</h3><span>${b.state==='cancel'?'原计划':'付款合计（含待付）'}　${payoutText(rows)}</span></div>`+
+ table(['员工 / 工号','签约公司','#港币原额','#汇率','#人民币金额','实付币种','说明 / 处理记录','状态','操作'],rows.map(r=>{
+  const p=person(r.emp)
+  let warning=''
+  if(b.state==='pending'||canEdit)try{warning=testRow(b,r,false).join('，')}catch(e){warning=e.message}
+  if(b.state==='pending'&&r.baseAtSubmit!==p.base)warning='基数已变更，请退回'
+  const logs=[...r.attempts.map(a=>(a.ok?'成功':a.op==='void'?'关闭':'失败')+' · '+a.ref+' · '+by(a.by)+' '+a.at),...r.backs.map(x=>x.kind+' '+money(x.h)+' · '+x.ref+' · '+x.why+' · '+by(x.by)+' '+x.at)]
+  const state=b.state==='cancel'?'已撤销':r.state==='success'&&r.backs.length?(net(r)?'部分退回':'已冲回'):r.state==='waiting'&&b.state!=='ready'?'未付款':rowNames[r.state]
+  const actions=payable&&active(r)?mini(r.state==='failed'?'重试':'登记','pay',r.emp,'',b.day>today()?'disabled':'')+(r.state==='failed'?mini('关闭','void',r.emp):''):mini('个人账目','person',p.id)
+  return [userCell(p),esc(coName(p.co)),cell(r.h),fxText(r.fx),cell(r.c),r.cur,`<div class="wrap">${warning?txt(warning,'orange')+'<br>':''}${esc(r.why)||'—'}${logs.length?'<details><summary>处理记录 ('+logs.length+')</summary>'+logs.map(x=>'<p>'+esc(x)+'</p>').join('')+'</details>':''}</div>`,pill(state),actions]
+ }),'fix')+(full?'<h3 class="space">流转记录</h3>'+b.history.map(a=>`<div class="trail"><span>${a.at}</span><b>${by(a.by)}</b><div>${esc(a.text)}</div></div>`).join(''):'')
+ pop('第 '+b.n+' 期发放详情',body,controls,'wide huge',{b})
+}
+function routeDialog(op){
+ const {b}=modalState
+ const s={approve:'复核通过',cancel:'撤销批次',back:'退回修改'}[op]
+ pop(s,`<p>${code(b)}　·　第 ${b.n} 期　·　${b.rows.length} 笔</p>`+note(op==='approve'?'通过后本批次将锁定，交由出纳登记付款。请核对超发和汇率差额的说明。':op==='cancel'?'撤销后释放本期占用，保留历史批次和处理原因。':'退回后由经办修改并重新提交。')+memo('处理意见'+(op==='approve'?'（选填）':' *'),'reason','填写处理意见'),btn('返回','batch','','',b.id)+btn(s,'routeOK','',op==='approve'?'primary':'danger'),'',{b,op})
+}
+function payDialog(id,voiding=false){
+ const {b}=modalState,rows=b.rows.filter(r=>id==='all'?r.state==='waiting':r.emp===+id)
+ must(batchOK(b,'pay')&&rows.length,'没有可登记项。')
+ const optionsList=voiding?[['void','关闭失败项']]:[['ok','发放成功'],['failed','发放失败']]
+ pop(voiding?'关闭失败项':'登记付款结果',`<p>第 ${b.n} 期 · ${rows.length===1?esc(person(rows[0].emp).name):rows.length+' 笔待付款'}</p><h3>${payoutText(rows)}</h3>`+
+ note(voiding?'关闭后不计入已发，释放该任职本期期次，可重新安排。':'本页仅模拟登记结果，不会转账。成功时使用唯一的个人或批量回单号。')+
+ `<label class="field"><span>处理结果</span>${select('payState',optionsList,optionsList[0][0],'处理结果')}</label>`+
+ field('回单号 / 失败或关闭原因 *','payRef','','text','maxlength="120"'),btn('返回','batch','','',b.id)+btn('确认登记','payOK','','primary'),'',{b,rows})
+}
+
+
+  function ledgerFor(p){
+ const res=[]
+ for(const {b,r} of lines.get(p.id)){
+  if(r.state!=='success')continue
+  const ok=r.attempts.find(a=>a.ok)
+  res.push({p,b,r,h:r.h,c:r.c,date:b.day,stamp:ok.at,type:'付款',ref:ok.ref,by:ok.by,why:r.why})
+  for(const a of r.backs)res.push({p,b,r,h:-a.h,c:-a.c,date:a.at.slice(0,10),stamp:a.at,type:a.kind,ref:a.ref,by:a.by,why:a.why})
+ }
+ return res.sort((a,b)=>b.date.localeCompare(a.date)||b.stamp.localeCompare(a.stamp)||b.b.id-a.b.id)
+}
+function personDetail(id){
+ const p=person(id);must(permitted(p),'此任职不可见。');must(p.year===u.year,'请切换到对应年度。')
+ const z=balance(p),a=lines.get(p.id).filter(x=>active(x.r))
+ const logs=db.logs.filter(x=>x.year===p.year&&x.co===p.co&&['变更基数','导入基数'].includes(x.kind)&&(x.emp?x.emp===p.id:x.text.split(' · ').slice(0,2).includes(p.no)))
+ pop(esc(p.name)+' · '+esc(p.no),`<div class="bar"><h3>${esc(coName(p.co))}</h3>${pill(z.state)}</div>
+ <div class="infoGrid">${['应发','已发','待发','超发'].map((s,i)=>desc(s+' HKD',cell([p.base,z.paid,z.left,z.over][i],i===3&&z.over?'orange':''))).join('')}</div>`+
+ (z.over?note('此任职超发 HKD '+money(z.over)+'。如需变更基数，请先核对批准依据。','warn'):'')+
+ `<h3 class="space">未完成批次 · 在途 HKD ${money(z.reserve)}</h3>`+(a.length?table(['期次','发放日期','#港币','状态','操作'],a.map(({b,r})=>['第 '+b.n+' 期',b.day,cell(r.h),pill(r.state==='failed'?'发放失败':statusMap[b.state]),mini('查看','batch',b.id)])):'<div class="caption">暂无在途款项</div>')+
+ `<h3 class="space">已发期次</h3>`+table(['期次','发放日期','#港币 HKD','#汇率','#实际付款','操作'],ledgerFor(p).map(x=>['第 '+x.b.n+' 期',x.date,cell(x.h),x.r.cur==='HKD'?'—':fxText(x.r.fx),x.r.cur+' '+money(bits(x.r)),mini('批次详情','batch',x.b.id)]),'','暂无已确认的付款。')+
+ `<h3 class="space">基数变更</h3>`+logs.map(a=>`<div class="trail"><span>${a.at}</span><b>${by(a.by)}</b><div>${esc(a.text)}</div></div>`).join(''),
+ btn('关闭','close')+(permitted(p,'edit')?btn('调整基数','base','','',p.id)+btn('新增发放','new','Plus','primary',p.id):''),'drawer')
+}
+function baseDialog(id){
+ const p=person(id);must(permitted(p,'edit'),'此任职不可修改。');ensureBaseMutable(p)
+ pop('调整应发基数',pair(esc(p.name)+' · '+esc(p.no),esc(coName(p.co)))+note('本年度原基数 HKD '+money(p.base)+'，已发 HKD '+money(balance(p).paid)+'。已发金额不变。')+field('核准基数（HKD） *','newBase',raw(p.base))+'<div id="changeHint" class="caption"></div>'+memo('变更原因及批准依据 *','reason','如追加奖金的审批单号及金额'),okBar('确认调整','baseOK'),'',{p})
+}
+
+
+  const selfValue=(n,cur='')=>u.masked?'••••••':(cur?cur+' ':'')+money(n)
+const selfRate=r=>u.masked?'••••':fxText(r.fx)
+const paidValue=x=>x.r.cur==='CNY'?x.c:x.h
+function selfHelp(){
+ pop('如何核对我的年终奖',`<div class="help">
+ <h3>按年度和任职查看</h3><p>选择奖金所属年度。若您有多份任职，请分别查看不同签约公司和工号的记录。跨年发放的款项归属原奖金年度。</p>
+ <h3>如何计算待发</h3><p>应发按港币计算，已发为成功登记的港币金额。待发为应发减去已发，最低为零。超过应发的部分单独提示，不会自动扣薪。</p>
+ <h3>为什么港币与实付金额不同</h3><p>每笔只按一种货币支付。以人民币发放时，按该期汇率折算，实际金额以财务确认的数字为准。不同币种分开汇总。</p>
+ <h3>明细有疑问</h3><p>请向人事部提供奖金年度、工号和期次核对。尚未登记成功的款项暂不展示。点击眼睛图标可隐藏页面金额。</p></div>`)
+}
+function mineRows(p){
+ must(isSelf()&&p&&currentMine()===p,'只能查看本人已授权的任职。')
+ // Whitelist the employee-facing values. Raw receipts, names of reviewers and notes stay in HR.
+ return ledgerFor(p).map(x=>({n:x.b.n,date:x.date,original:x.b.day,type:x.type,h:x.h,c:x.c,cur:x.r.cur,fx:x.r.fx,paid:paidValue(x),
+  adjustments:x.type==='付款'?x.r.backs.map(a=>({day:a.at.slice(0,10),kind:a.kind,amount:x.r.cur==='HKD'?a.h:a.c})):[]}))
+}
+function myBonus(){
+ const a=acct(),eligible=selfPeople(),people=myList()
+ if(!a)return title('我的年终奖')+box('','',empty('暂未开通本人年终奖查看权限，请联系人事部。'))
+ const years=[...new Set(eligible.map(p=>p.year))].sort().reverse()
+ if(!eligible.length)return title('我的年终奖')+box('','',empty('暂无本人年终奖记录。'))
+ const data=people.find(p=>p.id===u.selfJob)||people[0]
+ const headline=title('我的年终奖',select('mineYear',years.map(y=>[y,y+' 年度']),u.year,'奖金所属年度'),btn(u.masked?'显示金额':'隐藏金额','mask',u.masked?'EyeOff':'Eye')+btn('核算说明','help','CircleHelp'))
+ if(!data)return headline+box('','',empty('本年度暂无记录。'))
+ u.selfJob=data.id
+ const z=balance(data),rows=mineRows(data)
+ const progress=data.base?Math.max(0,Math.min(100,100*z.paid/data.base)):0
+ const amount=(n,cls='')=>`<strong class="${cls}">${selfValue(n)}</strong>`
+ const assignment=people.length>1?select('mineJob',people.map(p=>[p.id,coName(p.co)+' · '+p.no]),data.id,'签约公司与工号'):'<span>'+esc(coName(data.co))+'</span>'
+ const hero=`<section class="box mineHero"><div class="bar mineId">
+ <div class="row"><div class="avatar">${esc(data.name[0])}</div><b>${esc(data.name)}</b><span>${esc(data.no)}</span><i class="sep"></i>${assignment}</div>
+ <div class="private">${I('ShieldCheck',16)} 仅本人可见</div></div>
+ <div class="mineAmounts">
+ <div><span>年度应发 <small>HKD</small></span>${amount(data.base)}</div>
+ <div><span>累计已发 <small>HKD</small></span>${amount(z.paid,'blueText')}</div>
+ <div><span>待发金额 <small>HKD</small></span>${amount(z.left)}</div>
+ <div class="mineProgress"><div><span>发放进度</span>${u.masked?'':pill(z.state)}</div>
+ <div class="mineTrack"><i style="width:${u.masked?0:progress}%"></i></div><div><small>${u.masked?'已隐藏金额':data.base?'已发 '+Number(progress.toFixed(1))+'%':'暂无应发基数'}</small><small>${new Set(rows.map(x=>x.n)).size} 个期次</small></div></div>
+ </div>${!u.masked&&z.over?'<div class="overMine">'+note('已发金额超过应发 '+selfValue(z.over,'HKD')+'，请与人事部核对。超出部分不会自动扣薪。','warn')+'</div>':''}</section>`
+ const sums=[...new Set(rows.map(x=>x.cur))].sort().map(k=>`<b>${k} ${selfValue(total(rows.filter(x=>x.cur===k),x=>x.paid))}</b>`)
+ const count=rows.length
+ const list=pageSlice(rows).map((x,i)=>{
+  const index=(u.pg-1)*u.size+i
+  return `<tr class="${x.cur==='HKD'?'domestic':''}"><td data-key="期次"><b>第 ${esc(x.n)} 期</b></td><td data-key="日期">${esc(x.date)}</td>
+  <td data-key="类型">${pill(x.type==='付款'?(x.adjustments.length?'已发放 · 有冲退':'已发放'):x.type,x.h<0?'orange':'green')}</td>
+  <td class="right" data-key="港币金额">${selfValue(x.h)}</td><td class="right" data-key="汇率">${x.cur==='CNY'?selfRate(x):'—'}</td>
+  <td class="right" data-key="实际收款"><b class="${x.h<0?'orange':''}">${selfValue(x.paid,x.cur)}</b></td>
+  <td>${mini('查看详情','myLine',index,'',u.masked?'disabled title="请先显示金额"':'')}</td></tr>`
+ }).join('')
+ const detail=list?`<div class="scroll"><table class="myTable"><thead><tr><th>期次</th><th>交易日期</th><th>类型</th><th class="right">港币金额 (HKD)</th><th class="right">汇率 ${tip('每 1 港元可兑换的人民币金额。港币付款无需兑换。')}</th><th class="right">实际收付</th><th>操作</th></tr></thead><tbody>${list}</tbody></table></div>`:empty('本年度尚无已确认的发放记录。')
+ return headline+hero+box('发放明细 <small>共 '+count+' 笔</small>',sums.length?'<div class="row netCash"><span>累计实收</span>'+sums.join('')+'</div>':'',detail+(count>10?pager(count):''),'mineList')+
+ `<div class="bottomHint">${I('Info',15)} 仅显示已确认的付款记录。跨年支付按奖金所属年度查看，实收按币种分别统计。</div>`
+}
+function myLine(index){
+ const p=currentMine()
+ must(isSelf()&&p&&!u.masked,'当前没有可查看的明细。')
+ const x=mineRows(p)[+index]
+ must(x,'请重新选择本人的付款记录。')
+ const paid=x.type==='付款',cny=x.cur==='CNY'
+ const item=(label,val)=>`<div><span>${label}</span><b>${esc(val)}</b></div>`
+ const ref=conv(Math.abs(x.h),x.fx),diff=x.c-ref
+ const summary=paid?(cny?'参考人民币金额由港币金额乘以当期汇率得出。以本笔实际支付为准。':'本笔以港币支付，无需换汇。'):'本笔已从累计已发中扣除，保留原发放记录。'
+ pop('第 '+esc(x.n)+' 期 · '+(paid?'发放详情':esc(x.type)+'详情'),
+ `<div class="netDetail"><small>${paid?'本次实收':'本次冲减'}</small><strong>${selfValue(x.paid,x.cur)}</strong></div><div class="myDetails">
+ ${item('奖金所属年度',p.year+' 年度')+item('姓名 / 工号',p.name+' · '+p.no)+item('签约公司',coName(p.co))+item('发放日期',x.original)+(!paid?item('处理日期',x.date):'')+item('港币金额',selfValue(x.h,'HKD'))}
+ ${cny?item('当期汇率','1 HKD = '+selfRate(x)+' CNY')+(paid?item('参考人民币',selfValue(ref,'CNY'))+(diff?item('折算差额',selfValue(diff,'CNY')):''):''):''}
+ </div>${x.adjustments.length?'<h3 class="space">本次付款的冲退记录</h3><div class="myDetails">'+x.adjustments.map(a=>item(a.day+' · '+a.kind,selfValue(-a.amount,x.cur))).join('')+item('本笔净实收',selfValue(x.paid-total(x.adjustments,a=>a.amount),x.cur))+'</div>':''}${note(summary)}`)
+}
+
+
+  const idsHead=['姓名','工号','公司名称'],baseHead=[...idsHead,'应发基数(HKD)'],payHead=[...idsHead,'港币金额','汇率','人民币金额','付款币种','说明']
+const identity=p=>[p.name,p.no,coName(p.co)]
+function template(kind){
+ allowed('edit')
+ const pay=kind==='pay'
+ const emps=pay?listPeople().filter(p=>permitted(p,'edit')&&!edit.rows.some(r=>r.emp===p.id)):roster().filter(p=>u.co===''||p.co===+u.co)
+ const rows=emps.map(p=>pay?[...identity(p),'','','',currency(p),'']:[...identity(p),raw(allKeys.get(keyOf(u.year,p.co,p.no))?.base)])
+ BonusFiles.download(pay?'分期发放明细-'+u.year:'年终奖基数-'+u.year,pay?payHead:baseHead,rows)
+ flash(pay?'请填写本期金额，删除未参与员工行。':'已按授权名册生成模板，请填写基数并删除不参与的行。')
+}
+function startImport(kind){
+ allowed('edit')
+ if(kind==='pay')must(edit&&/^[1-9]\d*$/.test(edit.n)&&datestr(edit.day),'请先填写期次和发放日期。')
+ imp={kind,rows:[],text:'',name:'',skip:0}
+ inputDialog()
+}
+function inputDialog(){
+ const pay=imp.kind==='pay',h=pay?payHead:baseHead
+ const sample=roster()[0]
+ const examples=sample?[pay?[...identity(sample),'5000.00','0.92','4600.00','CNY','']:[...identity(sample),'28000.00']]:[]
+ const subtitle=pay?'第 '+edit.n+' 期 · '+edit.day+'。与手填行合并，重复任职需先移除。人民币留空将自动折算。':'表内同一年度、公司和工号只允许一行。更新需核对姓名。未列员工及已发记录保留。'
+ pop(pay?'导入本期发放明细':'导入基数总表',
+ note('归属 '+u.year+' 年度 · '+subtitle)+
+ `<div class="bar"><h3>1　准备表格</h3>${btn('下载模板','tpl','Download','',imp.kind)}</div><div class="caption">${h.join('　/　')}</div>
+ <div class="bar"><h3>2　上传文件或粘贴表格</h3></div>
+ <label class="upload">${I('UploadCloud',26)}<b id="fileLabel">${esc(imp.name)||'点击选择 Excel 或 CSV 文件'}</b><small>仅读取首张工作表 · 10 MB 以内 · 最多 20,000 行 · 公式请先粘贴为值</small><input id="sourceFile" type="file" accept=".xlsx,.csv,.tsv,.txt"></label>
+ <textarea id="paste" class="paste" placeholder="含表头，从 Excel 复制到这里&#10;${esc([h,...examples].map(x=>x.join('\t')).join('\n'))}">${esc(imp.text)}</textarea>
+ <div class="bar compact"><span class="caption">工号请使用文本格式，保留前导零。</span>${mini('填入模拟数据','fill')}</div>`,okBar('校验并预览','checkImport'),'wide')
+}
+function demoImport(){
+ const pay=imp.kind==='pay',ps=listPeople().filter(p=>permitted(p,'edit')&&(!pay||!edit.rows.some(r=>r.emp===p.id)&&!occupied.has(oid(p.id,edit.n))&&balance(p,edit.id).avail)).slice(0,3)
+ const rows=pay?ps.map(p=>{const h=Math.min(200000,balance(p,edit.id).avail);return [...identity(p),raw(h),'0.9200',raw(conv(h,920000)),currency(p),'']}):roster().filter(p=>u.co===''||p.co===+u.co).slice(0,3).map((p,i)=>[...identity(p),raw((allKeys.get(keyOf(u.year,p.co,p.no))?.base||1000000)+(i+1)*10000)])
+ must(rows.length,'没有可用的模拟员工，请先导入基数或更换期次。')
+ el('sourceFile').value='';el('fileLabel').textContent=t('已使用模拟数据')
+ el('paste').value=[pay?payHead:baseHead,...rows].map(x=>x.join('\t')).join('\n');formDirty=true
+}
+async function readImport(){
+ const session=imp,file=el('sourceFile').files[0],node=el('paste')
+ const button=$('[data-act="checkImport"]');button.disabled=true
+ try{
+  let rows
+  if(file){
+   rows=await BonusFiles.read(file)
+   if(imp!==session||node!==el('paste'))return
+   imp.name=file.name
+   imp.text=rows.map(row=>row.map(s=>/[\t\n"]/.test(s)?'"'+s.replaceAll('"','""')+'"':s).join('\t')).join('\n')
+  }else{imp.text=node.value;rows=BonusFiles.parse(node.value)}
+  must(rows.length>1,'请上传文件或粘贴含表头的表格。')
+  must(rows.length<=20001,'最多导入 20,000 条明细，请拆分后再试。')
+  imp.rows=validateImport(rows,imp.kind)
+  must(imp.rows.length,'表格中没有可用数据。')
+  imp.skip=0;imp.reason='';previewImport()
+ }finally{button.disabled=false}
+}
+function validateImport(rows,kind){
+ const pay=kind==='pay',h=pay?payHead:baseHead,header=rows[0].map(x=>normalize(x).replace(/\s/g,''))
+ const aliases=[['姓名','员工姓名'],['工号','员工编号'],['公司名称','签约公司','公司'],pay?['港币金额','港币','HKD','港币金额(HKD)']:['应发基数(HKD)','年终奖基数','应发基数','应发金额','基数','港币金额','年终奖基数(HKD)'],['汇率'],['人民币金额','人民币','CNY','人民币金额(CNY)'],['付款币种','发放币种'],['说明','备注']]
+ const mapping=h.map((k,i)=>{
+  const matches=header.flatMap((s,j)=>aliases[i].some(x=>normalize(x)===s)?[j]:[])
+  must(matches.length<2,'存在重复表头 '+k)
+  must(matches.length||i>=5,'缺少表头「'+k+'」，请使用模板格式。')
+  return matches[0]
+ })
+ const directory=new Map(roster().map(p=>[keyOf(u.year,p.co,p.no),p]))
+ const keys=new Set(),selected=new Set(pay?edit.rows.map(r=>r.emp):[])
+ return rows.slice(1).flatMap((line,i)=>{
+  if(!line.some(x=>String(x).trim()))return []
+  const read=k=>String(line[mapping[k]]??'').trim()
+  const name=read(0),no=read(1),company=read(2),v=read(3),co=db.companies.findIndex(x=>normalize(x)===normalize(company))
+  const id=keyOf(u.year,co,no),p=allKeys.get(id)
+  const x={i:i+2,name,no,company,co,pid:p?.id,amount:v,tag:'新增',msg:'',error:false}
+  try{
+   must(name&&no&&company,'姓名、工号、公司名称必填。')
+   must(name.length<=50&&no.length<=40&&!/[\r\n\t]/.test(name+no)&&!/^[=+@-]/.test(name)&&!/^[=+@-]/.test(no),'请核对姓名和工号格式。')
+   must(co>=0&&has('edit',co),'公司未登记或未获授权，请核对公司全称。')
+   must(!keys.has(id),'文件内公司与工号重复。');keys.add(id)
+   const record=directory.get(id)
+   must(record&&normalize(record.name)===normalize(name)&&(!p||p.identity===record.identity&&permitted(p,'edit')),'请核对授权名册中的姓名、工号、签约公司及入职年度。')
+   Object.assign(x,{identity:record.identity,name:record.name,no:record.no})
+   if(pay){
+    must(p,'本年度未导入此员工的基数。')
+    must(!selected.has(p.id),'员工已在本期编辑表中。')
+    const row=newRow(p.id,num(v),num(read(4),6))
+    if(read(5))row.c=num(read(5))
+    if(read(6))row.cur=read(6).toUpperCase()
+    row.why=read(7);must(row.why.length<=180,'说明请控制在 180 字内。')
+    x.row=row
+    x.msg=testRow(edit,row,false).join('，')
+    if(x.msg)x.tag=row.why?'需核对':'待补说明'
+   }else{
+    x.h=num(v,2,true);must(x.h!==null,'基数须为非负金额，最多两位小数。')
+    if(p){
+     x.tag=p.base===x.h?'无变化':'更新'
+     if(x.tag==='更新'){
+      ensureBaseMutable(p)
+      const z=balance(p)
+      x.msg='原基数 '+money(p.base)+(z.paid>x.h?'，将超发 '+money(z.paid-x.h):'')
+     }
+    }
+   }
+  }catch(e){x.error=true;x.tag='错误';x.msg=e.message}
+  return [x]
+ })
+}
+function ensureBaseMutable(p){
+ must(!lines.get(p.id).some(({r,b})=>b.state==='ready'&&active(r)),'存在已复核待付款项，请先完成处理或撤销。')
+}
+function previewImport(){
+ const rows=imp.rows,pay=imp.kind==='pay',errors=rows.filter(x=>x.error),changes=rows.filter(x=>x.tag==='更新'),valid=rows.filter(x=>!x.error&&x.tag!=='无变化')
+ const ordered=[...errors,...rows.filter(x=>!x.error)]
+ const reason=changes.length?field('变更原因及批准依据 *','impReason',imp.reason,'text','maxlength="180" placeholder="填写审批单号或核准原因"'):''
+ const last=imp.skip+30
+ pop('核对导入 · '+u.year+' 年度',note('共 '+rows.length+' 行，待写入 '+valid.length+' 行，错误 '+errors.length+' 行。'+(errors.length?'请返回修正，系统不会部分写入。':pay?'确认后加入编辑表，提交复核前可补充说明。':'无变化的记录自动跳过。'),errors.length?'warn':'')+reason+
+ `<div class="bar"><h3>导入预览</h3><div class="row">${errors.length?mini('下载错误清单','errorSheet'):''}${imp.skip?btn('上一页','prevImp'):''}${last<rows.length?btn('下一页','nextImp'):''}</div></div>`+
+ table(['行号','姓名 / 工号','公司名称','#港币 HKD',...(pay?['#汇率','#人民币','币种']:[]),'检查','说明'],ordered.slice(imp.skip,last).map(x=>[x.i,userCell(x),esc(x.company),esc(x.amount),...(pay?[fxText(x.row?.fx),raw(x.row?.c),x.row?.cur||'—']:[]),pill(x.tag,x.error?'red':x.msg?'amber':'green'),'<div class="wrap">'+esc([x.msg,x.row?.why].filter(Boolean).join(' · '))+'</div>'])),
+ btn('返回修改','backImp')+btn(pay?'加入发放明细':'确认导入','applyImport','','primary','',errors.length||!valid.length?'disabled':''),'wide huge')
+}
+function applyImport(){
+ must(!imp.rows.some(x=>x.error),'请先修复错误。')
+ const changes=imp.rows.filter(x=>x.tag!=='无变化'),why=get('impReason')
+ must(changes.length,'没有需要写入的记录。')
+ for(const x of changes)allowed('edit',x.co)
+ if(imp.kind==='pay'){
+  edit.rows.push(...changes.map(x=>x.row));edit.dirty=true
+ }else{
+  if(changes.some(x=>x.pid))must(why,'请先填写变更依据。')
+  commit(()=>{
+   for(const x of changes){
+    if(x.pid){changeBase(person(x.pid),x.h,why);continue}
+    const p={id:++db.seq,name:x.name,no:x.no,identity:x.identity,co:x.co,base:x.h,year:u.year}
+    db.people.push(p)
+    stampLog('导入基数',x.name+' · '+x.no+' · HKD '+money(x.h),x.co)
+    db.logs[0].emp=p.id
+   }
+  })
+  clearFilters()
+ }
+ imp=null;done('已写入 '+changes.length+' 条记录。')
+}
+function changeBase(p,h,why){
+ must(permitted(p,'edit'),'无权调整此任职。');must(h!==null&&h!==p.base&&why,'请修改基数并填写批准依据。')
+ ensureBaseMutable(p)
+ stampLog('变更基数',p.name+' · '+p.no+' · HKD '+money(p.base)+' → '+money(h)+' · '+why,p.co)
+ db.logs[0].emp=p.id
+ p.base=h
+}
+
+
+  function exportDialog(){
+ allowed('out')
+ const batches=u.page==='batches'
+ pop(batches?'导出发放批次':'导出奖金总览',note(batches?'按计划发放日期筛选，仅导出当前查询范围的批次汇总。':'保留当前员工筛选。按发放日期统计区间已发和截至期末的累计金额，基数取当前核准值。')+
+ '<div class="cols2">'+field('开始日期','xFrom',u.from,'date')+field('结束日期','xTo',u.to,'date')+'</div><p class="caption">含起止两日，留空表示不限。文件格式为 Excel。</p>',okBar('导出 Excel','exportOK'))
+}
+function exportNow(){
+ allowed('out')
+ const from=get('xFrom'),to=get('xTo'),inside=d=>(!from||d>=from)&&(!to||d<=to)
+ must(!from||!to||from<=to,'开始日期不能晚于结束日期。')
+ const batches=u.page==='batches'
+ const h=batches?['年度','批次编号','期次','计划发放日期','经办人','笔数','已成功笔数','计划HKD','已发HKD','状态']:['年度',...idsHead,'当前应发HKD','区间发放HKD','期末已发HKD','期末待发HKD','期末超发HKD']
+ const rows=batches?batchRows().filter(({b})=>inside(b.day)).flatMap(({b,rows})=>{
+  const a=rows.filter(r=>permitted(person(r.emp),'out'))
+  return a.length?[[u.year,code(b),b.n,b.day,ctx.staff(b.maker)?.name||'—',a.length,a.filter(r=>r.state==='success').length,raw(total(a,r=>r.h)),raw(total(a,net)),t(bstate({...b,rows:a}))]]:[]
+ }):baseRows().filter(p=>permitted(p,'out')).map(p=>{
+  let plus=0,paid=0
+  for(const x of ledgerFor(p)){
+   if(inside(x.date))plus+=x.h
+   if(!to||x.date<=to)paid+=x.h
+  }
+  return [u.year,...identity(p),...[p.base,plus,paid,Math.max(0,p.base-paid),Math.max(0,paid-p.base)].map(raw)]
+ })
+ must(rows.length,'此范围内没有可导出的记录。')
+ const name=u.year+'年终奖-'+(batches?'发放批次':'奖金总览')+'-'+(from||'不限')+'至'+(to||'不限')
+ commit(()=>stampLog('导出明细',name+' · '+rows.length+' 行',u.co===''?null:+u.co))
+ BonusFiles.download(t(name),h.map(t),rows)
+ done('已导出 '+rows.length+' 行。')
+}
+
+
+  const guard=fn=>async ev=>{try{await fn(ev)}catch(e){flash(e.message||String(e),true)}}
+function mayLeave(){
+ return !edit||(!edit.dirty&&!edit.rows.length)||confirm(t('仍有未保存的发放明细，确定离开吗？'))
+}
+const handlers={
+ myLine,mask:()=>{u.masked=!u.masked;draw()},
+ go:k=>{if(['home','batches'].includes(k)&&mayLeave())go(k)},close:quit,help,reset:()=>{clearFilters();draw()},
+ prev:()=>{u.pg--;draw()},next:()=>{u.pg++;draw()},
+ person:personDetail,batch:batchDetail,
+ new:id=>openEdit(0,+id),edit:id=>openEdit(id),pick,addChosen,
+ remove:id=>{edit.rows=edit.rows.filter(r=>r.emp!==+id);edit.dirty=true;draw()},
+ save:()=>{saveBatch(false);go('batches');flash('草稿已保存，暂不计入已发。')},
+ submit:()=>{
+  validateBatch(edit,true)
+  const warn=edit.rows.filter(r=>testRow(edit,r).length).length
+  pop('确认提交复核',`<p>${u.year} 年度 · 第 ${edit.n} 期 · ${edit.day}</p><h3>${edit.rows.length} 笔，核销 HKD ${money(total(edit.rows,r=>r.h))}</h3><p>付款金额　${payoutText(edit.rows)}</p>`+note(warn?'有 '+warn+' 行预计超发或存在差额，相关说明将一并提交。':'通过复核并登记付款成功后，才会计入已发。',warn?'warn':''),okBar('确认提交','submitOK'))
+ },
+ submitOK:()=>{saveBatch(true);go('batches');flash('已提交。可切换到复核人查看该批次。')},
+ route:routeDialog,routeOK:()=>{const {b,op}=modalState;routeBatch(b,op,get('reason'));u.status='';done('已更新批次状态。')},
+ pay:id=>payDialog(id),void:id=>payDialog(id,true),
+ payOK:()=>{
+  const {b,rows}=modalState
+  register(b,rows.map(r=>r.emp),get('payState'),get('payRef'))
+  u.status='';done('已登记付款结果。')
+  if(b.state==='ready')batchDetail(b.id)
+ },
+ base:baseDialog,baseOK:()=>{commit(()=>changeBase(modalState.p,num(get('newBase'),2,true),get('reason')));done('已更新基数并保留变更记录。')},
+ importBase:()=>startImport('base'),importPay:()=>startImport('pay'),tpl:template,fill:demoImport,checkImport:readImport,
+ backImp:inputDialog,applyImport,prevImp:()=>{imp.reason=get('impReason');imp.skip-=30;previewImport()},nextImp:()=>{imp.reason=get('impReason');imp.skip+=30;previewImport()},
+ errorSheet:()=>{allowed('edit');BonusFiles.download('导入校验错误',['行号','工号','错误信息'],imp.rows.filter(x=>x.error).map(x=>[x.i,x.no,x.msg]))},
+ export:exportDialog,exportOK:exportNow,
+ yearOK:()=>{const y=get('newYear');must(/^[1-9]\d{3}$/.test(y),'请输入有效四位年度。');u.year=y;go(u.page)},
+}
+root.addEventListener('click',guard(async e=>{
+ const b=e.target.closest('[data-act]')
+ if(!b||b.disabled||!ctx.live())return
+ if(el('feedback'))el('feedback').hidden=true
+ if(isSelf()&&!['enterSelf','fold','help','lang','mask','myLine','close','prev','next'].includes(b.dataset.act))return
+ const h=handlers[b.dataset.act]
+ if(h)await h(b.dataset.id)
+}))
+root.addEventListener('submit',guard(e=>{e.preventDefault();if(e.target.id==='filters')filter()}))
+root.addEventListener('input',guard(e=>{
+ const a=e.target
+ if(a.closest('#modal')){
+  formDirty=true
+  if(a.id==='pickQ')updatePick()
+  if(a.id==='paste'){el('sourceFile').value='';el('fileLabel').textContent=t('可重新选择文件');imp.name=''}
+  
+  if(a.id==='newBase'){
+   const v=num(a.value,2,true),z=balance(modalState.p)
+   el('changeHint').textContent=t(v==null?'请输入正确的金额。':v<z.paid?'调整后将超发 HKD '+money(z.paid-v):'调整后待发 HKD '+money(v-z.paid))
+  }
+
+ }else if(edit)updateEdit(a)
+}))
+root.addEventListener('change',guard(e=>{
+ const a=e.target,k=a.id
+ 
+ if(k==='mineYear'&&isSelf()){
+  must(selfPeople().some(x=>x.year===a.value),'该年度不可查看。')
+  const old=currentMine()
+  u.year=a.value;u.selfJob=myList().find(p=>p.no===old?.no&&p.co===old?.co)?.id||0;u.pg=1;draw()
+ }
+ if(k==='mineJob'&&isSelf()){
+  must(myList().some(p=>p.id===+a.value),'没有此任职的查看权限。')
+  u.selfJob=+a.value;u.pg=1;draw()
+ }
+ if(k==='year'){
+  if(a.value==='+'){a.value=u.year;pop('选择奖金年度',field('年度','newYear','','text','placeholder="例如 2027" inputmode="numeric" maxlength="4"'),okBar('切换年度','yearOK'))}
+  else{u.year=a.value;go(u.page)}
+ }
+ if(k==='size'){u.size=+a.value;u.pg=1;draw()}
+ if(['company','status'].includes(k))filter()
+ if(k==='pickCo')updatePick()
+ 
+ if(k==='selectAll'||a.dataset.pick){
+  const set=modalState.chosen
+  for(const id of (k==='selectAll'?modalState.visible.map(p=>p.id):[+a.dataset.pick]))a.checked?set.add(id):set.delete(id)
+  updatePick()
+ }
+ if(k==='sourceFile'&&a.files[0]){el('fileLabel').textContent=a.files[0].name;el('paste').value=''}
+}))
+el('modal').addEventListener('cancel',e=>{e.preventDefault();quit()})
+
+
+  draw()
+  return {get key(){return ctx.key},keep:()=>({u,edit}),dirty:()=>!!(formDirty||edit?.dirty||edit?.rows?.length)}
+ }
+ return {mount,leave,dirty}
+})()
+
+try{boot()}catch(e){const msg=document.createElement('div');msg.className='note warm';msg.textContent='启动未完成，请用新版 Edge 或 Chrome 打开。'+e.message;document.getElementById('app').prepend(msg);console.error(e);throw e}
 </script></body></html>
